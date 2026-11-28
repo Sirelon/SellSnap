@@ -291,7 +291,7 @@ its area.
 
 | File | Area |
 | --- | --- |
-| `.claude/rules/olx-api.md` | OLX partner API: the portals, reading the spec, market differences, auth callback wiring |
+| `.claude/rules/olx-api.md` | OLX partner API: the portals, reading the spec, market differences, token lifetimes and the rate limit, auth callback wiring |
 | `.claude/rules/ad-lifecycle.md` | What a seller can do to a published listing, `AdvertState`, OLX's eventual consistency |
 | `.claude/rules/api-response.md` | Classes that map a JSON response. Review rejects violations |
 | `.claude/rules/viewmodels.md` | The view model pattern and the traps of testing it |
@@ -300,7 +300,7 @@ its area.
 | `.claude/rules/edge-to-edge.md` | Insets for screens and design-system components |
 | `.claude/rules/push-notifications.md` | FCM topics, the `link` key, platform specifics, the permission prompt |
 | `.claude/rules/announcements.md` | The launch dialog fed by Firestore |
-| `.claude/rules/secrets-config.md` | BuildKonfig secrets, App Check, the OpenAI proxy, Supabase |
+| `.claude/rules/secrets-config.md` | BuildKonfig secrets, App Check, the OpenAI proxy and changing its contract, Supabase |
 | `.claude/rules/platform-abstractions.md` | Camera, image conversion, datastore, SQLDelight drafts |
-| `.claude/rules/store-assets.md` | What lives where under `store/` and `brand/` |
-| `.claude/rules/maestro.md` | Writing Maestro flows |
+| `.claude/rules/store-assets.md` | What lives where under `store/`, `brand/` and `Design/` |
+| `.claude/rules/maestro.md` | Writing Maestro flows, iOS simulators under Maestro, the OLX login flow |
