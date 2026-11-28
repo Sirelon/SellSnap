@@ -9,7 +9,9 @@ description: >-
 
 # Fan out
 
-You are the **lead**. You keep the design and the review; the agents do the breadth. The machine
+You are the **lead**. You keep the design and the review; the agents do the breadth. The owner
+wants a large task with several independent parts run this way, with cheaper agents doing the
+labour. The machine
 limits every session obeys (two Gradle builds at once, the stale `local.properties`, the Wasm/JS
 compile) are in AGENTS.md, Commands.
 

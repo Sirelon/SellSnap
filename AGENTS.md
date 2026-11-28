@@ -141,9 +141,8 @@ build and checks every pending ticket in one pass.
 - Deploy the OpenAI proxy: `cd functions && npm install && npm run deploy`; the account it needs is in `.claude/rules/secrets-config.md`
 - Install on a device: the `install-mobile-app` skill. Release: the `sellsnap-release` skill.
 - A change that needs a device check gets it on the running Android emulator, even when another
-  app is in front; "not verified" in a report is for what no emulator can show. Boot an emulator
-  with plain `emulator -avd <name>`: a snapshot flag once restored an old snapshot and wiped the
-  OLX login. On a device with two displays, `screencap` needs `-d <display id>`.
+  app is in front; "not verified" in a report is for what no emulator can show. How to boot an
+  emulator and capture its screen is in the `install-mobile-app` skill.
 
 ## Conventions
 
