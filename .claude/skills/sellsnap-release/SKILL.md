@@ -127,8 +127,9 @@ limit; App Store allows 4000).
 ## 4. Translate
 
 Adapt, rather than machine-translate, into `uk`, `pl`, `ro`, `bg`, `pt-PT`, `kk`. Reuse the terminology of each
-language's section in `store/copy/store-listing.md` ("privacy", "analytics", "bug fixes"). That doc flags Kazakh as
-machine-quality; write it anyway, Play needs the file.
+language's section in `store/copy/store-listing.md` ("privacy", "analytics", "bug fixes"), and address the seller in
+each language's register (the table in `.claude/agents/localize.md`). That doc flags Kazakh as machine-quality; write
+it anyway, Play needs the file.
 
 No russian store listing, on either store, by product decision: add no `ru` or `ru-RU` folder under
 `.claude/tmp/release-metadata/`, add no russian section to `store-listing.md`, and delete a stray `ios/ru/` or

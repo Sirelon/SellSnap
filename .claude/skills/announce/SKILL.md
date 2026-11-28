@@ -67,8 +67,9 @@ delete every key you do not use.
 
 Copy follows AGENTS.md § Localization: from the seller's side, warm, short, no cause, no
 blame. Post the English title, body and button text to the owner and wait for approval (AGENTS.md rule 6).
-Then write all eight languages. `ru` is a byte copy of `uk`; the script refuses a file where
-they differ. Post the Ukrainian before publishing.
+Then write all eight languages by the translation guidelines in `.claude/agents/localize.md`:
+each language has one register and its own marketplace terms. `ru` is a byte copy of `uk`; the
+script refuses a file where they differ. Post the Ukrainian before publishing.
 
 Done when the owner approved the English and the file has no placeholder left.
 

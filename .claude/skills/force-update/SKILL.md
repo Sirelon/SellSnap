@@ -51,7 +51,8 @@ document id, for example `force-update-ios-3.11.json`. Then:
 - Replace the template's title and body with a warm, short message in every app language:
   it works again, update, a short sorry (AGENTS.md § Localization, be warm and short). No
   cause, no blame. Write it from the owner's request and publish, no extra approval round.
-  `force-update-ios-4.0.json` is the reference.
+  `force-update-ios-4.0.json` is the reference; each language keeps its register (the table in
+  `.claude/agents/localize.md`).
 - `ru` is a byte copy of `uk`. The script refuses a file where they differ.
 
 Done when the file has no placeholder left.
