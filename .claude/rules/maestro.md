@@ -13,6 +13,17 @@ picked through the OS picker.
 
 Store screenshots do not come from Maestro: the `sellsnap-screenshots` skill renders them headless.
 
+## iOS simulators
+
+- **Boot one simulator for a Maestro run.** With two booted, their drivers contend for one port
+  and Maestro answers with the other device's screen: `hierarchy`, `inspect_screen` and
+  screenshots look plausible and are wrong, so good `testTag`s seem to be missing. To switch
+  device in one session, first run `pkill -9 -f "simulator-server ios"; pkill -9 -f
+  maestro-driver-iosUITests-Runner; pkill -9 -f "xcodebuild test-without-building"`. When a
+  hierarchy looks wrong, compare its size with `xcrun simctl io <udid> screenshot`.
+- Use the Maestro MCP server or the `maestro` CLI on a simulator, never both: the second one
+  fails with "iOS driver not ready". Reboot the simulator to recover.
+
 ## OLX login flow (`olx_login_ro.yaml`)
 
 - A clean OLX login on iOS needs `xcrun simctl erase` plus reinstall: `clearState` and even an
@@ -20,6 +31,4 @@ Store screenshots do not come from Maestro: the `sellsnap-screenshots` skill ren
 - `inputText` on a loaded device can add a stray first character ("6sirelon@…", "vsirelon@…").
   The flow retypes until the e-mail reads back exactly and stops before the password otherwise:
   a wrong login counts against the OLX account.
-- Do not mix the Maestro MCP server and the `maestro` CLI on the same iOS simulator: the second
-  one fails with "iOS driver not ready". Reboot the simulator to recover.
 - The launch announcement dialog hides the home screen from Maestro; wait for `(OK|New listing)`.

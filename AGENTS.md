@@ -60,11 +60,15 @@ anything above that does not apply.
   the branch and open a PR against `main`. Never push a worktree's commits to `main` directly.
 - On a checkout of `main` itself, commit and push to `main` once the change compiles. Create a
   branch or a PR there only when the owner asks.
+- Start every task, a read-only one included, with `git fetch origin && git merge origin/main`
+  into the current branch. Conclusions drawn from a checkout behind `main` have been wrong.
 - Name a new branch `feature/SIR-XX-short-description` or `bugfix/SIR-XX-short-description`.
 - Other sessions commit to this checkout too. Before you rewrite local unpushed commits (a soft
   reset to squash WIP), list them with `git log origin/main..HEAD --format='%h %ad %s'` and keep
   every commit that is not yours: one reset once dropped the owner's own commit from `main`.
 - The owner merges every PR. Open it, report it, and leave it open; never run `gh pr merge`.
+- Asked to fix PR review comments, run the whole loop in one pass: fix, compile, commit, push,
+  reply on each thread with the commit, resolve the thread.
 - Leave the worktree and its Conductor workspace in place after the merge; the owner archives them.
 - Commit subject: one imperative sentence that says what changed, with no ticket prefix. When the
   commit implements a Linear ticket, name the ticket id in the body.
@@ -137,6 +141,10 @@ build and checks every pending ticket in one pass.
 - Desktop run: `OPENAI_KEY=sk-... ./gradlew :composeApp:run` (desktop calls OpenAI directly)
 - Deploy the OpenAI proxy: `cd functions && npm install && npm run deploy`; the account it needs is in `.claude/rules/secrets-config.md`
 - Install on a device: the `install-mobile-app` skill. Release: the `sellsnap-release` skill.
+- A change that needs a device check gets it on the running Android emulator, even when another
+  app is in front; "not verified" in a report is for what no emulator can show. Boot an emulator
+  with plain `emulator -avd <name>`: a snapshot flag once restored an old snapshot and wiped the
+  OLX login. On a device with two displays, `screencap` needs `-d <display id>`.
 
 ## Conventions
 
