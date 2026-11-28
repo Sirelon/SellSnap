@@ -7,8 +7,7 @@ paths:
 
 # ViewModels and their tests
 
-- Every seller VM extends `BaseViewModel<State, Event, Effect>` from `features/common/presentation/BaseViewModel.kt`.
-- Contracts live in `*Contract.kt` files with sealed `Event` and sealed `Effect` interfaces.
+- Which view models extend `BaseViewModel`: AGENTS.md, Conventions. A contract (`*Contract.kt`) declares `Event` and `Effect` as sealed interfaces.
 - State updates use `setState { it.copy(...) }`. One-shot side effects use `postEffect(...)`.
 - Streaming repositories return `Flow<T>`; VMs subscribe via `.launchIn(viewModelScope)` and use `.catch { ... }` to keep the stream alive across transient errors. `PreviewAdViewModel` is the canonical reference. One-shot OLX reads (`MyAdvertsRepository`, `MessagesRepository`) are `suspend` calls wrapped in `withAccountToken`; the VM owns retries and polling.
 - `CategoriesRepository` caches the filtered category tree per country, and only a tree that

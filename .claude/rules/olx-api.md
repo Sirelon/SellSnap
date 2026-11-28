@@ -51,6 +51,16 @@ the rest is how this app shipped two wrong status meanings.
   2026-11-25), so a guest never calls them. `CategoriesRepository` reads with the seller's token
   and falls back to the app's own `client_credentials` token (`createOlxAppHttpClient`) when the
   market has no usable account. That token lives 900 s (86400 s in kz) and has no refresh token.
+- **A refresh token dies after a month without use.** It is valid for one month (2592000 s), OLX
+  issues a new one each day, and one that goes unused for a month is invalidated: the seller must
+  log in again (`developer.olx.ua` swagger v2, `info.description`, "Grant type: refresh_token",
+  2026-11-28). Every refresh stores the refresh token it returns. On app start
+  `SellerAccountRepository.runKeepAliveRefresh` refreshes each usable account not refreshed for
+  20 days; an app that stays closed for a month still loses the login. The spec has no revoke or
+  introspect endpoint (same yaml, `paths`), so disconnecting an account only forgets its tokens
+  on the device.
+- Rate limit: 4500 requests per IP address in 5 minutes; above that the IP is blocked for 30
+  minutes and every request returns a 403 page (`developer.olx.pl/docs/faq`, 2026-11-28).
 - For live probes without a user account — token minting, routing checks — use
   `.claude/skills/olx-api-verify`. Never attempt an OLX login.
 

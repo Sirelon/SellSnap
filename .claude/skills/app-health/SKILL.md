@@ -29,7 +29,8 @@ comes from a query run in this session; the queries live in [queries.md](queries
 
 ## Steps
 
-1. **Pull `main`** (`git pull --rebase`), so the fix check in step 3 sees the latest work.
+1. **Merge `main`** (`git fetch origin && git merge origin/main`, AGENTS.md § Git), so the fix
+   check in step 3 reads the latest code and history.
 2. **Run every query in queries.md** for the last 14 days.
 3. **Match each crash and error to a fix.** For each Crashlytics issue: read the message, find
    the code it points at, and check `git log` since the last release bump

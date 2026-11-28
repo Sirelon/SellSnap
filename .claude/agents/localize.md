@@ -1,6 +1,6 @@
 ---
 name: localize
-description: Translates and adapts string resources into all supported SellSnap locales. Use after any key is added or changed in composeApp/src/commonMain/composeResources/values/strings.xml. Pass the list of added/changed keys if known; otherwise it detects them itself.
+description: Translates and adapts SellSnap text into every supported language by the repo's translation rules. Use after any key is added or changed in composeApp/src/commonMain/composeResources/values/strings.xml; pass the list of added/changed keys if known, otherwise it detects them itself. Also translates other text handed to it (release-notes JSON, store screenshot captions); name the file or text and the languages.
 tools: Read, Edit, Grep, Glob, Bash
 model: sonnet
 ---
@@ -34,6 +34,18 @@ This applies to **in-app UI strings only**. Store listing copy (Play/App Store d
 4. **Insert each key into each locale file at the same relative position and under the same section comment as in the base file.** Create the section comment if the locale file lacks it. Never reorder existing keys.
 5. **Sync `values-ru` from `values-uk`**: `cp composeApp/src/commonMain/composeResources/values-uk/strings.xml composeApp/src/commonMain/composeResources/values-ru/strings.xml`. Do this last, after `values-uk` has every new/updated key — don't write to `values-ru` any other way.
 6. **Self-verify** with the parity check, then report which keys were written to which locales.
+
+## Other text
+
+Callers also hand you text that is not `strings.xml`: the release-notes JSON, the screenshot
+captions in `store/copy/copy.json`. Then:
+
+- The translation guidelines below apply unchanged. Workflow, Never and the parity check are for
+  `strings.xml` only.
+- Translate into the languages the caller names, and edit the file or return the text as the
+  caller asks.
+- A target with a `ru` field (in-app content: release notes, announcements) gets the `uk` text
+  copied into it. A target without one (store text, captions) gets no `ru`.
 
 ## Translation guidelines
 

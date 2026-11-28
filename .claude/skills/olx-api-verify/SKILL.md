@@ -45,7 +45,8 @@ file — use them only in the in-session curl call. They already live (hardcoded
 ## 2. Mint a client_credentials token
 
 Send a JSON body and the `Version: 2.0` header. Scope `v2 read` is enough for the read
-endpoints. Token TTL is 24h (`expires_in: 86400`).
+endpoints. The token lives 900 s (86400 s in kz) and has no refresh token: mint a new one
+when a request answers 401.
 
 ```bash
 D=$(mktemp -d)   # session directory for captured JSON, used in step 3
@@ -97,7 +98,8 @@ A quick analyzer:
 python3 - "$D" <<'PY'
 import json,sys
 from collections import defaultdict
-for f in ["$D/categories.json","$D/attributes.json"]:
+for name in ["categories.json","attributes.json"]:
+    f=sys.argv[1]+"/"+name
     d=json.load(open(f)); data=d.get("data") or []
     keys=set().union(*[set(x) for x in data]) if data else set()
     t=defaultdict(set); n=defaultdict(int)
@@ -132,10 +134,11 @@ Never commit tokens or captured payloads that contain tokens.
 
 ## Reference: Response classes ↔ live JSON (baseline)
 
-Live JSON verified 2026-07-20 — **all 5 live countries (PT/RO/PL/UA/BG) return an identical schema**
-for these three endpoints, and `client_credentials` token minting works for each. Category
-counts differ (BG ~1.2k → PL ~3.1k) but field shapes match, so the UA regression fixtures
-are representative of every country.
+Live JSON verified 2026-07-20 — **PT, RO, PL, UA and BG return an identical schema** for these
+three endpoints. Category counts differ (BG ~1.2k → PL ~3.1k) but field shapes match, so the UA
+regression fixtures are representative of those five. KZ joined later: on 2026-11-25 its token
+minted and all three endpoints answered 200 (KDoc on `createOlxAppHttpClient`), but its schema
+has not been diffed. Diff it before relying on a KZ field.
 
 - **`GET categories`** → item keys `id`(int), `name`(str), `parent_id`(int, `0`=root),
   `is_leaf`(bool), **`photos_limit`(int)**. All non-null in practice.

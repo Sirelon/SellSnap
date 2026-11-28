@@ -14,8 +14,8 @@ yourself, publish it, and report once at the end. Stop to ask only when a step f
 
 The run uploads to Play internal testing and TestFlight, prepares the App Store draft (`fastlane ios release`,
 which never submits), and submits that draft for review as its last action (step 12). The draft's release type is
-`AFTER_APPROVAL`, so Apple publishes it on approval. Promoting on Play (`fastlane android release`) is the owner's
-one manual step. Background for each step: [reference.md](reference.md).
+`AFTER_APPROVAL`, so Apple publishes it on approval. Promoting on Play is the owner's manual step: the service
+account may not release to production (reference, "Play production promotion"). Background for each step: [reference.md](reference.md).
 
 ## 1. Pull the latest
 
@@ -127,8 +127,9 @@ limit; App Store allows 4000).
 ## 4. Translate
 
 Adapt, rather than machine-translate, into `uk`, `pl`, `ro`, `bg`, `pt-PT`, `kk`. Reuse the terminology of each
-language's section in `store/copy/store-listing.md` ("privacy", "analytics", "bug fixes"). That doc flags Kazakh as
-machine-quality; write it anyway, Play needs the file.
+language's section in `store/copy/store-listing.md` ("privacy", "analytics", "bug fixes"), and address the seller in
+each language's register (the table in `.claude/agents/localize.md`). That doc flags Kazakh as machine-quality; write
+it anyway, Play needs the file.
 
 No russian store listing, on either store, by product decision: add no `ru` or `ru-RU` folder under
 `.claude/tmp/release-metadata/`, add no russian section to `store-listing.md`, and delete a stray `ios/ru/` or
@@ -140,8 +141,8 @@ Done when: all 6 translations exist and each is at most 500 characters.
 
 Reference: "Locales", "Where the text goes". Paths are under `.claude/tmp/release-metadata/`.
 
-- Android, 6 Play locales `uk, pl-PL, ro, bg, pt-PT, kk`: `android/<play-locale>/changelogs/<NEW_CODE>.txt`. Write
-  no `en-US` file and keep `android/` free of other locale folders.
+- Android, 7 Play locales `en-US, uk, pl-PL, ro, bg, pt-PT, kk`: `android/<play-locale>/changelogs/<NEW_CODE>.txt`.
+  `en-US` takes the step 3 text as it is. Keep `android/` free of other locale folders.
 - iOS, 5 App Store locales `en-US, uk, pl, ro, pt-PT`: overwrite `ios/<appstore-locale>/release_notes.txt`, then
   overwrite `ios/RELEASE_NOTES_VERSION` with `<NEW_CODE>` (bare number).
 - `store/copy/store-listing.md`: in each of the 7 language sections (English included), replace the
@@ -151,7 +152,7 @@ Reference: "Locales", "Where the text goes". Paths are under `.claude/tmp/releas
   resupplies it on every ship. Reference: "Promotional text and the App Store draft".
 - A fresh worktree lacks these gitignored files: copy any missing one from another checkout.
 
-Done when: 6 non-empty `<NEW_CODE>.txt` changelogs, 5 `release_notes.txt` files and a matching `RELEASE_NOTES_VERSION`
+Done when: 7 non-empty `<NEW_CODE>.txt` changelogs, 5 `release_notes.txt` files and a matching `RELEASE_NOTES_VERSION`
 exist, and `store-listing.md` shows the new version in all 7 sections. `ship.sh` hard-fails otherwise.
 
 ## 6. Ship it
@@ -249,9 +250,14 @@ answer: say so.
 
 ## 12. Commit, push, report
 
-Commit and push to `main` everything the run changed in tracked files: `version.properties`,
+Commit everything the run changed in tracked files: `version.properties`,
 `iosApp/iosApp.xcodeproj/project.pbxproj`, `store/copy/store-listing.md`, `scripts/release-notes.json`, and `docs/`
-when step 9 ran (GitHub Pages serves `docs/` from `main`). The release-metadata files are gitignored.
+when step 9 ran. The release-metadata files are gitignored. The subject is `Release version X.Y with <theme>`: the
+`force-update` skill lists releases by that prefix.
+
+Push as AGENTS.md § Git says: from the main checkout straight to `main`; from a worktree, push the branch and open a
+PR with the same title for the owner to merge. Until he merges it, `main` holds the old version and a `docs/` change
+from step 9 is not live (GitHub Pages serves `docs/` from `main`).
 
 Then submit the App Store draft for review. It comes last because a version in review rejects banner placements
 (step 7) and `fastlane ios release` (step 9):
@@ -273,9 +279,9 @@ sub.submit_for_review
 Skip it when step 6 printed the in-review warning: the earlier version is still in review.
 
 Report once: the version shipped, the English store notes (other languages live in `store-listing.md`), the surfaces
-updated, what was verified live, and the App Store state (`WAITING_FOR_REVIEW`). End with the owner's one step:
-promote on Play. Then list every open Linear ticket in the Sirelon team whose title starts with "After release:"
+updated, what was verified live, and the App Store state (`WAITING_FOR_REVIEW`). End with the owner's steps:
+promote on Play, and merge the release PR when the run opened one. Then list every open Linear ticket in the Sirelon team whose title starts with "After release:"
 (today SIR-198, Kazakhstan on both stores): each is a step for once this version is live.
 
-Done when: tracked files are clean in `git status`, `main` is pushed, and the new App Store version is
-`WAITING_FOR_REVIEW`.
+Done when: tracked files are clean in `git status`, `main` is pushed or the release PR is open, and the new App
+Store version is `WAITING_FOR_REVIEW`.

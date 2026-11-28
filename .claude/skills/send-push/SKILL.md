@@ -17,7 +17,8 @@ app, so a test sent to `all` or `all-<lang>` reaches real users.
 
 A campaign goes to `all`, `all-<lang>` or a condition. Its title and body are user-facing copy:
 the owner approves the text in every language before it is sent (AGENTS.md rule 6), unless
-the owner's request already gives the message; then write it in every language and send.
+the owner's request already gives the message; then write it in every language and send. Each
+language keeps its register (the table in `.claude/agents/localize.md`).
 
 Done when the target is fixed and, for a campaign, the owner approved the text.
 
@@ -32,7 +33,7 @@ Done when FCM answers with a message name (`projects/sellsnap-6e85c/messages/…
 
 ## 3. Pair a campaign with an announcement
 
-Users who declined notifications see only the in-app announcement. Publish an `announcements`
-doc with the same message (`.claude/rules/announcements.md`).
+Users who declined notifications see only the in-app announcement. Publish one with the same
+message through the `announce` skill.
 
 Done when the doc is live, or the owner said the push stands alone.
