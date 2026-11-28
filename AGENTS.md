@@ -114,9 +114,9 @@ build and checks every pending ticket in one pass.
 | `androidApp/` | Thin Android wrapper: `MainActivity`, the push service, OLX auth deep links |
 | `iosApp/` | Xcode entry point, a SwiftUI wrapper around the shared framework |
 | `shared/` | Config and platform helpers used by app and server: BuildKonfig secrets, the Supabase client, `PlatformTargets` |
-| `server/` | Minimal Ktor JVM backend. App business logic does not live here |
+| `server/` | Minimal Ktor JVM backend, and the design doc of the Threads promotion agent (`THREADS-AGENT-DESIGN.md`). App business logic does not live here |
 | `functions/` | Firebase Cloud Functions (TypeScript, Node 22), outside the Gradle build: the `openai` proxy |
-| `docs/` | The public website; GitHub Pages serves it from `main` (landing page, privacy policy, terms, support). Documentation goes elsewhere |
+| `docs/` | The public website; GitHub Pages serves it from `main` (landing page, privacy policy, terms, support). Documentation lives in this file, `.claude/rules/`, `.claude/skills/` and `research/` |
 | `store/`, `brand/`, `Design/` | Store listing text and images, brand sources, store banner sources |
 | `research/` | Spike write-ups that code comments cite as their source |
 | `.maestro/`, `scripts/` | UI flows and their runner scripts; `scripts/ship.sh` is the release script |
@@ -124,7 +124,7 @@ build and checks every pending ticket in one pass.
 
 - Gradle projects: `:composeApp`, `:androidApp`, `:server`, `:shared`. Version catalog: `gradle/libs.versions.toml`.
 - **Directories say `com/sirelon/aicalories/`; the Kotlin package is `com.sirelon.sellsnap`.** A path in this file that starts with `features/`, `navigation/`, `designsystem/`, `startup/` or `di/` is relative to `composeApp/src/commonMain/kotlin/com/sirelon/aicalories/`. Analytics is the exception: `composeApp/src/commonMain/kotlin/com/sirelon/sellsnap/analytics/`.
-- Source sets beyond the usual ones: `dataStoreMain` (Android, JVM, iOS: datastore and SQLDelight) and `jsWasmMain` (JS + Wasm). `kotlin.mpp.applyDefaultHierarchyTemplate=false` is set on purpose.
+- Source sets beyond the usual ones: `dataStoreMain` (Android, JVM, iOS: datastore and SQLDelight), `mobileMain` (Android, iOS: the Firebase-backed modules) and `jsWasmMain` (JS + Wasm). `kotlin.mpp.applyDefaultHierarchyTemplate=false` is set on purpose, so a source set exists only when `composeApp/build.gradle.kts` creates it.
 - Entry points: `App.kt` (root composable), `androidApp/.../MainActivity.kt`, `iosApp/iosApp/iOSApp.swift`, `composeApp/src/jvmMain/.../main.kt`, `composeApp/src/wasmJsMain/.../main.kt`, `server/.../Application.kt`, `functions/src/index.ts`.
 - Xcode builds the shared framework through `:composeApp:embedAndSignAppleFrameworkForXcode`; the build phase skips it when `OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED=YES`.
 
@@ -135,14 +135,14 @@ build and checks every pending ticket in one pass.
 - CI (`.github/workflows/ci.yml`) runs the compile check and the unit tests on every pull request and every push to `main`.
 - Android debug APK: `./gradlew :androidApp:assembleDebug`
 - Desktop run: `OPENAI_KEY=sk-... ./gradlew :composeApp:run` (desktop calls OpenAI directly)
-- Deploy the OpenAI proxy: `cd functions && npm install && npm run deploy`
+- Deploy the OpenAI proxy: `cd functions && npm install && npm run deploy`; the account it needs is in `.claude/rules/secrets-config.md`
 - Install on a device: the `install-mobile-app` skill. Release: the `sellsnap-release` skill.
 
 ## Conventions
 
 - Shared logic lives in `composeApp/src/commonMain`; platform code lives in `androidMain`, `iosMain` and the other platform source sets.
 - Business logic lives in view models or domain services. Composables and navigation render and route.
-- Every view model extends `BaseViewModel<State, Event, Effect>` (`features/common/presentation/BaseViewModel.kt`) with its contract in `*Contract.kt`. A feature is some of `data/`, `di/`, `presentation/`, `ui/`, `model/`.
+- A screen's view model extends `BaseViewModel<State, Event, Effect>` (`features/common/presentation/BaseViewModel.kt`) with its contract in `*Contract.kt`. The shell view models (navigation, the launch dialogs, the messages badge) are plain `ViewModel`s. A feature is some of `data/`, `di/`, `presentation/`, `ui/`, `model/`.
 - Repair a crash or a missing DI binding where it starts; a null check that hides it is a second bug.
 - Before writing a parser, matcher or other mechanism, check whether a library already in the
   build provides it: search its docs (the matching skill, Context7, the Google dev MCP tools) and
@@ -241,7 +241,6 @@ build and checks every pending ticket in one pass.
   - `features/seller/ad/data/PostAdvertRequestMapper.kt`
 - Change seller profile fetch/edit/logout or publish-blocking contact-name recovery:
   - `features/seller/profile/`
-  - `features/seller/ad/AdRootScreen.kt`
   - `features/seller/ad/preview_ad/PreviewAdViewModel.kt`
 - Change seller ad flow timing / ready-to-publish elapsed-time behavior:
   - `features/seller/ad/AdFlowTimerStore.kt`

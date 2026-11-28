@@ -32,7 +32,7 @@ Done when FCM answers with a message name (`projects/sellsnap-6e85c/messages/…
 
 ## 3. Pair a campaign with an announcement
 
-Users who declined notifications see only the in-app announcement. Publish an `announcements`
-doc with the same message (`.claude/rules/announcements.md`).
+Users who declined notifications see only the in-app announcement. Publish one with the same
+message through the `announce` skill.
 
 Done when the doc is live, or the owner said the push stands alone.

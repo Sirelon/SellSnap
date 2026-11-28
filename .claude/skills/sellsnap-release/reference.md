@@ -59,7 +59,7 @@ Apple carries neither promotional text nor What's New into a new App Store versi
 - creates or updates the version draft;
 - resupplies `release_notes.txt` and `promotional_text.txt` for all 5 App Store locales through deliver's folder convention (`skip_metadata: false`);
 - attaches the build just uploaded (`skip_binary_upload: true`, no rebuild);
-- never submits for review: the draft waits for a deliberate click, and releases automatically once Apple approves it (`automatic_release: true`).
+- never submits for review. SKILL.md step 12 submits the draft, and Apple releases it on approval (`automatic_release: true`).
 
 The resupply keeps the promotional text from going blank, so the wording stays as it is. Rewrite `promotional_text.txt` only when the request asks to change the pitch.
 

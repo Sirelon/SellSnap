@@ -72,7 +72,7 @@ bundle exec fastlane ios beta
 # no build selected. Preparing the draft here keeps that from being manual work every
 # release: it creates/updates the version, resupplies both fields for all 5 locales from
 # .claude/tmp/release-metadata/ios/, and attaches the build just uploaded. It does NOT
-# submit for review - that stays a deliberate click in App Store Connect.
+# submit for review - the sellsnap-release skill does that as its last step.
 #
 # Non-fatal on purpose: both binaries are already uploaded by this point, and the one
 # expected failure here is a version currently in review, which cannot be edited. Nothing

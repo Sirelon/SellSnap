@@ -29,11 +29,11 @@ comes from a query run in this session; the queries live in [queries.md](queries
 
 ## Steps
 
-1. **Pull `main`** (`git pull --rebase`), so the fix check in step 3 sees the latest work.
+1. **Fetch `main`** (`git fetch origin`), so the fix check in step 3 sees the latest work.
 2. **Run every query in queries.md** for the last 14 days.
 3. **Match each crash and error to a fix.** For each Crashlytics issue: read the message, find
-   the code it points at, and check `git log` since the last release bump
-   (`git log --oneline -- version.properties`) for a fix. Classify it as `fixed on main`,
+   the code it points at, and check `git log origin/main` since the last release bump
+   (`git log --oneline origin/main -- version.properties`) for a fix. Classify it as `fixed on main`,
    `fixed in a release` (name the version), `open bug`, or `not ours` (no Play Store,
    network, App Attest). An open bug gets its causal chain in one line.
 4. **Close fixed issues** in Crashlytics right away; the regression email is the safety net.

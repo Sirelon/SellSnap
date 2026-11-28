@@ -194,10 +194,10 @@ Done when the file parses as JSON and the new version is its first entry.
 ## 7. Publish to Firestore
 
 `firestore.rules` blocks all client writes to `release-notes/*`, so this can't go through
-the app's own Firebase config — it needs an authenticated call as a project member.
-`gcloud` and `firebase` CLIs in this environment are already logged in as an account with
-access to the `sellsnap-6e85c` project (`firebase projects:list` to confirm) — reuse that
-rather than provisioning a new service-account key:
+the app's own Firebase config — it needs an authenticated call as a project member. The
+script uses the owner's `gcloud` login, which has access to the `sellsnap-6e85c` project
+(`gcloud projects describe sellsnap-6e85c` to confirm) — reuse that rather than provisioning
+a new service-account key:
 
 ```bash
 node scripts/publish-release-notes.mjs --dry-run   # prints what would be written, no network call

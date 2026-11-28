@@ -20,8 +20,9 @@ The token lives in app data: an uninstall, a `pm clear`, or a Maestro `clearStat
 one. `.maestro` flows that clear state need this skill first on a fresh device, and again after
 each wipe.
 
-Everything below goes through `scripts/appcheck_debug_token.py` (gcloud auth; run from
-anywhere). Never type the exchange URL into zsh by hand: `$APP_ID:exchangeDebugToken` is parsed
+Everything below goes through
+`python3 .claude/skills/appcheck-debug-token/scripts/appcheck_debug_token.py` (gcloud auth),
+written `…` in the commands below. Never type the exchange URL into zsh by hand: `$APP_ID:exchangeDebugToken` is parsed
 as a modifier and silently 404s.
 
 ## Fixed tokens (the normal case on a dev machine)
@@ -45,9 +46,8 @@ built without these files.
 
 1. Install and launch a debug build on the emulator:
    `./gradlew :androidApp:assembleDebug && adb -s emulator-5554 install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk && adb -s emulator-5554 shell am start -n com.sirelon.sellsnap/.MainActivity`
-2. `python3 .claude/skills/appcheck-debug-token/scripts/appcheck_debug_token.py android-token`
-   prints the token (logged at debug level under the provider's full class name when
-   `MainActivity` installs the factory; if it is missing, force-stop and relaunch the app).
+2. `… android-token` prints the token (logged at debug level under the provider's full class
+   name when `MainActivity` installs the factory; if it is missing, force-stop and relaunch the app).
 3. `… register --app android --token <uuid> --name "<AVD name> emulator (<machine>)"`
    registers and then verifies with a free `exchangeDebugToken` call.
 
@@ -65,7 +65,7 @@ built without these files.
 
 - `… list` shows what is registered; `… delete --app <android|ios> --name "<label>"` removes
   stale ones. Each token is a key to the proxy, so delete tokens for devices you no longer use.
-- Verification is free. A real generation call through the proxy costs a few gpt-4.1 tokens;
-  do not loop on it.
+- Verification is free. A real generation call through the proxy is a paid OpenAI call; do not
+  loop on it.
 - If registration succeeds but the app still gets 401, the app on the device predates the
   registration or its data was wiped since: run `android-token` / `ios-token` again and compare.

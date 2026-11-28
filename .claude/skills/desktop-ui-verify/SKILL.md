@@ -12,7 +12,8 @@ description: >-
 The desktop JVM target runs under Compose Hot Reload, and its MCP server (`compose-hot-reload` in
 `.mcp.json`, task `:composeApp:hotMcpServerJvm`) lets an agent drive the running window. Use it to
 see a `commonMain` UI change working before declaring it done; the shared UI (screens, design system,
-navigation, view models) is what it exercises. Plugin `1.2.0` on Compose Multiplatform `1.12.0`.
+navigation, view models) is what it exercises. Versions: `composeHotReload` and
+`composeMultiplatform` in `gradle/libs.versions.toml`.
 
 The server is not approved by default, because it starts a Gradle JVM with the session. When its
 tools (`status`, `reload`, `take_screenshot`, …) are missing, ask the owner to enable
