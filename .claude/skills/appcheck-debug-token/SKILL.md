@@ -21,8 +21,8 @@ one. `.maestro` flows that clear state need this skill first on a fresh device, 
 each wipe.
 
 Everything below goes through
-`python3 .claude/skills/appcheck-debug-token/scripts/appcheck_debug_token.py` (gcloud auth),
-written `…` in the commands below. Never type the exchange URL into zsh by hand: `$APP_ID:exchangeDebugToken` is parsed
+`python3 .claude/skills/appcheck-debug-token/scripts/appcheck_debug_token.py` (gcloud auth; the
+path is from the repo root), written `…` in the commands below. Never type the exchange URL into zsh by hand: `$APP_ID:exchangeDebugToken` is parsed
 as a modifier and silently 404s.
 
 ## Fixed tokens (the normal case on a dev machine)

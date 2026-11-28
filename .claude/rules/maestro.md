@@ -16,7 +16,7 @@ Store screenshots do not come from Maestro: the `sellsnap-screenshots` skill ren
 ## iOS simulators
 
 - **Boot one simulator for a Maestro run.** With two booted, their drivers contend for one port
-  and Maestro answers with the other device's screen: `hierarchy`, `inspect_screen` and
+  and Maestro answers with the other device's screen (Maestro 2.6.0, 2026-07-28): `hierarchy`, `inspect_screen` and
   screenshots look plausible and are wrong, so good `testTag`s seem to be missing. To switch
   device in one session, first run `pkill -9 -f "simulator-server ios"; pkill -9 -f
   maestro-driver-iosUITests-Runner; pkill -9 -f "xcodebuild test-without-building"`. When a

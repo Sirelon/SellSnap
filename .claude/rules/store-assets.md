@@ -19,7 +19,7 @@ material that is not a store asset lives under `brand/`.
 | `store/previews/` | Contact sheets the compositor writes for review. Not in git |
 | `store/docs/` | `README.md`: the layout of the generated assets |
 | `brand/` | App icon sources, Claude Design prototype files |
-| `Design/store-banners/<name>/` | App Store banner sources: `banner.html` is tracked, the images beside it are not. Made with the `store-banners` skill |
+| `Design/store-banners/<name>/` | App Store banner sources: `banner.html` is tracked, the images beside it are not. Made with the owner's global `store-banners` skill, which is outside this repo |
 
 Screenshot-to-caption pairing is an explicit manifest with a `why` per slot, never a filename
 index. Workflow, store rules and sizes: the `sellsnap-screenshots` skill.

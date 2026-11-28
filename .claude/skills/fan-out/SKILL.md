@@ -16,13 +16,14 @@ compile) are in AGENTS.md, Commands.
 ## 1. Freeze the design
 
 Decide everything two agents would share before the first one starts: a schema, a manifest, a
-contract, the names. An agent briefed before its manifest was final had its output fixed by hand.
+contract, the names. An agent briefed before its manifest was final had its output fixed by hand
+(store assets, 2026-08).
 
 Keep for yourself every call where one wrong answer spoils the work after it. Delegate breadth:
 one independent item per agent, a catalogue of many files, the check of a large output set.
 
-Check the inputs before anything is generated from them. A full render pass once ran twice before
-a source check that takes seconds found the worst bug.
+Check the inputs before anything is generated from them. In that same run a full render pass ran
+twice before a source check that takes seconds found the worst bug.
 
 Done when every item has one owner, you or one agent, and no file has two writers.
 
@@ -41,14 +42,14 @@ The brief is all the agent knows. Each one holds:
 
 - The goal, the ticket, the files to start from, and what is already ruled out.
 - A hypothesis marked as unverified: the agent names the causal chain first, and reports instead
-  of coding when the premise is wrong. Two of five agents in one run refuted their brief this
-  way; both findings were right.
+  of coding when the premise is wrong. Two of five agents refuted their brief this way on
+  2026-10-04 (SIR-136, SIR-137); both findings were right.
 - Setup: copy `local.properties` from the main checkout before the first build.
 - Before reporting: review its own diff, then `./gradlew :composeApp:compileAndroidMain` and
   `./gradlew :composeApp:jvmTest`, one Gradle task at a time. Never the Wasm/JS compile.
 - Whether it commits. The usual answer: commit on its branch, with the ticket id in the body.
-- The two closing blocks, word for word: the owner's hard limits for subagents, then "Subagent
-  limits" from AGENTS.md.
+- The two closing blocks, word for word: the owner's hard limits for subagents (his global
+  instructions, "Subagent briefs"), then "Subagent limits" from AGENTS.md.
 
 Done when every brief holds all six.
 
@@ -66,7 +67,7 @@ Every line, for every branch:
 
 - Read the full diff.
 - Trust what an agent observed and derive the conclusion again yourself, before it changes a
-  decision. In one measured run most severity calls were wrong: two "defective" assets were
+  decision. In the 2026-08 run most severity calls were wrong: two "defective" assets were
   fine, and a bug in one locale was reported for all of them. The observations still found real
   problems.
 - No AI attribution in its commits: `git log origin/main..<branch> --format=%B | grep -i
@@ -74,8 +75,8 @@ Every line, for every branch:
   to amend it out.
 - No russian text, and no new user-facing sentence without the owner's approval (AGENTS.md
   rule 6).
-- An analytics name says what the code checks. A `guest_copy` label once outlived its guest-only
-  condition and cost a rename round.
+- An analytics name says what the code checks. A `guest_copy` label outlived its guest-only
+  condition and cost a rename round (SIR-135, 2026-10-04).
 - Run the compile check and the unit tests yourself in the agent's worktree, then
   `git diff --check`.
 
