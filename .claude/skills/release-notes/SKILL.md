@@ -187,7 +187,7 @@ keys and `ru` equals `uk`.
 ## 6. Write `scripts/release-notes.json`
 
 Merge the new version into the array, newest first, `active: true`. This file is
-tracked — commit and push it to `main` with the rest of the release.
+tracked: commit it with the rest of the release and push as AGENTS.md § Git says.
 
 Done when the file parses as JSON and the new version is its first entry.
 

@@ -14,8 +14,8 @@ yourself, publish it, and report once at the end. Stop to ask only when a step f
 
 The run uploads to Play internal testing and TestFlight, prepares the App Store draft (`fastlane ios release`,
 which never submits), and submits that draft for review as its last action (step 12). The draft's release type is
-`AFTER_APPROVAL`, so Apple publishes it on approval. Promoting on Play (`fastlane android release`) is the owner's
-one manual step. Background for each step: [reference.md](reference.md).
+`AFTER_APPROVAL`, so Apple publishes it on approval. Promoting on Play is the owner's manual step: the service
+account may not release to production (reference, "Play production promotion"). Background for each step: [reference.md](reference.md).
 
 ## 1. Pull the latest
 
@@ -249,9 +249,14 @@ answer: say so.
 
 ## 12. Commit, push, report
 
-Commit and push to `main` everything the run changed in tracked files: `version.properties`,
+Commit everything the run changed in tracked files: `version.properties`,
 `iosApp/iosApp.xcodeproj/project.pbxproj`, `store/copy/store-listing.md`, `scripts/release-notes.json`, and `docs/`
-when step 9 ran (GitHub Pages serves `docs/` from `main`). The release-metadata files are gitignored.
+when step 9 ran. The release-metadata files are gitignored. The subject is `Release version X.Y with <theme>`: the
+`force-update` skill lists releases by that prefix.
+
+Push as AGENTS.md § Git says: from the main checkout straight to `main`; from a worktree, push the branch and open a
+PR with the same title for the owner to merge. Until he merges it, `main` holds the old version and a `docs/` change
+from step 9 is not live (GitHub Pages serves `docs/` from `main`).
 
 Then submit the App Store draft for review. It comes last because a version in review rejects banner placements
 (step 7) and `fastlane ios release` (step 9):
@@ -273,9 +278,9 @@ sub.submit_for_review
 Skip it when step 6 printed the in-review warning: the earlier version is still in review.
 
 Report once: the version shipped, the English store notes (other languages live in `store-listing.md`), the surfaces
-updated, what was verified live, and the App Store state (`WAITING_FOR_REVIEW`). End with the owner's one step:
-promote on Play. Then list every open Linear ticket in the Sirelon team whose title starts with "After release:"
+updated, what was verified live, and the App Store state (`WAITING_FOR_REVIEW`). End with the owner's steps:
+promote on Play, and merge the release PR when the run opened one. Then list every open Linear ticket in the Sirelon team whose title starts with "After release:"
 (today SIR-198, Kazakhstan on both stores): each is a step for once this version is live.
 
-Done when: tracked files are clean in `git status`, `main` is pushed, and the new App Store version is
-`WAITING_FOR_REVIEW`.
+Done when: tracked files are clean in `git status`, `main` is pushed or the release PR is open, and the new App
+Store version is `WAITING_FOR_REVIEW`.
