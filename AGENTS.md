@@ -78,17 +78,9 @@ anything above that does not apply.
 
 ## Fan-out with several agents
 
-- Each item gets a Linear ticket first, so its branch and commits carry a `SIR-XX` key.
-- One agent per item, each in its own worktree and branch. The agent reviews its own diff and
-  compiles before it reports.
-- The lead reads the full diff, then opens a PR for the branch as in Git above. After the owner
-  merges it, the lead runs the compile check and the unit tests on `main`.
-- At most two agents run Gradle at once, and each runs its Gradle tasks one after another. Six
-  building agents in parallel took the Mac's load average past 40 and killed every session.
-- A worktree's `local.properties` is a one-time copy and goes stale: copy it from the main
-  checkout before building, and never commit it.
-- The Wasm/JS compile does not fit a 600 s agent timeout; the lead runs it in the background.
-- The lead keeps a progress log in `.claude/tmp/orchestration-<date>.md`.
+Before two or more agents edit or build this repo, follow the `fan-out` skill
+(`.claude/skills/fan-out/SKILL.md`): a ticket and a worktree per item, the brief, the lead's
+review, the progress log. The build limits in Commands hold for every agent.
 
 ## Linear ticket status after merge
 The owner merges finished work into the default branch through its PR, later installs the fresh
@@ -137,6 +129,13 @@ build and checks every pending ticket in one pass.
 - Compile check (fast): `./gradlew :composeApp:compileAndroidMain`
 - Unit tests: `./gradlew :composeApp:jvmTest` (the shared tests run on the JVM target)
 - CI (`.github/workflows/ci.yml`) runs the compile check and the unit tests on every pull request and every push to `main`.
+- At most two sessions or agents run Gradle at once, and each runs its Gradle tasks one after
+  another. Six building agents in parallel took the Mac's load average past 40 and killed every
+  session.
+- A worktree's `local.properties` is a one-time copy and goes stale: copy it from the main
+  checkout before building, and never commit it.
+- The Wasm/JS compile does not fit a 600 s agent timeout: run it in the background, from the
+  session that leads.
 - Android debug APK: `./gradlew :androidApp:assembleDebug`
 - Desktop run: `OPENAI_KEY=sk-... ./gradlew :composeApp:run` (desktop calls OpenAI directly)
 - Deploy the OpenAI proxy: `cd functions && npm install && npm run deploy`; the account it needs is in `.claude/rules/secrets-config.md`
