@@ -4,11 +4,11 @@ Facts behind the steps in `SKILL.md`. Read the section a step points to.
 
 ## Locales
 
-Google Play and App Store Connect use different locale strings for the same language. Neither store covers all 8 in-app languages: each store has only the listing locales someone configured for it.
+Google Play and App Store Connect use different locale strings for the same language. Each store has only the listing locales someone configured for it.
 
 | Language | Google Play locale | Play listing exists? | App Store locale | Apple support |
 | --- | --- | --- | --- | --- |
-| English | `en-US` | No (no title configured; confirmed by downloading the live listing) | `en-US` | yes (live in App Store Connect) |
+| English | `en-US` | yes (since 2026-11-28) | `en-US` | yes |
 | Ukrainian | `uk` | yes | `uk` | yes |
 | Polish | `pl-PL` | yes | `pl` | yes |
 | Romanian | `ro` | yes | `ro` | yes |
@@ -16,10 +16,10 @@ Google Play and App Store Connect use different locale strings for the same lang
 | Portuguese (Portugal) | `pt-PT` | yes | `pt-PT` | yes |
 | Kazakh | `kk` | yes | none | not supported by Apple |
 
-- Android has 6 real locales: `uk, pl-PL, ro, bg, pt-PT, kk`.
+- Android has 7 real locales: `en-US, uk, pl-PL, ro, bg, pt-PT, kk`.
 - iOS has 5 real locales: `en-US, uk, pl, ro, pt-PT`.
 - Download the live Play listing with `bundle exec fastlane run download_from_play_store package_name:com.sirelon.sellsnap json_key:fastlane/google-play-key.json metadata_path:<fresh-empty-dir>`. Use a directory that does not exist yet: supply silently does nothing on an existing one.
-- Play rejects a changelog for a locale without a base listing, and the whole edit fails. Google validates atomically at commit time, so the error can name any locale, not the one that lacks the listing. Add `en-US` to the Android changelog automation only after creating that Play listing in full (title, descriptions, everything; drafted copy is in `store/copy/store-listing.md`).
+- Play rejects a changelog for a locale without a base listing, and the whole edit fails. Google validates atomically at commit time, so the error can name any locale, not the one that lacks the listing. A new locale joins the changelog automation only after its Play listing exists in full: title, short description and full description, read back with the download above.
 - App Store `en-US` state on 2026-08-27 (first production submission): the localization existed but had no Description, Keywords or Support URL. `uk`, `pl`, `ro` and `pt-PT` had complete listings. A missing-field error from `fastlane ios release` points at `en-US` first.
 - When the real locale sets change, update this table and `ANDROID_LOCALES` in `scripts/ship.sh` together. The `ship.sh` changelog guard checks `ANDROID_LOCALES`; a mismatch makes it check locales that `metadata_path` no longer contains.
 
@@ -29,7 +29,7 @@ The files below are mechanical fastlane inputs, not content worth versioning. Th
 
 | File | Read by | Notes |
 | --- | --- | --- |
-| `android/<play-locale>/changelogs/<version_code>.txt` | `upload_to_play_store` (supply), through `metadata_path: ANDROID_METADATA_DIR` | The filename is the new numeric version code, e.g. `9.txt`. One file per real Play locale (6). supply scans every locale folder under `android/`, so a stray folder for a locale without a Play listing breaks the upload. |
+| `android/<play-locale>/changelogs/<version_code>.txt` | `upload_to_play_store` (supply), through `metadata_path: ANDROID_METADATA_DIR` | The filename is the new numeric version code, e.g. `9.txt`. One file per real Play locale (7). supply scans every locale folder under `android/`, so a stray folder for a locale without a Play listing breaks the upload. |
 | `ios/<appstore-locale>/release_notes.txt` | `upload_to_app_store` (deliver, `ios release` lane, `metadata_path: IOS_METADATA_DIR`) and the `ios beta` lane's `localized_build_info` | pilot has no folder convention, so the Fastfile reads these files by hand for TestFlight. One text serves TestFlight "What to Test" and the App Store release notes. One file per App Store locale (5), overwritten each release, no version in the filename. |
 | `ios/RELEASE_NOTES_VERSION` | `scripts/ship.sh` guard only | Plain text, the version code, e.g. `9`. It proves the iOS notes were refreshed for this build. |
 | `ios/<appstore-locale>/promotional_text.txt` | `upload_to_app_store` (deliver, `ios release` lane only) | TestFlight has no promotional text, so the `ios beta` lane never reads it. See "Promotional text and the App Store draft". |

@@ -140,8 +140,8 @@ Done when: all 6 translations exist and each is at most 500 characters.
 
 Reference: "Locales", "Where the text goes". Paths are under `.claude/tmp/release-metadata/`.
 
-- Android, 6 Play locales `uk, pl-PL, ro, bg, pt-PT, kk`: `android/<play-locale>/changelogs/<NEW_CODE>.txt`. Write
-  no `en-US` file and keep `android/` free of other locale folders.
+- Android, 7 Play locales `en-US, uk, pl-PL, ro, bg, pt-PT, kk`: `android/<play-locale>/changelogs/<NEW_CODE>.txt`.
+  `en-US` takes the step 3 text as it is. Keep `android/` free of other locale folders.
 - iOS, 5 App Store locales `en-US, uk, pl, ro, pt-PT`: overwrite `ios/<appstore-locale>/release_notes.txt`, then
   overwrite `ios/RELEASE_NOTES_VERSION` with `<NEW_CODE>` (bare number).
 - `store/copy/store-listing.md`: in each of the 7 language sections (English included), replace the
@@ -151,7 +151,7 @@ Reference: "Locales", "Where the text goes". Paths are under `.claude/tmp/releas
   resupplies it on every ship. Reference: "Promotional text and the App Store draft".
 - A fresh worktree lacks these gitignored files: copy any missing one from another checkout.
 
-Done when: 6 non-empty `<NEW_CODE>.txt` changelogs, 5 `release_notes.txt` files and a matching `RELEASE_NOTES_VERSION`
+Done when: 7 non-empty `<NEW_CODE>.txt` changelogs, 5 `release_notes.txt` files and a matching `RELEASE_NOTES_VERSION`
 exist, and `store-listing.md` shows the new version in all 7 sections. `ship.sh` hard-fails otherwise.
 
 ## 6. Ship it
