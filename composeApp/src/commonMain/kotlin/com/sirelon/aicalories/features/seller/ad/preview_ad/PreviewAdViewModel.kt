@@ -1,5 +1,6 @@
 package com.sirelon.sellsnap.features.seller.ad.preview_ad
 
+import com.sirelon.sellsnap.features.seller.ad.AiFilledAttribute
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.snapshotFlow
@@ -134,6 +135,7 @@ private data class DraftStateEdit(
     val selectedCategoryId: Int?,
     val attemptId: String?,
     val conversationResponseId: String?,
+    val aiFilledAttributes: Map<String, AiFilledAttribute>,
 )
 
 class PreviewAdViewModel internal constructor(
@@ -261,6 +263,7 @@ class PreviewAdViewModel internal constructor(
                     selectedCategoryId = snapshot.selectedCategory?.id,
                     attemptId = snapshot.currentAttemptId,
                     conversationResponseId = snapshot.conversationResponseId,
+                    aiFilledAttributes = snapshot.aiFilledAttributes,
                 )
             }.distinctUntilChanged(),
             ::DraftEdit,
@@ -412,6 +415,7 @@ class PreviewAdViewModel internal constructor(
         location = restoredSavedState.location,
         currentAttemptId = filledAdvertisement.lastAttemptId,
         conversationResponseId = filledAdvertisement.conversationResponseId,
+        aiFilledAttributes = filledAdvertisement.aiFilledAttributes,
         // Guests never load OLX's currency list, and a publish can land before it arrives.
         currency = OlxCurrency.fallbackFor(olxCountryStore.current),
         generationId = generationSessionId,
@@ -817,6 +821,15 @@ class PreviewAdViewModel internal constructor(
                 AnalyticsEvents.AD_PUBLISH_SUCCEEDED,
                 generationParams + mapOf("account_index" to accountIndex, "status" to publishStatusBucket(data.status)),
             )
+            aiAttributeOutcomes(s.attributeItems, s.aiFilledAttributes).forEach { outcome ->
+                analytics.logEvent(
+                    AnalyticsEvents.AD_ATTRIBUTE_AI_OUTCOME,
+                    generationParams + outcome + mapOf(
+                        "country" to countryCode,
+                        "category_id" to (s.selectedCategory?.id ?: -1),
+                    ),
+                )
+            }
             s.currentAttemptId?.let { attemptId ->
                 adGenerationLogRepository.markPublished(
                     attemptId = attemptId,
@@ -1239,7 +1252,7 @@ class PreviewAdViewModel internal constructor(
                 ),
             )
             if (!polished.sameItem) {
-                refreshForNewItem(title = listing.title, responseId = polished.responseId)
+                refreshForNewItem(title = listing.title, description = merged)
             }
             highlightChangesSince(before)
         } catch (error: CancellationException) {
@@ -1256,11 +1269,11 @@ class PreviewAdViewModel internal constructor(
 
     /**
      * SIR-86: the polished listing names a different item, so the title, the category and the
-     * attributes follow it (owner, 2026-10-27). The attribute fill chains onto the polish turn,
-     * which holds the photos and the seller's instruction. A failure here leaves the polished
-     * description and price in place and says only that the category could not be found.
+     * attributes follow it (owner, 2026-10-27). The attribute fill reads the polished title and
+     * description with the photos. A failure here leaves the polished description and price in
+     * place and says only that the category could not be found.
      */
-    private suspend fun refreshForNewItem(title: String, responseId: ResponseId) {
+    private suspend fun refreshForNewItem(title: String, description: String) {
         val isGuest = currentState().isGuest
         // Guests have no category, and no title suggestion stream to skip.
         if (!isGuest) skipRestoredTitleSuggestion = true
@@ -1272,8 +1285,10 @@ class PreviewAdViewModel internal constructor(
             val attributes = categoriesRepository.getAttributes(category.id).first()
             val filled = try {
                 openAiClient.fillAdditionalInfo(
-                    previousResponseId = responseId,
                     attributes = attributes,
+                    title = title,
+                    description = description,
+                    images = currentState().images,
                     sellerPrompt = filledAdvertisement.sellerPrompt,
                 )
             } catch (error: CancellationException) {
@@ -1286,10 +1301,11 @@ class PreviewAdViewModel internal constructor(
             val categoryLabel = categoryPath(category)
             setState {
                 it.copy(
+                    aiFilledAttributes = filled,
                     categoryLabel = categoryLabel,
                     selectedCategory = category,
                     attributeItems = attributes.map { attribute ->
-                        OlxAttributeState(attribute = attribute, selectedValues = filled[attribute.code].orEmpty())
+                        OlxAttributeState(attribute = attribute, selectedValues = listOfNotNull(filled[attribute.code]?.value))
                     },
                     attributesLoadState = AttributesLoadState.Loaded,
                 )
@@ -1410,6 +1426,7 @@ class PreviewAdViewModel internal constructor(
             selectedCategoryId = edit.state.selectedCategoryId ?: listing.selectedCategoryId,
             lastAttemptId = edit.state.attemptId ?: listing.lastAttemptId,
             conversationResponseId = edit.state.conversationResponseId ?: listing.conversationResponseId,
+            aiFilledAttributes = edit.state.aiFilledAttributes,
             // This ViewModel's own record wins: a write that read the draft before
             // mintPublishExternalId stored the id must not put the draft back without it.
             publishExternalId = publishExternalId ?: listing.publishExternalId,
@@ -1485,4 +1502,29 @@ internal fun mergeRewrittenDescription(original: String, current: String, rewrit
     if (!current.startsWith(original)) return null
     val added = current.substring(original.length).trim()
     return if (added.isEmpty()) rewritten else appendDictatedText(rewritten, added)
+}
+
+/**
+ * SIR-215: one entry per published attribute the attribute fill had filled, for
+ * `ad_attribute_ai_outcome`: `attribute` (code), `confidence` (rounded to 2 decimals), `outcome`
+ * (`kept`, `changed` or `emptied`), `ai_value` and `final_value` (option codes; `final_value` is
+ * empty when emptied). Attributes outside the published category are not reported.
+ */
+internal fun aiAttributeOutcomes(
+    attributeItems: List<OlxAttributeState>,
+    aiFilled: Map<String, AiFilledAttribute>,
+): List<Map<String, Any>> = attributeItems.mapNotNull { item ->
+    val ai = aiFilled[item.attribute.code] ?: return@mapNotNull null
+    val finalValue = item.selectedValues.joinToString(",") { it.code }
+    mapOf(
+        "attribute" to item.attribute.code,
+        "confidence" to (ai.confidence * 100).roundToInt() / 100.0,
+        "outcome" to when {
+            item.selectedValues.isEmpty() -> "emptied"
+            finalValue == ai.value.code -> "kept"
+            else -> "changed"
+        },
+        "ai_value" to ai.value.code.take(100),
+        "final_value" to finalValue.take(100),
+    )
 }

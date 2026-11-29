@@ -259,6 +259,9 @@ build and checks every pending ticket in one pass.
   - `features/seller/openai/OpenAIClient.kt`
   - Changing the model, reasoning effort, image detail or listing prompt: run the `model-bench`
     skill first (`scripts/model-bench/`, results in `research/MODEL-BENCH-listing-generation.md`)
+  - The attribute fill is one OpenAI Decisions API call through openai-kotlin's `openAI.decision`
+    (`OpenAIClient.fillAdditionalInfo`), single-select attributes only; its bench is
+    `research/DECISIONS-API-attribute-fill.md`
 - Change drafts (what is kept, the generate-screen section, the Drafts screen):
   - `features/seller/drafts/`
 - Change which OLX top-level categories are user-facing:

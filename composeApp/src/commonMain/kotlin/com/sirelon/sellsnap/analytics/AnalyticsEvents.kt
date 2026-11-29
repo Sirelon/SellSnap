@@ -65,6 +65,12 @@ object AnalyticsEvents {
      * Also `retry_count` (Int, 0 or 1): 1 when the model call was repeated once after a timeout,
      * a lost connection or an empty answer. A run that succeeded with `retry_count` 1 is a seller
      * the retry saved.
+     *
+     * SIR-215, logged-in flow only: `attribute_count` (Int, the attributes of the suggested
+     * category), `attributes_asked` (Int, the single-select ones the attribute fill asked about;
+     * the others are left to the seller), `attributes_filled` (Int, how many it answered) and
+     * `attribute_fill_failed` (Boolean, the fill call failed and the seller got the listing with
+     * every attribute empty).
      */
     const val AD_GENERATION_SUCCEEDED = "ad_generation_succeeded"
 
@@ -105,6 +111,17 @@ object AnalyticsEvents {
      * from one that landed clean.
      */
     const val AD_PUBLISH_SUCCEEDED = "ad_publish_succeeded"
+
+    /**
+     * SIR-215: logged right after [AD_PUBLISH_SUCCEEDED], once per published attribute the AI
+     * attribute fill had filled. Answers how often the seller corrects the fill, for which
+     * attribute, category and market, and at what confidence (SIR-216 sets its threshold from it).
+     * `generation_id`; `country` (OLX market code); `category_id` (Int, the published category);
+     * `attribute` (OLX attribute code); `confidence` (Double 0-1, 2 decimals); `outcome` (`kept`,
+     * `changed` or `emptied`); `ai_value` and `final_value` (OLX option codes, never seller text;
+     * `final_value` is empty when emptied). Not logged for a draft saved before SIR-215.
+     */
+    const val AD_ATTRIBUTE_AI_OUTCOME = "ad_attribute_ai_outcome"
 
     /**
      * A publish that did not end in a live advert. `account_index` is the account it was sent

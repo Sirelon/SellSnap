@@ -9,12 +9,19 @@ initializeApp();
 /** Set with `npx firebase-tools functions:secrets:set OPENAI_KEY`; never in the repo or the app. */
 const openAiKey = defineSecret("OPENAI_KEY");
 
-const OPENAI_RESPONSES_URL = "https://api.openai.com/v1/responses";
+const OPENAI_BASE_URL = "https://api.openai.com/v1/";
 /**
- * Mirrors AD_GENERATION_MODEL_ID (OpenAIClient.kt) and REPLY_SUGGESTIONS_MODEL_ID
- * (ReplySuggestionsPrompt.kt). Anything else is a 400, not a bill.
+ * The OpenAI endpoints the app may reach, each with the models it may ask for. Anything else is a
+ * 404 or a 400, not a bill.
+ * - responses: AD_GENERATION_MODEL_ID (OpenAIClient.kt) and REPLY_SUGGESTIONS_MODEL_ID
+ *   (ReplySuggestionsPrompt.kt).
+ * - decisions: ATTRIBUTE_FILL_MODEL_ID (OpenAIClient.kt). The Decisions API accepts only
+ *   gpt-6-luna (https://developers.openai.com/api/reference/resources/decisions/methods/create).
  */
-const ALLOWED_MODELS = new Set(["gpt-6.1-terra", "gpt-5.6-luna"]);
+const ALLOWED_MODELS: Record<string, Set<string>> = {
+  responses: new Set(["gpt-6.1-terra", "gpt-5.6-luna"]),
+  decisions: new Set(["gpt-6-luna"]),
+};
 /**
  * Models that installed app versions still request, and the model that serves them instead.
  * OpenAI shuts gpt-4.1 down on 2027-01-14 (https://developers.openai.com/api/docs/deprecations);
@@ -39,7 +46,7 @@ function usageOf(responseBody: string): unknown {
 }
 
 /**
- * Thin proxy in front of OpenAI's Responses API. The app never holds the key: it sends a Firebase
+ * Thin proxy in front of OpenAI's Responses and Decisions APIs. The app never holds the key: it sends a Firebase
  * App Check token instead (composeApp/.../network/OpenAIEndpoint.kt), this function verifies the
  * token, pins the model and forwards the body; only a replaced model (REPLACED_MODELS) is rewritten. Status and body go back untouched, so
  * the client's retry on 429 (openai-kotlin RetryStrategy) keeps working.
@@ -59,7 +66,8 @@ export const openai = onRequest(
     invoker: "public",
   },
   async (req, res) => {
-    if (req.method !== "POST" || !/^\/(v1\/)?responses\/?$/.test(req.path)) {
+    const endpoint = /^\/(?:v1\/)?(responses|decisions)\/?$/.exec(req.path)?.[1];
+    if (req.method !== "POST" || !endpoint) {
       res.status(404).json(openAiError("Not found", "not_found"));
       return;
     }
@@ -90,7 +98,7 @@ export const openai = onRequest(
       delete body.temperature;
       body.reasoning ??= { effort: "none" };
     }
-    if (!ALLOWED_MODELS.has(body.model)) {
+    if (!ALLOWED_MODELS[endpoint].has(body.model)) {
       res.status(400).json(openAiError(`Model not allowed: ${body.model}`, "model_not_allowed"));
       return;
     }
@@ -98,7 +106,7 @@ export const openai = onRequest(
     const startedAt = Date.now();
     let upstream: Response;
     try {
-      upstream = await fetch(OPENAI_RESPONSES_URL, {
+      upstream = await fetch(OPENAI_BASE_URL + endpoint, {
         method: "POST",
         headers: {
           authorization: `Bearer ${openAiKey.value()}`,
@@ -113,7 +121,7 @@ export const openai = onRequest(
     }
     const responseBody = await upstream.text();
 
-    logger.info("openai responses", {
+    logger.info(`openai ${endpoint}`, {
       appId,
       status: upstream.status,
       model: body.model,
