@@ -2,7 +2,7 @@
 
 Copy-paste text for every listing field. The app ships 8 in-app languages, but this doc
 only has 7 sections — russian shares Ukrainian's in-app UI and has no separate store
-listing (see the "No russian store listing" note below). Written for SellSnap 4.2 (build 25).
+listing (see the "No russian store listing" note below). Written for SellSnap 4.3 (build 26).
 
 The per-language **What's New** blocks below match what's pushed to the stores automatically from `.claude/tmp/release-metadata/` (gitignored, regenerated fresh each release): Android reads `android/<locale>/changelogs/<version_code>.txt`, iOS reads `ios/<locale>/release_notes.txt` (App Store) and the same file feeds TestFlight's localized build info. The `sellsnap-release` skill regenerates both those files and this section on every release.
 
@@ -74,14 +74,14 @@ From snap to live on OLX in about a minute. Download SellSnap and turn your clut
 SellSnap is an independent app and is not affiliated with or endorsed by OLX. Publishing requires an OLX account.
 ```
 
-**What's New (v4.2):**
+**What's New (v4.3):**
 
 ```
-SellSnap 4.2 — Smoother and more reliable
+SellSnap 4.3 — Faster, better listings
 
-• Your listings come out more reliably: photos upload faster, and SellSnap turns them into a listing without a hitch
-• Signing in to OLX is smoother and finishes in one go
-• If your OLX connection runs out, you can keep creating listings and reconnect with one tap
+• We improved what matters most: SellSnap creates your listing faster and fills in more details for you, like condition and material. Less to type before you publish
+• A cleaner My Ads list: price, status and days left at a glance
+• SellSnap now fits tablets, foldables and computers: your photos and listing details sit side by side
 ```
 
 ---
@@ -130,14 +130,14 @@ SellSnap підтримує OLX в Україні, Польщі, Румунії,
 SellSnap — незалежний застосунок, не афілійований з OLX. Для публікації потрібен акаунт OLX.
 ```
 
-**What's New (v4.2):**
+**What's New (v4.3):**
 
 ```
-SellSnap 4.2 — плавніше і надійніше
+SellSnap 4.3 — швидші та кращі оголошення
 
-• Оголошення створюються надійніше: фото завантажуються швидше, і SellSnap без збоїв перетворює їх на оголошення
-• Вхід в OLX став простішим і завершується з першого разу
-• Якщо зʼєднання з OLX завершилося, ви можете далі створювати оголошення і підключитися знову одним дотиком
+• Ми покращили найголовніше: SellSnap створює оголошення швидше і сам заповнює більше деталей, як-от стан і матеріал. Менше вводити перед публікацією
+• Охайніший список «Мої оголошення»: ціна, статус і скільки днів лишилось видно одразу
+• SellSnap тепер зручний на планшетах, розкладних телефонах і комп'ютерах: фото й деталі оголошення поруч
 ```
 
 ---
@@ -186,14 +186,14 @@ Od zdjęcia do ogłoszenia na OLX w około minutę. Pobierz SellSnap i zamień n
 SellSnap to niezależna aplikacja, niepowiązana z OLX. Do publikacji wymagane jest konto OLX.
 ```
 
-**What's New (v4.2):**
+**What's New (v4.3):**
 
 ```
-SellSnap 4.2 — płynniej i pewniej
+SellSnap 4.3 — szybsze i lepsze ogłoszenia
 
-• Ogłoszenia powstają pewniej: zdjęcia wysyłają się szybciej, a SellSnap bez zakłóceń zamienia je w ogłoszenie
-• Logowanie do OLX jest prostsze i kończy się za pierwszym razem
-• Gdy połączenie z OLX wygaśnie, możesz dalej tworzyć ogłoszenia i połączyć się ponownie jednym dotknięciem
+• Ulepszyliśmy to, co najważniejsze: SellSnap tworzy ogłoszenie szybciej i sam uzupełnia więcej szczegółów, np. stan i materiał. Mniej pisania przed publikacją
+• Czytelniejsza lista Moje ogłoszenia: cena, status i liczba dni do końca od razu na widoku
+• SellSnap pasuje teraz do tabletów, składanych telefonów i komputerów: zdjęcia i szczegóły ogłoszenia obok siebie
 ```
 
 ---
@@ -242,14 +242,14 @@ De la poză la anunț publicat pe OLX în aproximativ un minut. Descarcă SellSn
 SellSnap este o aplicație independentă, neafiliată cu OLX. Publicarea necesită un cont OLX.
 ```
 
-**What's New (v4.2):**
+**What's New (v4.3):**
 
 ```
-SellSnap 4.2 — mai fluent și mai sigur
+SellSnap 4.3 — anunțuri mai rapide și mai bune
 
-• Anunțurile ies mai sigur: pozele se încarcă mai repede, iar SellSnap le transformă în anunț fără probleme
-• Conectarea la OLX e mai simplă și reușește din prima
-• Dacă legătura cu OLX expiră, poți crea în continuare anunțuri și te reconectezi cu o singură atingere
+• Am îmbunătățit ce contează cel mai mult: SellSnap îți creează anunțul mai repede și completează singur mai multe detalii, cum ar fi starea și materialul. Ai mai puțin de scris înainte să publici
+• Lista Anunțurile mele e mai clară: prețul, starea și zilele rămase dintr-o privire
+• SellSnap arată bine acum pe tablete, telefoane pliabile și calculatoare: pozele și detaliile anunțului stau unele lângă altele
 ```
 
 ---
@@ -298,14 +298,14 @@ SellSnap поддържа OLX в България, Украйна, Полша, �
 SellSnap е независимо приложение и не е свързано с OLX. За публикуване е необходим акаунт в OLX.
 ```
 
-**What's New (v4.2):**
+**What's New (v4.3):**
 
 ```
-SellSnap 4.2 — по-гладко и по-надеждно
+SellSnap 4.3 — по-бързи и по-добри обяви
 
-• Обявите се създават по-надеждно: снимките се качват по-бързо и SellSnap ги превръща в обява без засечки
-• Влизането в OLX е по-лесно и става от първия път
-• Ако връзката с OLX изтече, можете да продължите да създавате обяви и да се свържете отново с едно докосване
+• Подобрихме най-важното: SellSnap създава обявата ви по-бързо и сам попълва повече подробности, като състояние и материал. По-малко писане преди публикуване
+• По-подреден списък Моите обяви: цена, статус и оставащи дни с един поглед
+• SellSnap вече е удобен на таблети, сгъваеми телефони и компютри: снимките и подробностите на обявата са една до друга
 ```
 
 ---
@@ -354,14 +354,14 @@ Da foto ao anúncio publicado no OLX em cerca de um minuto. Descarregue o SellSn
 O SellSnap é uma aplicação independente, sem qualquer afiliação com o OLX. Para publicar é necessária uma conta OLX.
 ```
 
-**What's New (v4.2):**
+**What's New (v4.3):**
 
 ```
-SellSnap 4.2 — mais fluido e mais fiável
+SellSnap 4.3 — anúncios mais rápidos e melhores
 
-• Os seus anúncios saem com mais fiabilidade: as fotos carregam mais depressa e o SellSnap transforma-as num anúncio sem falhas
-• Entrar no OLX ficou mais simples e conclui-se à primeira
-• Se a ligação ao OLX expirar, pode continuar a criar anúncios e voltar a ligar com um toque
+• Melhorámos o mais importante: o SellSnap cria o seu anúncio mais depressa e preenche mais detalhes por si, como o estado e o material. Menos para escrever antes de publicar
+• Uma lista Os meus anúncios mais clara: preço, estado e dias restantes num relance
+• O SellSnap adapta-se agora a tablets, telemóveis dobráveis e computadores: as fotos e os detalhes do anúncio lado a lado
 ```
 
 ---
@@ -408,12 +408,12 @@ OLX аккаунтыңыз жоқ па? Қонақ режимін пайдала
 SellSnap — OLX-пен байланысы жоқ тәуелсіз қосымша. Жариялау үшін OLX аккаунты қажет.
 ```
 
-**What's New (v4.2):**
+**What's New (v4.3):**
 
 ```
-SellSnap 4.2 — жатығырақ әрі сенімдірек
+SellSnap 4.3 — жылдамырақ әрі жақсырақ хабарландырулар
 
-• Хабарландырулар сенімдірек жасалады: фотолар жылдамырақ жүктеледі, ал SellSnap оларды кідіріссіз хабарландыруға айналдырады
-• OLX-ке кіру оңайлады және бірінші реттен аяқталады
-• OLX-пен байланыс мерзімі бітсе, хабарландырулар жасауды жалғастырып, бір түртумен қайта қосыла аласыз
+• Ең маңыздысын жақсарттық: SellSnap хабарландыруды жылдамырақ жасайды және күйі мен материалы сияқты көбірек мәліметті өзі толтырады. Жарияламас бұрын аз жазасыз
+• «Менің хабарландыруларым» тізімі ұқыптырақ: баға, мәртебе және қалған күндер бір қарағанда көрінеді
+• SellSnap енді планшеттерде, бүктелетін телефондарда және компьютерлерде ыңғайлы: фотолар мен хабарландыру мәліметтері қатар тұрады
 ```

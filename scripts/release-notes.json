@@ -1,5 +1,84 @@
 [
   {
+    "version": "4.3",
+    "date": "2026-11-29",
+    "active": true,
+    "changes": [
+      {
+        "id": "faster-better-listings",
+        "icon": "magic",
+        "title": {
+          "en": "Faster, better listings",
+          "uk": "Швидші та кращі оголошення",
+          "ru": "Швидші та кращі оголошення",
+          "bg": "По-бързи и по-добри обяви",
+          "kk": "Жылдамырақ әрі жақсырақ хабарландырулар",
+          "pl": "Szybsze i lepsze ogłoszenia",
+          "pt": "Anúncios mais rápidos e melhores",
+          "ro": "Anunțuri mai rapide și mai bune"
+        },
+        "summary": {
+          "en": "SellSnap creates your listing faster and fills in more details for you, like condition and material. Less to type before you publish",
+          "uk": "SellSnap створює оголошення швидше і сам заповнює більше деталей, як-от стан і матеріал. Менше вводити перед публікацією",
+          "ru": "SellSnap створює оголошення швидше і сам заповнює більше деталей, як-от стан і матеріал. Менше вводити перед публікацією",
+          "bg": "SellSnap създава обявата ти по-бързо и сам попълва повече подробности, като състояние и материал. По-малко писане преди публикуване",
+          "kk": "SellSnap хабарландыруыңды жылдамырақ жасайды және күйі мен материалы сияқты көбірек мәліметті өзі толтырады. Жарияламас бұрын аз жазасың",
+          "pl": "SellSnap tworzy ogłoszenie szybciej i sam uzupełnia więcej szczegółów, np. stan i materiał. Mniej pisania przed publikacją",
+          "pt": "O SellSnap cria o seu anúncio mais depressa e preenche mais detalhes por si, como o estado e o material. Menos para escrever antes de publicar",
+          "ro": "SellSnap îți creează anunțul mai repede și completează singur mai multe detalii, cum ar fi starea și materialul. Ai mai puțin de scris înainte să publici"
+        }
+      },
+      {
+        "id": "cleaner-my-ads",
+        "icon": "improvement",
+        "title": {
+          "en": "A cleaner My ads list",
+          "uk": "Охайніший список «Мої оголошення»",
+          "ru": "Охайніший список «Мої оголошення»",
+          "bg": "По-подреден списък Моите обяви",
+          "kk": "«Менің хабарландыруларым» тізімі ұқыптырақ",
+          "pl": "Czytelniejsza lista Moje ogłoszenia",
+          "pt": "Uma lista Os meus anúncios mais clara",
+          "ro": "Lista Anunțurile mele e mai clară"
+        },
+        "summary": {
+          "en": "See the price, status and days left at a glance",
+          "uk": "Ціну, статус і скільки днів лишилось видно одразу",
+          "ru": "Ціну, статус і скільки днів лишилось видно одразу",
+          "bg": "Цена, статус и оставащи дни с един поглед",
+          "kk": "Баға, мәртебе және қалған күндер бір қарағанда көрінеді",
+          "pl": "Cena, status i liczba dni do końca od razu na widoku",
+          "pt": "Preço, estado e dias restantes num relance",
+          "ro": "Prețul, starea și zilele rămase dintr-o privire"
+        }
+      },
+      {
+        "id": "big-screens",
+        "icon": "feature",
+        "title": {
+          "en": "Made for big screens",
+          "uk": "Зручно на великих екранах",
+          "ru": "Зручно на великих екранах",
+          "bg": "Удобно на големи екрани",
+          "kk": "Үлкен экрандарда ыңғайлы",
+          "pl": "Wygodnie na dużych ekranach",
+          "pt": "Pensado para ecrãs grandes",
+          "ro": "Gândit pentru ecrane mari"
+        },
+        "summary": {
+          "en": "On tablets, foldables and computers, your photos and listing details sit side by side",
+          "uk": "На планшетах, розкладних телефонах і комп'ютерах фото й деталі оголошення поруч",
+          "ru": "На планшетах, розкладних телефонах і комп'ютерах фото й деталі оголошення поруч",
+          "bg": "На таблети, сгъваеми телефони и компютри снимките и подробностите на обявата са една до друга",
+          "kk": "Планшеттерде, бүктелетін телефондарда және компьютерлерде фотолар мен хабарландыру мәліметтері қатар тұрады",
+          "pl": "Na tabletach, składanych telefonach i komputerach zdjęcia i szczegóły ogłoszenia są obok siebie",
+          "pt": "Em tablets, telemóveis dobráveis e computadores, as fotos e os detalhes do anúncio ficam lado a lado",
+          "ro": "Pe tablete, telefoane pliabile și calculatoare, pozele și detaliile anunțului stau unele lângă altele"
+        }
+      }
+    ]
+  },
+  {
     "version": "4.2",
     "date": "2026-11-27",
     "active": true,
