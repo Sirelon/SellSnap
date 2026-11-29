@@ -12,8 +12,7 @@ Paths relative to `store/assets/`:
 ```
 app-store/iphone-6.9/<lang>/NN-<id>.jpg
 app-store/ipad-13/<lang>/NN-<id>.jpg
-app-store/iphone-duo-inner/<lang>/NN-<id>.jpg
-app-store/iphone-duo-outer/<lang>/NN-<id>.jpg
+app-store/iphone-duo/<lang>/NN-<id>.jpg
 play-store/phone/<lang>/NN-<id>.jpg
 play-store/tablet/<lang>/NN-<id>.jpg
 play-store/feature-graphic/

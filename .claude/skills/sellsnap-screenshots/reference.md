@@ -8,8 +8,7 @@ Checked 2026-11-28 on the official pages below. Re-open them before changing a s
 | --- | --- | --- | --- |
 | `app-store/iphone-6.9` | 1320x2868 | `APP_IPHONE_67` (iPhone 6.9" / "Dynamic Island large") | `iphone` 1320x2868 @3x |
 | `app-store/ipad-13` | 2752x2064 landscape | `APP_IPAD_PRO_3GEN_129` (iPad 13") | `ipad` 2752x2064 @2x |
-| `app-store/iphone-duo-inner` | 2007x2853 | `APP_IPHONE_DUO` (one set for both displays, up to 10) | `iphone-duo-inner` @3x (Inferred density) |
-| `app-store/iphone-duo-outer` | 1398x2034 | not uploaded: the Duo set holds the inner-display images | `iphone-duo-outer` @3x (Inferred density) |
+| `app-store/iphone-duo` | 2007x2853 inner, 1398x2034 outer | `APP_IPHONE_DUO` (one set for both displays, up to 10) | `iphone-duo-inner` / `iphone-duo-outer` @3x (Inferred density), per slot `display` in the `duo` list: unfolded and folded alternate |
 | `play-store/phone` | 1440x2560 | `phoneScreenshots` | `android-phone` 1080x2400 @2.625 |
 | `play-store/tablet` | 2560x1440 | `sevenInchScreenshots` and `tenInchScreenshots` | `android-tablet` 2560x1600 @2x |
 
@@ -63,7 +62,7 @@ reflect the app's actual experience; no store-performance, price or Play-program
 ## Console state (2026-11-29)
 
 - App Store 4.3 (PREPARE_FOR_SUBMISSION) carries the new sets in en-US, uk, pl, ro, pt-PT: iPhone 6.9"
-  (8), iPad 13" (6), iPhone Duo (8); they go live with 4.3. All 110 files processed.
+  (8), iPad 13" (6), iPhone Duo (8, inner and outer displays alternating); they go live with 4.3.
 - Play phone sets (8 per listing) live since 2026-11-28 for en-US, uk, pl-PL, ro, bg, pt-PT, kk; the
   en-US listing (title, descriptions from `store/copy/store-listing.md`, feature graphic) was created
   the same day. The service account can open and commit listing edits.

@@ -50,13 +50,13 @@ const TARGETS = {
     store: "app-store", langs: APP_STORE_LANGS, source: "iphone", list: "phone",
     canvas: [1320, 2868], frame: "iphone", inset: [186, 102], density: 3,
   },
-  "iphone-duo-outer": {
-    store: "app-store", langs: APP_STORE_LANGS, source: "iphone-duo-outer", list: "compact",
-    canvas: [1398, 2034], frame: "plain", inset: [132, 72], density: 3,
-  },
-  "iphone-duo-inner": {
-    store: "app-store", langs: APP_STORE_LANGS, source: "iphone-duo-inner", list: "large",
-    canvas: [2007, 2853], frame: "plain", inset: [120, 72], density: 3,
+  // One App Store set for both Duo displays: each manifest entry names its `display`.
+  "iphone-duo": {
+    store: "app-store", langs: APP_STORE_LANGS, list: "duo", frame: "plain", density: 3,
+    displays: {
+      inner: { source: "iphone-duo-inner", canvas: [2007, 2853], inset: [120, 72] },
+      outer: { source: "iphone-duo-outer", canvas: [1398, 2034], inset: [132, 72] },
+    },
   },
   "ipad-13": {
     store: "app-store", langs: APP_STORE_LANGS, source: "ipad", list: "tablet",
@@ -105,8 +105,15 @@ function statusBar(frame, color, heightPx, widthPx, pxPerDp) {
     <span>${time}</span><span class="icons" style="gap:${Math.round(6 * s)}px">${icons}</span></div>`;
 }
 
-function page(target, lang, entry, capturePath, dark) {
-  const t = TARGETS[target];
+/** The target's settings for one slot: a Duo slot takes its display's source, canvas and insets. */
+function profileFor(t, entry) {
+  if (!t.displays) return t;
+  const display = t.displays[entry.display];
+  if (!display) throw new Error(`scenes.json "${entry.id}" needs display: ${Object.keys(t.displays).join(" | ")}`);
+  return { ...t, ...display };
+}
+
+function page(t, lang, entry, capturePath, dark) {
   const [W, H] = t.canvas;
   const [srcW, srcH] = execFileSync("magick", ["identify", "-format", "%w %h", capturePath]).toString().trim().split(" ").map(Number);
   const landscape = W > H;
@@ -210,7 +217,7 @@ for (const [targetName, t] of Object.entries(TARGETS)) {
   const entries = manifest[t.list] ?? [];
   for (const lang of t.langs) {
     if (langFilter && !langFilter.includes(lang)) continue;
-    const sources = entries.map((e) => join(capturesRoot, t.source, lang, `${e.scene}_${e.theme}.png`));
+    const sources = entries.map((e) => join(capturesRoot, profileFor(t, e).source, lang, `${e.scene}_${e.theme}.png`));
     const missing = sources.filter((p) => !existsSync(p));
     if (missing.length) {
       problems.push(`${targetName}/${lang}: skipped, missing ${missing.map((p) => p.replace(repoRoot + "/", "")).join(", ")}`);
@@ -230,7 +237,8 @@ for (const [targetName, t] of Object.entries(TARGETS)) {
       if (sceneFilter && !sceneFilter.includes(entry.scene)) return;
       const name = `${String(i + 1).padStart(2, "0")}-${entry.id}.jpg`;
       const out = join(outDir, name);
-      renderPng(page(targetName, lang, entry, sources[i], entry.theme === "dark"), t.canvas[0], t.canvas[1], out);
+      const profile = profileFor(t, entry);
+      renderPng(page(profile, lang, entry, sources[i], entry.theme === "dark"), profile.canvas[0], profile.canvas[1], out);
       outputs.push(out);
       written++;
       for (const [alsoName, [w, h]] of Object.entries(t.also ?? {})) {
@@ -243,7 +251,7 @@ for (const [targetName, t] of Object.entries(TARGETS)) {
     if (args.sheet && outputs.length) {
       mkdirSync(previewsRoot, { recursive: true });
       const sheet = join(previewsRoot, `${targetName}-${lang}.jpg`);
-      execFileSync("magick", [...outputs, "-resize", t.canvas[0] > t.canvas[1] ? "800x" : "x900", "+append", "-quality", "80", sheet]);
+      execFileSync("magick", [...outputs, "-resize", t.canvas && t.canvas[0] > t.canvas[1] ? "800x" : "x900", "+append", "-quality", "80", sheet]);
       console.log(`  sheet: ${sheet.replace(repoRoot + "/", "")}`);
     }
   }

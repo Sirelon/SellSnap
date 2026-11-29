@@ -7,7 +7,7 @@
 #
 # App Store: writes into the iOS version that is still editable (PREPARE_FOR_SUBMISSION and the
 # other pre-review states). A version in review or on sale is locked; the script stops there.
-# iPhone Duo takes one set (APP_IPHONE_DUO, up to 10, inner or outer sizes): the inner-display images.
+# iPhone Duo takes one set (APP_IPHONE_DUO, up to 10, inner or outer sizes): the mixed iphone-duo images.
 # Older iPhone / iPad sets (6.5", 12.9" 2nd gen, ...) would show instead of the scaled 6.9" / 13"
 # images on those devices, so the run empties them.
 # Google Play: replaces phone, 7" and 10" tablet screenshots of each listing in one edit and
@@ -39,7 +39,7 @@ def app_store
   slots = {
     "APP_IPHONE_67" => "iphone-6.9",
     "APP_IPAD_PRO_3GEN_129" => "ipad-13",
-    "APP_IPHONE_DUO" => "iphone-duo-inner",
+    "APP_IPHONE_DUO" => "iphone-duo",
   }
   stale = %w[APP_IPHONE_65 APP_IPHONE_61 APP_IPHONE_58 APP_IPHONE_55 APP_IPHONE_47 APP_IPAD_PRO_129 APP_IPAD_PRO_3GEN_11 APP_IPAD_105]
   editable = %w[PREPARE_FOR_SUBMISSION DEVELOPER_REJECTED REJECTED METADATA_REJECTED INVALID_BINARY]
