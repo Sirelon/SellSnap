@@ -43,6 +43,7 @@ import com.sirelon.sellsnap.features.seller.categories.data.UnsupportedOlxCatego
 import com.sirelon.sellsnap.features.seller.currency.domain.OlxCurrency
 import com.sirelon.sellsnap.features.seller.drafts.Draft
 import com.sirelon.sellsnap.features.seller.drafts.DraftsRepository
+import com.sirelon.sellsnap.features.seller.openai.buildAttributeQuestions
 import com.sirelon.sellsnap.features.seller.openai.AD_GENERATION_MODEL_ID
 import com.sirelon.sellsnap.features.seller.openai.AD_GENERATION_PROMPT_VERSION
 import com.sirelon.sellsnap.features.seller.openai.AdAnalysis
@@ -62,6 +63,7 @@ import kotlin.time.Clock
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.TimeSource
 import kotlin.uuid.Uuid
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.catch
@@ -324,6 +326,11 @@ class GenerateAdViewModel internal constructor(
         var uploadBytes: Long? = null
         var modelMs: Long? = null
         var attributesMs: Long? = null
+        // SIR-215: how much of the category the attribute fill answered (logged-in flow only).
+        var attributeCount: Int? = null
+        var attributesAsked = 0
+        var attributesFilled = 0
+        var attributeFillFailed = false
         // 0 or 1: whether the model call was retried (see retryModelCallOnce).
         var retryCount = 0
 
@@ -419,12 +426,28 @@ class GenerateAdViewModel internal constructor(
 
                         .flatMapLatest { categoriesRepository.getAttributes(it.id) }
                         .onEach { setState { it.copy(completedSteps = 4) } }
-                        .map {
-                            openAi.fillAdditionalInfo(
-                                previousResponseId = analysis.responseId,
-                                attributes = it,
-                                sellerPrompt = state.value.prompt
-                            )
+                        .map { attributes ->
+                            val filled = try {
+                                openAi.fillAdditionalInfo(
+                                    attributes = attributes,
+                                    title = generatedAd.title,
+                                    description = generatedAd.description,
+                                    images = images,
+                                    sellerPrompt = state.value.prompt,
+                                )
+                            } catch (error: CancellationException) {
+                                throw error
+                            } catch (error: Throwable) {
+                                // The listing is already written, so the seller gets it and fills
+                                // the attributes by hand, as after a failed fill on the preview.
+                                analytics.recordException(error, "attribute_fill_failed")
+                                attributeFillFailed = true
+                                emptyMap()
+                            }
+                            attributeCount = attributes.size
+                            attributesAsked = buildAttributeQuestions(attributes).size
+                            attributesFilled = filled.size
+                            filled
                         }
                         .onEach {
                             attributesMs = attributesStageStartedAt.elapsedNow().inWholeMilliseconds
@@ -433,7 +456,8 @@ class GenerateAdViewModel internal constructor(
                         .map {
                             AdvertisementWithAttributes(
                                 advertisement = generatedAd,
-                                filledAttributes = it,
+                                filledAttributes = it.mapValues { (_, filled) -> listOf(filled.value) },
+                                aiFilledAttributes = it,
                                 sellerPrompt = state.value.prompt,
                                 generationSessionId = generationSessionId,
                                 lastAttemptId = generationAttemptId,
@@ -449,7 +473,8 @@ class GenerateAdViewModel internal constructor(
                 analytics.logEvent(
                     AnalyticsEvents.AD_GENERATION_SUCCEEDED,
                     buildGenerationStageParams(startedAt.elapsedNow().inWholeMilliseconds, photoCount, uploadMs, uploadBytes, modelMs, attributesMs) +
-                        mapOf("retry_count" to retryCount, "is_guest" to isGuest, "generation_id" to generationSessionId),
+                        mapOf("retry_count" to retryCount, "is_guest" to isGuest, "generation_id" to generationSessionId) +
+                        attributeFillParams(attributeCount, attributesAsked, attributesFilled, attributeFillFailed),
                 )
                 val nowEpochSeconds = Clock.System.now().toEpochMilliseconds() / 1000
                 draftsRepository.upsert(
@@ -857,6 +882,28 @@ internal fun buildGenerationStageParams(
     modelMs?.let { put("model_ms", it) }
     attributesMs?.let { put("attributes_ms", it) }
 }
+
+/**
+ * SIR-215: `attribute_count`, `attributes_asked`, `attributes_filled` and `attribute_fill_failed`
+ * for `ad_generation_succeeded`, once the category's attributes were fetched; empty for a guest
+ * run, which has no category.
+ */
+internal fun attributeFillParams(
+    attributeCount: Int?,
+    attributesAsked: Int,
+    attributesFilled: Int,
+    fillFailed: Boolean,
+): Map<String, Any> =
+    if (attributeCount == null) {
+        emptyMap()
+    } else {
+        mapOf(
+            "attribute_count" to attributeCount,
+            "attributes_asked" to attributesAsked,
+            "attributes_filled" to attributesFilled,
+            "attribute_fill_failed" to fillFailed,
+        )
+    }
 
 /**
  * Splits a freshly persisted batch into what still fits under [max] given [existingCount] photos

@@ -102,6 +102,18 @@ class GenerateAdViewModelTest {
     }
 
     @Test
+    fun `attribute fill params are present only once a category was fetched`() {
+        assertEquals(
+            emptyMap(),
+            attributeFillParams(attributeCount = null, attributesAsked = 0, attributesFilled = 0, fillFailed = false),
+        )
+        assertEquals(
+            mapOf("attribute_count" to 5, "attributes_asked" to 4, "attributes_filled" to 3, "attribute_fill_failed" to false),
+            attributeFillParams(attributeCount = 5, attributesAsked = 4, attributesFilled = 3, fillFailed = false),
+        )
+    }
+
+    @Test
     fun `a succeeded run carries every finished stage`() {
         val params = buildGenerationStageParams(
             durationMs = 5_000L,
@@ -528,7 +540,6 @@ class GenerateAdViewModelTest {
                 config = OpenAIConfig(token = "test-token", engine = engine, retry = RetryStrategy(maxRetries = 0)),
             ),
             json = testJson,
-            compactJson = testJson,
         )
         val mediaUploadHelper = MediaUploadHelper(
             imageFormatConverter = PassthroughImageFormatConverter(),

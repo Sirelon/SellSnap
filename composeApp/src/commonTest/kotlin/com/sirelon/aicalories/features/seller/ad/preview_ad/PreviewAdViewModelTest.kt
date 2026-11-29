@@ -1844,7 +1844,6 @@ class PreviewAdViewModelTest {
                     config = OpenAIConfig(token = "test-token", engine = openAiEngine, retry = RetryStrategy(maxRetries = 0)),
                 ),
                 json = testJson,
-                compactJson = testJson,
             ),
             adGenerationLogRepository = NoOpAdGenerationLogRepository,
             advertOutcomeStore = AdvertOutcomeStore(InMemoryOlxKeyValueStore(), testJson),

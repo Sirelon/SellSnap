@@ -211,7 +211,6 @@ internal suspend fun messagesHarness(
                 engine = engine,
             ),
             json = messagesTestJson,
-            compactJson = messagesTestJson,
         ),
     )
 }
