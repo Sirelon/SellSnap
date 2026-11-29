@@ -87,8 +87,7 @@ Done when every image of every target passes in uk, and the long languages have 
 
 Dry run first; it prints every set it would replace. App Store writes only into an editable version
 (not in review, not on sale): when the latest is locked, the upload waits for the next version, which
-`sellsnap-release` creates. iPhone Duo images have no API slot: the owner drags
-`store/assets/app-store/iphone-duo-*/<lang>/` into App Store Connect by hand. Play `--apply` commits the
+`sellsnap-release` creates. Play `--apply` commits the
 edit, which publishes the listing change at once: the owner's request to upload is the approval.
 Done when the dry run matches the plan and `--apply` reports every set replaced, or the blocker is
 reported with what the owner must do.

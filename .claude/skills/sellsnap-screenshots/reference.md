@@ -8,8 +8,8 @@ Checked 2026-11-28 on the official pages below. Re-open them before changing a s
 | --- | --- | --- | --- |
 | `app-store/iphone-6.9` | 1320x2868 | `APP_IPHONE_67` (iPhone 6.9" / "Dynamic Island large") | `iphone` 1320x2868 @3x |
 | `app-store/ipad-13` | 2752x2064 landscape | `APP_IPAD_PRO_3GEN_129` (iPad 13") | `ipad` 2752x2064 @2x |
-| `app-store/iphone-duo-inner` | 2007x2853 | iPhone Duo, inner display; no API type, upload by hand | `iphone-duo-inner` @3x (Inferred density) |
-| `app-store/iphone-duo-outer` | 1398x2034 | iPhone Duo, outer display; no API type, upload by hand | `iphone-duo-outer` @3x (Inferred density) |
+| `app-store/iphone-duo-inner` | 2007x2853 | `APP_IPHONE_DUO` (one set for both displays, up to 10) | `iphone-duo-inner` @3x (Inferred density) |
+| `app-store/iphone-duo-outer` | 1398x2034 | not uploaded: the Duo set holds the inner-display images | `iphone-duo-outer` @3x (Inferred density) |
 | `play-store/phone` | 1440x2560 | `phoneScreenshots` | `android-phone` 1080x2400 @2.625 |
 | `play-store/tablet` | 2560x1440 | `sevenInchScreenshots` and `tenInchScreenshots` | `android-tablet` 2560x1600 @2x |
 
@@ -27,9 +27,13 @@ https://developer.apple.com/help/app-store-connect/reference/app-information/scr
   consistent UIs; the listing has carried only `APP_IPHONE_67` sets so far.
 - iPhone Duo: outer 1398x2034, inner 2007x2853 (portrait). Screenshots become required in April 2027
   for apps built with the iOS 27.1 SDK or later; submitting them adds a "made for iPhone Duo" badge.
-- The ASC API enum `ScreenshotDisplayType` has no 6.9", 6.3", 13" or Duo value
-  (https://developer.apple.com/documentation/appstoreconnectapi/screenshotdisplaytype): 6.9" images
-  go into `APP_IPHONE_67`, 13" into `APP_IPAD_PRO_3GEN_129`.
+- The documented ASC API enum `ScreenshotDisplayType`
+  (https://developer.apple.com/documentation/appstoreconnectapi/screenshotdisplaytype) lists no 6.9",
+  13" or Duo value: 6.9" images go into `APP_IPHONE_67`, 13" into `APP_IPAD_PRO_3GEN_129`. The live
+  API does take `APP_IPHONE_DUO` (seen on the 4.3 draft, 2026-11-29) for the one Duo set, which accepts
+  2007x2853, 1398x2034 and their landscape forms.
+- Older sets (`APP_IPHONE_65`, ...) win over the scaled 6.9" images on those devices; the upload
+  script empties them.
 
 App Review Guidelines 2.3, https://developer.apple.com/app-store/review/guidelines/:
 - 2.3.3: screenshots show the app in use, not only title art, login or splash; text and image
@@ -56,15 +60,12 @@ https://support.google.com/googleplay/android-developer/answer/9866151
 Metadata policy, https://support.google.com/googleplay/android-developer/answer/9898842: screenshots
 reflect the app's actual experience; no store-performance, price or Play-program claims.
 
-## Console state (2026-11-28)
+## Console state (2026-11-29)
 
-Waiting for upload:
-- App Store, every set (iPhone 6.9", iPad 13", all five languages): 4.2 was WAITING_FOR_REVIEW, so
-  they go into the next editable version (`sellsnap-release` step 7). en-US had no screenshots before.
-- App Store iPhone Duo sets: by hand in App Store Connect (no API type).
-- Play tablet sets: held until the release with the wide-window layouts (PR #355) is live, so the
-  images match the installed app. Upload with `--slots=sevenInchScreenshots,tenInchScreenshots`.
-
-Done: Play phone sets (8 per listing) uploaded 2026-11-28 for en-US, uk, pl-PL, ro, bg, pt-PT, kk;
-the en-US listing (title, descriptions from `store/copy/store-listing.md`, feature graphic) was
-created the same day. The service account can open and commit listing edits.
+- App Store 4.3 (PREPARE_FOR_SUBMISSION) carries the new sets in en-US, uk, pl, ro, pt-PT: iPhone 6.9"
+  (8), iPad 13" (6), iPhone Duo (8); they go live with 4.3. All 110 files processed.
+- Play phone sets (8 per listing) live since 2026-11-28 for en-US, uk, pl-PL, ro, bg, pt-PT, kk; the
+  en-US listing (title, descriptions from `store/copy/store-listing.md`, feature graphic) was created
+  the same day. The service account can open and commit listing edits.
+- Waiting: Play tablet sets, held until the release with the wide-window layouts (PR #355) is live,
+  so the images match the installed app. Upload with `--slots=sevenInchScreenshots,tenInchScreenshots`.
