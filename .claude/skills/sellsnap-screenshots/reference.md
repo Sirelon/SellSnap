@@ -59,12 +59,13 @@ https://support.google.com/googleplay/android-developer/answer/9866151
 Metadata policy, https://support.google.com/googleplay/android-developer/answer/9898842: screenshots
 reflect the app's actual experience; no store-performance, price or Play-program claims.
 
-## Console state (2026-11-29)
+## Console state (2026-11-30)
 
 - App Store 4.3 (PREPARE_FOR_SUBMISSION) carries the new sets in en-US, uk, pl, ro, pt-PT: iPhone 6.9"
   (8), iPad 13" (6), iPhone Duo (8, inner and outer displays alternating); they go live with 4.3.
 - Play phone sets (8 per listing) live since 2026-11-28 for en-US, uk, pl-PL, ro, bg, pt-PT, kk; the
   en-US listing (title, descriptions from `store/copy/store-listing.md`, feature graphic) was created
   the same day. The service account can open and commit listing edits.
-- Waiting: Play tablet sets, held until the release with the wide-window layouts (PR #355) is live,
-  so the images match the installed app. Upload with `--slots=sevenInchScreenshots,tenInchScreenshots`.
+- Play tablet sets (6 per listing, 7" and 10") live since 2026-11-30 for the same 7 listings, with
+  4.3, the first release with the wide-window layouts.
+- Waiting: nothing.
