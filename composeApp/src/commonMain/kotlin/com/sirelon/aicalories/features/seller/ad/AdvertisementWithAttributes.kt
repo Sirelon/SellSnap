@@ -35,4 +35,22 @@ data class AdvertisementWithAttributes(
      * sending the photos again. Null for listings saved before it existed.
      */
     val conversationResponseId: String? = null,
+    /**
+     * SIR-215: what the attribute fill chose, by attribute code, kept apart from
+     * [filledAttributes], which a draft overwrites with the seller's edits. `ad_attribute_ai_outcome`
+     * compares the published values against it. Defaulted so stored drafts and saved navigation
+     * keys without it still decode; empty there, as for a guest listing.
+     */
+    val aiFilledAttributes: Map<String, AiFilledAttribute> = emptyMap(),
+)
+
+/**
+ * SIR-215: one value the attribute fill chose, with the Decisions API's [confidence] in it (0 to 1).
+ * SIR-216 will point the seller at the unsure ones.
+ */
+@Immutable
+@Serializable
+data class AiFilledAttribute(
+    val value: OlxAttributeValue,
+    val confidence: Double,
 )

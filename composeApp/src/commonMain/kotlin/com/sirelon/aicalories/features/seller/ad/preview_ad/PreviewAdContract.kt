@@ -1,5 +1,6 @@
 package com.sirelon.sellsnap.features.seller.ad.preview_ad
 
+import com.sirelon.sellsnap.features.seller.ad.AiFilledAttribute
 import androidx.compose.runtime.Immutable
 import com.sirelon.sellsnap.features.media.SpeechToTextError
 import com.sirelon.sellsnap.features.seller.ad.publish_success.PublishSuccessData
@@ -124,6 +125,9 @@ interface PreviewAdContract {
         val priceRevision: Int = 0,
         // SIR-86: the latest stored OpenAI turn for this listing; Polish and Regenerate chain onto it.
         val conversationResponseId: String? = null,
+        // SIR-215: what the attribute fill chose for this listing. A polish that names a
+        // different item fills the attributes again and replaces it.
+        val aiFilledAttributes: Map<String, AiFilledAttribute> = emptyMap(),
         // SIR-86: the fields the latest regeneration or polish actually changed, for the screen to
         // highlight. The revision moves on with every result, so equal sets still highlight again.
         val changedFields: Set<ListingField> = emptySet(),
@@ -224,6 +228,9 @@ interface PreviewAdContract {
 
         /** The one-time "connect OLX" sheet closed; [choice] is `connect`, `not_now` or `dismissed`. */
         data class GuestConnectPromptAnswered(val choice: String) : PreviewAdEvent
+
+        /** SIR-201: the seller tapped Reconnect on the [PreviewAdEffect.PublishNeedsReconnect] snackbar. */
+        data object ReconnectClicked : PreviewAdEvent
     }
 
     sealed interface PreviewAdEffect {

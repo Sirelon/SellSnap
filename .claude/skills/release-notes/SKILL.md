@@ -173,13 +173,11 @@ vocabulary, English `title` and `summary`, and its place in that order.
 The English copy is done — translate `title`/`summary`/`detail` into `uk`, `bg`, `kk`,
 `pl`, `pt`, `ro` (and copy `uk`'s result verbatim into `ru`, never re-translate it).
 
-Launch the `localize` agent (Agent tool, `subagent_type: localize`) with a prompt that
-makes clear the input is **release-notes JSON content, not `strings.xml`** — it still
-owns this repo's translation voice/rules (adapt don't transliterate, marketplace/OLX
-domain terms, Ukrainian avoids broadcast/TV vocabulary for "publish", brand names stay
-in Latin script) and the `ru`-copies-`uk` rule applies identically. Give it the drafted
-English `changes` array and ask it to return the same array with `title`/`summary`/
-`detail` each expanded from a bare string into the `{en, uk, ru, bg, kk, pl, pt, ro}` map.
+Launch the `localize` agent (Agent tool, `subagent_type: localize`) and say the input is
+**release-notes JSON, not `strings.xml`**; its "Other text" section covers that case, and
+its translation rules apply as they are. Give it the drafted English `changes` array and
+ask it to return the same array with `title`/`summary`/`detail` each expanded from a bare
+string into the `{en, uk, ru, bg, kk, pl, pt, ro}` map.
 
 Done when every `title` and `summary` (and every present `detail`) holds all 8 language
 keys and `ru` equals `uk`.
@@ -187,17 +185,17 @@ keys and `ru` equals `uk`.
 ## 6. Write `scripts/release-notes.json`
 
 Merge the new version into the array, newest first, `active: true`. This file is
-tracked — commit and push it to `main` with the rest of the release.
+tracked: commit it with the rest of the release and push as AGENTS.md § Git says.
 
 Done when the file parses as JSON and the new version is its first entry.
 
 ## 7. Publish to Firestore
 
 `firestore.rules` blocks all client writes to `release-notes/*`, so this can't go through
-the app's own Firebase config — it needs an authenticated call as a project member.
-`gcloud` and `firebase` CLIs in this environment are already logged in as an account with
-access to the `sellsnap-6e85c` project (`firebase projects:list` to confirm) — reuse that
-rather than provisioning a new service-account key:
+the app's own Firebase config — it needs an authenticated call as a project member. The
+script uses the owner's `gcloud` login, which has access to the `sellsnap-6e85c` project
+(`gcloud projects describe sellsnap-6e85c` to confirm) — reuse that rather than provisioning
+a new service-account key:
 
 ```bash
 node scripts/publish-release-notes.mjs --dry-run   # prints what would be written, no network call

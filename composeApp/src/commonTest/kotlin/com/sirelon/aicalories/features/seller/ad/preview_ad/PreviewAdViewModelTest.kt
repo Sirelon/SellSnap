@@ -1844,7 +1844,6 @@ class PreviewAdViewModelTest {
                     config = OpenAIConfig(token = "test-token", engine = openAiEngine, retry = RetryStrategy(maxRetries = 0)),
                 ),
                 json = testJson,
-                compactJson = testJson,
             ),
             adGenerationLogRepository = NoOpAdGenerationLogRepository,
             advertOutcomeStore = AdvertOutcomeStore(InMemoryOlxKeyValueStore(), testJson),
@@ -1921,6 +1920,8 @@ class PreviewAdViewModelTest {
         )
         val categoriesRepository = CategoriesRepository(
             olxApiClient = olxApiClient,
+            appApiClient = olxApiClient,
+            accountStore = OlxAccountStore(InMemoryOlxKeyValueStore(), testJson),
             mapper = CategoriesMapper(),
             countryStore = countryStore,
         )

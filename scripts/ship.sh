@@ -5,12 +5,12 @@ cd "$(dirname "$0")/.."
 VERSION_PROPERTIES="version.properties"
 SCREENSHOT_MODE_FILE="composeApp/src/commonMain/kotlin/com/sirelon/aicalories/features/seller/ad/ScreenshotMode.kt"
 REVIEW_PROMPT_FILE="composeApp/src/commonMain/kotlin/com/sirelon/aicalories/features/review/ReviewPromptCoordinator.kt"
-# Play Console's actual configured store-listing locales - confirmed via
-# download_from_play_store, not the full set of in-app-supported languages.
-# It has no en-US or ru-RU listing at all (no title, nothing), so pushing a
-# changelog for either fails the whole edit. Adding those as real Play Store
-# listings is a separate, deliberate decision - not implied by this list.
-ANDROID_LOCALES=(uk pl-PL ro bg pt-PT kk)
+# Play Console's configured store-listing locales - confirmed via
+# download_from_play_store on 2026-11-28, not the full set of in-app languages.
+# A changelog for a locale without a complete listing fails the whole edit, so a
+# locale joins this list only after its listing exists. There is no ru-RU listing
+# and there will be none (AGENTS.md: no russian).
+ANDROID_LOCALES=(en-US uk pl-PL ro bg pt-PT kk)
 RELEASE_METADATA_DIR=".claude/tmp/release-metadata"
 IOS_RELEASE_NOTES_VERSION_FILE="$RELEASE_METADATA_DIR/ios/RELEASE_NOTES_VERSION"
 
@@ -72,7 +72,7 @@ bundle exec fastlane ios beta
 # no build selected. Preparing the draft here keeps that from being manual work every
 # release: it creates/updates the version, resupplies both fields for all 5 locales from
 # .claude/tmp/release-metadata/ios/, and attaches the build just uploaded. It does NOT
-# submit for review - that stays a deliberate click in App Store Connect.
+# submit for review - the sellsnap-release skill does that as its last step.
 #
 # Non-fatal on purpose: both binaries are already uploaded by this point, and the one
 # expected failure here is a version currently in review, which cannot be edited. Nothing

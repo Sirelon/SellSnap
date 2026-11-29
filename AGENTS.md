@@ -60,8 +60,15 @@ anything above that does not apply.
   the branch and open a PR against `main`. Never push a worktree's commits to `main` directly.
 - On a checkout of `main` itself, commit and push to `main` once the change compiles. Create a
   branch or a PR there only when the owner asks.
+- Start every task, a read-only one included, with `git fetch origin && git merge origin/main`
+  into the current branch. Conclusions drawn from a checkout behind `main` have been wrong.
 - Name a new branch `feature/SIR-XX-short-description` or `bugfix/SIR-XX-short-description`.
+- Other sessions commit to this checkout too. Before you rewrite local unpushed commits (a soft
+  reset to squash WIP), list them with `git log origin/main..HEAD --format='%h %ad %s'` and keep
+  every commit that is not yours: one reset once dropped the owner's own commit from `main`.
 - The owner merges every PR. Open it, report it, and leave it open; never run `gh pr merge`.
+- Asked to fix PR review comments, run the whole loop in one pass: fix, compile, commit, push,
+  reply on each thread with the commit, resolve the thread.
 - Leave the worktree and its Conductor workspace in place after the merge; the owner archives them.
 - Commit subject: one imperative sentence that says what changed, with no ticket prefix. When the
   commit implements a Linear ticket, name the ticket id in the body.
@@ -71,17 +78,9 @@ anything above that does not apply.
 
 ## Fan-out with several agents
 
-- Each item gets a Linear ticket first, so its branch and commits carry a `SIR-XX` key.
-- One agent per item, each in its own worktree and branch. The agent reviews its own diff and
-  compiles before it reports.
-- The lead reads the full diff, then opens a PR for the branch as in Git above. After the owner
-  merges it, the lead runs the compile check and the unit tests on `main`.
-- At most two agents run Gradle at once, and each runs its Gradle tasks one after another. Six
-  building agents in parallel took the Mac's load average past 40 and killed every session.
-- A worktree's `local.properties` is a one-time copy and goes stale: copy it from the main
-  checkout before building, and never commit it.
-- The Wasm/JS compile does not fit a 600 s agent timeout; the lead runs it in the background.
-- The lead keeps a progress log in `.claude/tmp/orchestration-<date>.md`.
+Before two or more agents edit or build this repo, follow the `fan-out` skill
+(`.claude/skills/fan-out/SKILL.md`): a ticket and a worktree per item, the brief, the lead's
+review, the progress log. The build limits in Commands hold for every agent.
 
 ## Linear ticket status after merge
 The owner merges finished work into the default branch through its PR, later installs the fresh
@@ -113,7 +112,7 @@ build and checks every pending ticket in one pass.
 | `shared/` | Config and platform helpers used by the app: BuildKonfig secrets, the Supabase client, `PlatformTargets` |
 | `server/` | Ktor JVM backend on Cloud Run for the Threads agent; see [Server](#server). App business logic does not live here |
 | `functions/` | Firebase Cloud Functions (TypeScript, Node 22), outside the Gradle build: the `openai` proxy |
-| `docs/` | The public website; GitHub Pages serves it from `main` (landing page, privacy policy, terms, support). Documentation goes elsewhere |
+| `docs/` | The public website; GitHub Pages serves it from `main` (landing page, privacy policy, terms, support). Documentation lives in this file, `.claude/rules/`, `.claude/skills/` and `research/` |
 | `store/`, `brand/`, `Design/` | Store listing text and images, brand sources, store banner sources |
 | `research/` | Spike write-ups that code comments cite as their source |
 | `.maestro/`, `scripts/` | UI flows and their runner scripts; `scripts/ship.sh` is the release script |
@@ -121,7 +120,7 @@ build and checks every pending ticket in one pass.
 
 - Gradle projects: `:composeApp`, `:androidApp`, `:server`, `:shared`. Version catalog: `gradle/libs.versions.toml`.
 - **Directories say `com/sirelon/aicalories/`; the Kotlin package is `com.sirelon.sellsnap`.** A path in this file that starts with `features/`, `navigation/`, `designsystem/`, `startup/` or `di/` is relative to `composeApp/src/commonMain/kotlin/com/sirelon/aicalories/`. Analytics is the exception: `composeApp/src/commonMain/kotlin/com/sirelon/sellsnap/analytics/`.
-- Source sets beyond the usual ones: `dataStoreMain` (Android, JVM, iOS: datastore and SQLDelight) and `jsWasmMain` (JS + Wasm). `kotlin.mpp.applyDefaultHierarchyTemplate=false` is set on purpose.
+- Source sets beyond the usual ones: `dataStoreMain` (Android, JVM, iOS: datastore and SQLDelight), `mobileMain` (Android, iOS: the Firebase-backed modules) and `jsWasmMain` (JS + Wasm). `kotlin.mpp.applyDefaultHierarchyTemplate=false` is set on purpose, so a source set exists only when `composeApp/build.gradle.kts` creates it.
 - Entry points: `App.kt` (root composable), `androidApp/.../MainActivity.kt`, `iosApp/iosApp/iOSApp.swift`, `composeApp/src/jvmMain/.../main.kt`, `composeApp/src/wasmJsMain/.../main.kt`, `server/.../Application.kt`, `functions/src/index.ts`.
 - Xcode builds the shared framework through `:composeApp:embedAndSignAppleFrameworkForXcode`; the build phase skips it when `OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED=YES`.
 
@@ -130,10 +129,20 @@ build and checks every pending ticket in one pass.
 - Compile check (fast): `./gradlew :composeApp:compileAndroidMain`
 - Unit tests: `./gradlew :composeApp:jvmTest` (the shared tests run on the JVM target)
 - CI (`.github/workflows/ci.yml`) runs the compile check and the unit tests on every pull request and every push to `main`.
+- At most two sessions or agents run Gradle at once, and each runs its Gradle tasks one after
+  another. Six building agents in parallel took the Mac's load average past 40 and killed every
+  session.
+- A worktree's `local.properties` is a one-time copy and goes stale: copy it from the main
+  checkout before building, and never commit it.
+- The Wasm/JS compile does not fit a 600 s agent timeout: run it in the background, from the
+  session that leads.
 - Android debug APK: `./gradlew :androidApp:assembleDebug`
 - Desktop run: `OPENAI_KEY=sk-... ./gradlew :composeApp:run` (desktop calls OpenAI directly)
-- Deploy the OpenAI proxy: `cd functions && npm install && npm run deploy`
+- Deploy the OpenAI proxy: `cd functions && npm install && npm run deploy`; the account it needs is in `.claude/rules/secrets-config.md`
 - Install on a device: the `install-mobile-app` skill. Release: the `sellsnap-release` skill.
+- A change that needs a device check gets it on the running Android emulator, even when another
+  app is in front; "not verified" in a report is for what no emulator can show. How to boot an
+  emulator and capture its screen is in the `install-mobile-app` skill.
 
 ## Server
 
@@ -148,8 +157,12 @@ build and checks every pending ticket in one pass.
 
 - Shared logic lives in `composeApp/src/commonMain`; platform code lives in `androidMain`, `iosMain` and the other platform source sets.
 - Business logic lives in view models or domain services. Composables and navigation render and route.
-- Every view model extends `BaseViewModel<State, Event, Effect>` (`features/common/presentation/BaseViewModel.kt`) with its contract in `*Contract.kt`. A feature is some of `data/`, `di/`, `presentation/`, `ui/`, `model/`.
+- A screen's view model extends `BaseViewModel<State, Event, Effect>` (`features/common/presentation/BaseViewModel.kt`) with its contract in `*Contract.kt`. The shell view models (navigation, the launch dialogs, the messages badge) are plain `ViewModel`s. A feature is some of `data/`, `di/`, `presentation/`, `ui/`, `model/`.
 - Repair a crash or a missing DI binding where it starts; a null check that hides it is a second bug.
+- Before writing a parser, matcher or other mechanism, check whether a library already in the
+  build provides it: search its docs (the matching skill, Context7, the Google dev MCP tools) and
+  its package list. Deep links were first hand-parsed although `navigation3-runtime` ships
+  `UriDeepLinkMatcher`.
 - For Android or Google APIs and libraries (Compose, AndroidX, Material, Play services, Firebase), look them up with the Google dev MCP tools.
 
 ## Navigation
@@ -183,6 +196,12 @@ build and checks every pending ticket in one pass.
 - Reusable templates already exist in `designsystem/templates/`.
 - Avoid reaching for raw Material APIs first when an app component/token already exists.
 - Use the custom icons (`ic_*.xml` in `composeResources/drawable/`) when one fits, before a Material icon.
+- Wide windows (`designsystem/ContentWidth.kt`): a single-column screen caps its content at
+  600dp and centres it, with `Modifier.centeredContentWidth()` after the scroll modifier, or
+  `centeredListPadding` for a lazy list, so the scroll area still reaches the window edges. A
+  screen with two distinct parts (New listing, Preview) puts them side by side when
+  `isExpandedWidthWindow()` is true. Related destinations use Navigation 3 scenes instead
+  (Messages is the reference).
 
 ## Localization
 - New user-facing strings go in `composeApp/src/commonMain/composeResources/values/strings.xml` (English base). Interpolate with `stringResource(id, arg)`; never `String.format`.
@@ -226,6 +245,10 @@ build and checks every pending ticket in one pass.
   - `features/seller/auth/`
 - Change Android deep link behavior:
   - `androidApp/.../MainActivity.kt`
+- Add or change an in-app `sellsnap://` link (announcement buttons, push `link`, OS links):
+  - `navigation/AppDeepLink.kt` (the routes, matched by Navigation 3's `UriDeepLinkMatcher`, and `AppDeepLinkBridge`)
+  - `startup/AppNavigationViewModel.kt` (when a queued link opens)
+  - `scripts/publish-announcement.mjs` (`IN_APP_PATHS`)
 - Change web callback behavior:
   - `composeApp/src/wasmJsMain/.../main.kt`
 - Change ad publish behavior / publish button state machine:
@@ -233,7 +256,6 @@ build and checks every pending ticket in one pass.
   - `features/seller/ad/data/PostAdvertRequestMapper.kt`
 - Change seller profile fetch/edit/logout or publish-blocking contact-name recovery:
   - `features/seller/profile/`
-  - `features/seller/ad/AdRootScreen.kt`
   - `features/seller/ad/preview_ad/PreviewAdViewModel.kt`
 - Change seller ad flow timing / ready-to-publish elapsed-time behavior:
   - `features/seller/ad/AdFlowTimerStore.kt`
@@ -246,6 +268,9 @@ build and checks every pending ticket in one pass.
   - `features/seller/openai/OpenAIClient.kt`
   - Changing the model, reasoning effort, image detail or listing prompt: run the `model-bench`
     skill first (`scripts/model-bench/`, results in `research/MODEL-BENCH-listing-generation.md`)
+  - The attribute fill is one OpenAI Decisions API call through openai-kotlin's `openAI.decision`
+    (`OpenAIClient.fillAdditionalInfo`), single-select attributes only; its bench is
+    `research/DECISIONS-API-attribute-fill.md`
 - Change drafts (what is kept, the generate-screen section, the Drafts screen):
   - `features/seller/drafts/`
 - Change which OLX top-level categories are user-facing:
@@ -277,7 +302,7 @@ its area.
 
 | File | Area |
 | --- | --- |
-| `.claude/rules/olx-api.md` | OLX partner API: the portals, reading the spec, market differences, auth callback wiring |
+| `.claude/rules/olx-api.md` | OLX partner API: the portals, reading the spec, market differences, token lifetimes and the rate limit, auth callback wiring |
 | `.claude/rules/ad-lifecycle.md` | What a seller can do to a published listing, `AdvertState`, OLX's eventual consistency |
 | `.claude/rules/api-response.md` | Classes that map a JSON response. Review rejects violations |
 | `.claude/rules/viewmodels.md` | The view model pattern and the traps of testing it |
@@ -286,7 +311,7 @@ its area.
 | `.claude/rules/edge-to-edge.md` | Insets for screens and design-system components |
 | `.claude/rules/push-notifications.md` | FCM topics, the `link` key, platform specifics, the permission prompt |
 | `.claude/rules/announcements.md` | The launch dialog fed by Firestore |
-| `.claude/rules/secrets-config.md` | BuildKonfig secrets, App Check, the OpenAI proxy, Supabase |
+| `.claude/rules/secrets-config.md` | BuildKonfig secrets, App Check, the OpenAI proxy and changing its contract, Supabase |
 | `.claude/rules/platform-abstractions.md` | Camera, image conversion, datastore, SQLDelight drafts |
-| `.claude/rules/store-assets.md` | What lives where under `store/` and `brand/` |
-| `.claude/rules/maestro.md` | Writing Maestro flows |
+| `.claude/rules/store-assets.md` | What lives where under `store/`, `brand/` and `Design/` |
+| `.claude/rules/maestro.md` | Writing Maestro flows, iOS simulators under Maestro, the OLX login flow |

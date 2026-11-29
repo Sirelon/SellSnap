@@ -69,6 +69,6 @@ val networkModule = module {
         }
     }
     single { createOpenAI(endpoint = get()) }
-    single { OpenAIClient(openAI = get(), json = get(), compactJson = get()) }
+    single { OpenAIClient(openAI = get(), json = get()) }
     singleOf(::SupabaseClient)
 }

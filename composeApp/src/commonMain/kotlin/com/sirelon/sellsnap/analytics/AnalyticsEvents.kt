@@ -28,6 +28,26 @@ object AnalyticsEvents {
      */
     const val AUTH_ABANDONED = "auth_abandoned"
 
+    /**
+     * The in-app OLX login web view (Android WebView, iOS WKWebView) closed, in every flow: first
+     * connect, add account and reconnect. `outcome` is `callback` (OLX sent the seller back with a
+     * result, which `auth_completed` or `auth_failed` follows) or `closed` (the seller closed it,
+     * which `auth_abandoned` follows). `page` is where the seller was (OlxLoginPage): `login` (OLX's
+     * sign-in pages), `consent` (OLX's permission page), `olx_home` (OLX left the seller on its
+     * home page), `waiting` (the app's spinner while it holds the request to OLX) or `loading`
+     * (no page had opened). `waits` (Int) is how often the app held or repeated that request,
+     * `country` the OLX market. SIR-203: answers where sellers stop and whether the wait helps.
+     */
+    const val OLX_LOGIN_WEB_VIEW_ENDED = "olx_login_web_view_ended"
+
+    /**
+     * The seller answered the sheet shown after closing the OLX login in the first-connect flow
+     * (OlxLoginClosedSheet). `choice` is `try_again` (opens the login again), `guest` or `not_now`
+     * (the button, a swipe or back: the seller stays on the country picker). `country` is the
+     * OLX market.
+     */
+    const val OLX_LOGIN_CLOSED_CHOICE = "olx_login_closed_choice"
+
     const val ONBOARDING_COMPLETED = "onboarding_completed"
 
     // `generation_id` - a random UUID minted per generation, also the draft's key (SIR-133) - is
@@ -45,6 +65,12 @@ object AnalyticsEvents {
      * Also `retry_count` (Int, 0 or 1): 1 when the model call was repeated once after a timeout,
      * a lost connection or an empty answer. A run that succeeded with `retry_count` 1 is a seller
      * the retry saved.
+     *
+     * SIR-215, logged-in flow only: `attribute_count` (Int, the attributes of the suggested
+     * category), `attributes_asked` (Int, the single-select ones the attribute fill asked about;
+     * the others are left to the seller), `attributes_filled` (Int, how many it answered) and
+     * `attribute_fill_failed` (Boolean, the fill call failed and the seller got the listing with
+     * every attribute empty).
      */
     const val AD_GENERATION_SUCCEEDED = "ad_generation_succeeded"
 
@@ -85,6 +111,17 @@ object AnalyticsEvents {
      * from one that landed clean.
      */
     const val AD_PUBLISH_SUCCEEDED = "ad_publish_succeeded"
+
+    /**
+     * SIR-215: logged right after [AD_PUBLISH_SUCCEEDED], once per published attribute the AI
+     * attribute fill had filled. Answers how often the seller corrects the fill, for which
+     * attribute, category and market, and at what confidence (SIR-216 sets its threshold from it).
+     * `generation_id`; `country` (OLX market code); `category_id` (Int, the published category);
+     * `attribute` (OLX attribute code); `confidence` (Double 0-1, 2 decimals); `outcome` (`kept`,
+     * `changed` or `emptied`); `ai_value` and `final_value` (OLX option codes, never seller text;
+     * `final_value` is empty when emptied). Not logged for a draft saved before SIR-215.
+     */
+    const val AD_ATTRIBUTE_AI_OUTCOME = "ad_attribute_ai_outcome"
 
     /**
      * A publish that did not end in a live advert. `account_index` is the account it was sent
@@ -130,13 +167,25 @@ object AnalyticsEvents {
     // funnel in one family; summing both double-counts first-connect. `source` on the add
     // events says where the attempt began: `landing` (first connect), `profile` (the tab),
     // `preview_cta`, `preview_prompt` (the guest nudge sheet), `publish_contact`,
-    // `publish_reconnect`, `my_ads_reconnect` - see AppKey.Profile.
+    // `publish_reconnect`, `my_ads_reconnect`, `generate_reconnect` - see AppKey.Profile.
     const val ACCOUNT_SWITCHED = "account_switched"
     const val ACCOUNT_ADD_STARTED = "account_add_started"
     const val ACCOUNT_ADD_COMPLETED = "account_add_completed"
     const val ACCOUNT_ADD_FAILED = "account_add_failed"
     const val ACCOUNT_DISCONNECTED = "account_disconnected"
     const val ACCOUNT_TOKEN_EXPIRED_UNUSED = "account_token_expired_unused"
+
+    /**
+     * SIR-201: an offer to reconnect the active account, whose OLX connection expired, was shown.
+     * `source`: `generate` - the card on the generate screen, once per screen instance; `publish` -
+     * the snackbar after a publish the expired connection refused, each time. The funnel goes on
+     * with [RECONNECT_PROMPT_TAPPED], then account_add_started/completed with `source`
+     * `generate_reconnect` or `publish_reconnect`.
+     */
+    const val RECONNECT_PROMPT_SHOWN = "reconnect_prompt_shown"
+
+    /** SIR-201: the seller tapped the offer [RECONNECT_PROMPT_SHOWN] counts; same `source`. Opens Profile. */
+    const val RECONNECT_PROMPT_TAPPED = "reconnect_prompt_tapped"
 
     // Fired by PreviewAdViewModel.publishAdvert() when the token about to be used does not
     // belong to the account named on the preview row (D6/A5) - the primary defence for G4
@@ -272,16 +321,29 @@ object AnalyticsEvents {
      * A Firestore announcement opened as the launch dialog. `announcement_id` is the Firestore
      * document id, which the owner names. `gate` is the Boolean "the store or link button is the
      * only exit" (non-dismissible with a link), which is how a version is forced to update:
-     * gate events per day count the sellers still on a blocked version.
+     * gate events per day count the sellers still on a blocked version. `link_type` is the
+     * button's kind: `store`, `url`, `in_app`, or `none` when the dialog has no button;
+     * `destination` is sent only for `in_app`, as in [DEEP_LINK_OPENED].
      */
     const val ANNOUNCEMENT_SHOWN = "announcement_shown"
 
     /**
      * The announcement's link button was tapped. `announcement_id` as in [ANNOUNCEMENT_SHOWN];
-     * `link_type` is `store` (this platform's store page) or `url` (an https link). Against
-     * [ANNOUNCEMENT_SHOWN] with `gate` true, it says how many blocked sellers went to update.
+     * `link_type` is `store` (this platform's store page), `url` (an https link) or `in_app` (a
+     * screen of the app); `destination` is sent only for `in_app`, as in [DEEP_LINK_OPENED].
+     * Against [ANNOUNCEMENT_SHOWN] with `gate` true, it says how many blocked sellers went to
+     * update.
      */
     const val ANNOUNCEMENT_LINK_TAPPED = "announcement_link_tapped"
+
+    /**
+     * An in-app `sellsnap://` link opened its screen. `destination` is `account` | `my_ads` |
+     * `messages` | `generate`. `source` is `announcement` (a dialog button), `push` (a
+     * notification tap) or `external` (the OS handed the link to the app). A link that arrives
+     * during onboarding or on the landing screen fires this only when the seller reaches the main
+     * flow and it opens.
+     */
+    const val DEEP_LINK_OPENED = "deep_link_opened"
 
     /**
      * The seller was shown an error. Logged only through `reportShownError`, which also records the

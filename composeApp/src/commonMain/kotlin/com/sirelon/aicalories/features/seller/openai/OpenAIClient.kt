@@ -3,6 +3,16 @@ package com.sirelon.sellsnap.features.seller.openai
 import com.aallam.openai.api.chat.Effort
 import com.aallam.openai.api.response.ResponseReasoning
 import com.aallam.openai.api.chat.ChatResponseFormat
+import com.aallam.openai.api.decision.DecisionAnswer
+import com.aallam.openai.api.decision.DecisionChoice
+import com.aallam.openai.api.decision.DecisionContent
+import com.aallam.openai.api.decision.DecisionContentPart
+import com.aallam.openai.api.decision.DecisionInput
+import com.aallam.openai.api.decision.DecisionInputItem
+import com.aallam.openai.api.decision.DecisionQuestion
+import com.aallam.openai.api.decision.DecisionRequest
+import com.aallam.openai.api.decision.DecisionRole
+import com.aallam.openai.api.decision.DecisionValue
 import com.aallam.openai.api.exception.OpenAIAPIException
 import com.aallam.openai.api.model.ModelId
 import com.aallam.openai.api.response.Response
@@ -13,6 +23,7 @@ import com.aallam.openai.api.response.ResponseRequest
 import com.aallam.openai.api.response.ResponseText
 import com.aallam.openai.client.OpenAI
 import com.sirelon.sellsnap.features.seller.ad.Advertisement
+import com.sirelon.sellsnap.features.seller.ad.AiFilledAttribute
 import com.sirelon.sellsnap.features.seller.ad.data.GeneratedAdMapper
 import com.sirelon.sellsnap.features.seller.ad.data.roundedToMarketSteps
 import com.sirelon.sellsnap.features.seller.auth.domain.OlxCountry
@@ -20,11 +31,6 @@ import com.sirelon.sellsnap.features.seller.categories.domain.AttributeInputType
 import com.sirelon.sellsnap.features.seller.categories.domain.OlxAttribute
 import com.sirelon.sellsnap.features.seller.categories.domain.OlxAttributeValue
 import com.sirelon.sellsnap.features.seller.messages.domain.ReplySuggestion
-import com.sirelon.sellsnap.features.seller.openai.requests.OpenAIAttributeOptionRequest
-import com.sirelon.sellsnap.features.seller.openai.requests.OpenAIAttributeRequest
-import com.sirelon.sellsnap.features.seller.openai.requests.OpenAIAttributesRequest
-import com.sirelon.sellsnap.features.seller.openai.response.OpenAIAttributeSuggestionResponse
-import com.sirelon.sellsnap.features.seller.openai.response.OpenAIAttributeSuggestionsResponse
 import com.sirelon.sellsnap.features.seller.openai.response.OpenAIGeneratedAd
 import com.sirelon.sellsnap.features.seller.openai.response.OpenAIPolishedListing
 import com.sirelon.sellsnap.features.seller.openai.response.OpenAIReplySuggestionsResponse
@@ -34,7 +40,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 /**
- * Listing-generation model, used for the listing, its attribute fill and the polish. Chosen by the
+ * Listing-generation model, used for the listing and the polish. Chosen by the
  * model bench (SIR-199): `scripts/model-bench/`, results in `research/MODEL-BENCH-listing-generation.md`.
  * Rerun the bench before changing it, its reasoning effort, the image detail or the prompt. The
  * proxy's `ALLOWED_MODELS` (`functions/src/index.ts`) must list it.
@@ -53,7 +59,23 @@ private val DEFAULT_MODEL = ModelId(AD_GENERATION_MODEL_ID)
  */
 private val DEFAULT_REASONING = ResponseReasoning(effort = Effort("none"))
 private const val DEFAULT_IMAGE_DETAIL = "high"
-private val NUMBER_PATTERN = Regex("""-?\d+(?:\.\d+)?""")
+
+/**
+ * SIR-215: the attribute fill runs on OpenAI's Decisions API, which accepts only this model
+ * (https://developers.openai.com/api/reference/resources/decisions/methods/create). The bench that
+ * chose it is `research/DECISIONS-API-attribute-fill.md`. The proxy's `ALLOWED_MODELS`
+ * (`functions/src/index.ts`) must list it under `decisions`.
+ */
+const val ATTRIBUTE_FILL_MODEL_ID = "gpt-6-luna"
+
+/** The choice every attribute question offers for "the sources do not show it". */
+internal const val UNKNOWN_CHOICE = "unknown"
+
+/** "2–255 choices" per `choice` question (Decisions create reference); one is [UNKNOWN_CHOICE]. */
+private const val MAX_ATTRIBUTE_OPTIONS = 254
+
+/** "Ask 1–400 questions about the input" (Decisions create reference). */
+private const val MAX_DECISION_QUESTIONS = 400
 
 internal fun adGenerationInstructions(country: OlxCountry): String = """
 You are writing a single second-hand listing for OLX ${country.nameEn}.
@@ -136,70 +158,72 @@ Return ONLY valid JSON with this exact shape:
 The response must start with `{` and end with `}`.
 """
 
-private const val ATTRIBUTE_FILL_INSTRUCTIONS = """
-Fill the provided OLX attributes for the same item from the previous turn.
+/**
+ * One `choice` question per single-select attribute, with the OLX option labels as the choices plus
+ * [UNKNOWN_CHOICE]. Choice values are prompt text, so labels go in rather than codes; an attribute
+ * whose labels repeat (UA `material` did in the bench) or include "unknown" falls back to codes,
+ * and one where the codes collide too is not asked. Multi-select, numeric and text attributes are
+ * not asked: the Decisions API has only `predicate`, `choice` and `score` questions, and the bench
+ * found the old fill left those empty on all clothing and filled 2 of 124 elsewhere. An attribute
+ * with more options than a question holds is not asked either (the largest seen was 253).
+ */
+internal class AttributeQuestion(
+    val attribute: OlxAttribute,
+    val question: DecisionQuestion.Choice,
+    /** The option each choice value stands for. */
+    val optionByChoice: Map<String, OlxAttributeValue>,
+)
 
-This is form filling, not captioning. Be precise and terse.
-
-Source priority:
-  1. The seller note repeated below (exact brand, size, model, condition, purchase age).
-  2. The listing title and description you just produced.
-  3. The images you already analysed in the previous turn.
-  4. Attribute labels and allowed option labels.
-
-Rules:
-- Return only attributes from the provided list.
-- For select and multi-select attributes, return allowed option codes in `valueCodes`.
-- For numeric and text attributes, return one plain value in `valueText`.
-- Never replace an exact seller-provided value with an approximation. If the seller said `XL`, do not return `L-XL`, `L`, or leave it empty. If the seller said `Nike`, do not return `Adidas` or a generic "sport brand".
-- If a seller-provided value matches an allowed option label semantically, return the corresponding option code. You may repeat the matched label in `valueText` as a fallback hint.
-- If the value is not stated by the seller and not directly visible in the photos, leave `valueCodes` empty and `valueText` empty.
-- Respect numeric min/max limits on each attribute.
-- Use at most one value unless the attribute explicitly supports multiple choices.
-- Never invent unsupported details.
-
-Return ONLY valid JSON with this exact shape:
-  {"attributes":[{"code":"string","valueCodes":["string"],"valueText":"string","confidence":"high|medium|low"}]}
-The response must start with `{` and end with `}`.
-"""
+internal fun buildAttributeQuestions(attributes: List<OlxAttribute>): List<AttributeQuestion> = attributes
+    .filter { it.inputType == AttributeInputType.SingleSelect && it.allowedValues.size in 1..MAX_ATTRIBUTE_OPTIONS }
+    .mapNotNull { attribute ->
+        // Checked loosely, in case the API compares choices that way: a 400 would empty every attribute.
+        val optionByChoice = listOf<(OlxAttributeValue) -> String>({ it.label }, { it.code })
+            .map { choiceOf -> attribute.allowedValues.associateBy(choiceOf) }
+            .firstOrNull { byChoice ->
+                val looseKeys = byChoice.keys.map { it.trim().lowercase() }
+                looseKeys.toSet().size == attribute.allowedValues.size &&
+                    UNKNOWN_CHOICE !in looseKeys &&
+                    looseKeys.none { it.isEmpty() }
+            }
+            ?: return@mapNotNull null
+        AttributeQuestion(
+            attribute = attribute,
+            optionByChoice = optionByChoice,
+            question = DecisionQuestion.Choice(
+                name = attribute.code,
+                instructions = DecisionContent.Text(
+                    "OLX attribute \"${attribute.label}\" for this item. Pick the option the seller note, the " +
+                        "listing or the photos show. Pick \"$UNKNOWN_CHOICE\" when none of them shows it.",
+                ),
+                choices = optionByChoice.keys.map { DecisionChoice(value = DecisionValue.Text(it)) } +
+                    DecisionChoice(
+                        value = DecisionValue.Text(UNKNOWN_CHOICE),
+                        description = "Not stated by the seller, not in the listing and not visible in the photos.",
+                    ),
+            ),
+        )
+    }
+    .take(MAX_DECISION_QUESTIONS)
 
 /**
- * Maps a model answer (an option code, or label text) to one allowed option. Matching runs from
- * strict to loose across all options, so an exact code wins over an earlier option whose text only
- * contains it: with first-substring matching, a correct "xl" resolved to "L / 50-52" and "s" to
- * "XXXS / 40". The loose tiers return a match only when it is unambiguous.
+ * Maps the answers back to option values, by position ("Answers in question order") with the echoed
+ * name as a check. [UNKNOWN_CHOICE], a refusal and a value no option has leave the attribute out.
+ * No confidence floor: in the bench a 0.5 floor removed one wrong answer and three right ones.
  */
-internal fun resolveAllowedValue(
-    allowedValues: List<OlxAttributeValue>,
-    candidate: String,
-): OlxAttributeValue? {
-    val normalizedCandidate = normalizeForMatching(candidate)
-    if (normalizedCandidate.isEmpty()) return null
-
-    allowedValues.firstOrNull { normalizeForMatching(it.code) == normalizedCandidate }?.let { return it }
-    allowedValues.firstOrNull { normalizeForMatching(it.label) == normalizedCandidate }?.let { return it }
-
-    // OLX size labels combine sizing systems, e.g. "42 / XL / 50" or "L / 50-52".
-    allowedValues
-        .filter { value -> value.label.split('/').any { normalizeForMatching(it) == normalizedCandidate } }
-        .singleOrNull()
-        ?.let { return it }
-
-    return allowedValues
-        .filter { value ->
-            listOf(value.code, value.label)
-                .map(::normalizeForMatching)
-                .filter { it.isNotEmpty() }
-                .any { it.contains(normalizedCandidate) || normalizedCandidate.contains(it) }
-        }
-        .singleOrNull()
-}
-
-private fun normalizeForMatching(value: String): String = buildString {
-    value.lowercase().forEach { char ->
-        if (char.isLetterOrDigit()) append(char)
+internal fun mapAttributeAnswers(
+    questions: List<AttributeQuestion>,
+    answers: List<DecisionAnswer>,
+): Map<String, AiFilledAttribute> = questions
+    .zip(answers)
+    .mapNotNull { (question, answer) ->
+        if (answer !is DecisionAnswer.Choice) return@mapNotNull null
+        if (answer.name != null && answer.name != question.attribute.code) return@mapNotNull null
+        val choice = (answer.choice as? DecisionValue.Text)?.value ?: return@mapNotNull null
+        val option = question.optionByChoice[choice] ?: return@mapNotNull null
+        question.attribute.code to AiFilledAttribute(value = option, confidence = answer.confidence)
     }
-}
+    .toMap()
 
 /**
  * Why the model declined to write a listing rather than inventing one. [code] is the wire value
@@ -240,44 +264,51 @@ sealed interface AdAnalysis {
 class OpenAIClient(
     private val openAI: OpenAI,
     private val json: Json,
-    private val compactJson: Json,
 ) {
 
     private val mapper = GeneratedAdMapper()
 
+    /**
+     * SIR-215: fills the single-select OLX [attributes] of the listing with one Decisions API call
+     * (see [buildAttributeQuestions]). It reads the listing's [title] and [description], the
+     * seller's note and the photos; Decisions cannot chain onto the listing turn ("no
+     * `previous_response_id`"), so the photos go again as URLs. Throws like the other calls here
+     * on an error answer.
+     */
     suspend fun fillAdditionalInfo(
-        previousResponseId: ResponseId,
         attributes: List<OlxAttribute>,
+        title: String,
+        description: String,
+        images: List<String>,
         sellerPrompt: String,
-        model: ModelId = DEFAULT_MODEL,
-    ): Map<String, List<OlxAttributeValue>> {
-        if (attributes.isEmpty()) return emptyMap()
+        imageDetail: String = DEFAULT_IMAGE_DETAIL,
+    ): Map<String, AiFilledAttribute> {
+        val questions = buildAttributeQuestions(attributes)
+        if (questions.isEmpty()) return emptyMap()
 
-        val response = openAI.response(
-            request = ResponseRequest(
-                model = model,
-                // Continues the same thread as the listing turn so the model still "remembers" the images and draft.
-                previousResponseId = previousResponseId,
-                instructions = ATTRIBUTE_FILL_INSTRUCTIONS.trimIndent(),
-                reasoning = DEFAULT_REASONING,
-                maxOutputTokens = attributeOutputTokenLimit(attributes.size),
-                store = false,
-                input = ResponseInput(
-                    items = buildList {
-                        sellerPrompt.trim()
-                            .takeIf { it.isNotEmpty() }
-                            ?.let { prompt ->
-                                add(createTextUserResponseItem(buildSellerNoteBlock(prompt)))
-                            }
-                        add(createTextUserResponseItem(buildAttributeFillPrompt(attributes)))
-                    }
+        val decision = openAI.decision(
+            DecisionRequest(
+                model = ModelId(ATTRIBUTE_FILL_MODEL_ID),
+                input = DecisionInput.Items(
+                    listOf(
+                        DecisionInputItem.Message(
+                            role = DecisionRole.User,
+                            content = DecisionContent.Parts(
+                                buildList {
+                                    add(DecisionContentPart.InputText("Listing for the item:\nTitle: $title\nDescription: $description"))
+                                    sellerPrompt.trim()
+                                        .takeIf { it.isNotEmpty() }
+                                        ?.let { add(DecisionContentPart.InputText(buildSellerNoteBlock(it))) }
+                                    images.forEach { add(DecisionContentPart.InputImage(imageUrl = it, detail = imageDetail)) }
+                                },
+                            ),
+                        ),
+                    ),
                 ),
-            )
+                questions = questions.map { it.question },
+            ),
         )
-
-        val jsonString = extractTextPayload(response)
-        val suggestions = json.decodeFromString<OpenAIAttributeSuggestionsResponse>(jsonString)
-        return mapAttributeSuggestions(attributes, suggestions)
+        return mapAttributeAnswers(questions, decision.answers)
     }
 
     /**
@@ -556,33 +587,6 @@ class OpenAIClient(
         put("detail", imageDetail)
     }
 
-    private fun buildAttributeFillPrompt(attributes: List<OlxAttribute>): String = buildString {
-        appendLine("Fill these OLX attributes for the same item you just listed.")
-        appendLine("Available OLX attributes and allowed options:")
-        // Send a compact, model-friendly schema instead of the raw OLX transport payload.
-        append("Attributes JSON: ")
-        append(compactJson.encodeToString(OpenAIAttributesRequest(attributes.map(::toAttributeRequest))))
-    }
-
-    private fun toAttributeRequest(attribute: OlxAttribute): OpenAIAttributeRequest =
-        OpenAIAttributeRequest(
-            code = attribute.code,
-            label = attribute.label,
-            type = attribute.inputType.toOpenAIType(),
-            required = true.takeIf { attribute.validationRules.required },
-            options = attribute.allowedValues
-                .takeIf { it.isNotEmpty() }
-                ?.map { value ->
-                    OpenAIAttributeOptionRequest(
-                        code = value.code,
-                        label = value.label,
-                    )
-                },
-            min = attribute.validationRules.min,
-            max = attribute.validationRules.max,
-            unit = attribute.unit.takeIf { it.isNotBlank() },
-        )
-
     private fun extractTextPayload(response: Response): String {
         response.error?.message
             ?.takeIf { it.isNotBlank() }
@@ -615,90 +619,6 @@ class OpenAIClient(
             error("OpenAI returned an empty advertisement payload.")
         }
         return sanitizedPayload
-    }
-
-    private fun attributeOutputTokenLimit(attributeCount: Int): Int =
-        (attributeCount * 40).coerceIn(200, 1200)
-
-    private fun mapAttributeSuggestions(
-        attributes: List<OlxAttribute>,
-        suggestions: OpenAIAttributeSuggestionsResponse,
-    ): Map<String, List<OlxAttributeValue>> {
-        val attributesByCode = attributes.associateBy { it.code }
-
-        return suggestions.attributes
-            .orEmpty()
-            .mapNotNull { suggestion ->
-                val code = suggestion.code ?: return@mapNotNull null
-                val attribute = attributesByCode[code] ?: return@mapNotNull null
-                code to mapSuggestedValues(attribute, suggestion)
-            }
-            .toMap()
-    }
-
-    private fun mapSuggestedValues(
-        attribute: OlxAttribute,
-        suggestion: OpenAIAttributeSuggestionResponse,
-    ): List<OlxAttributeValue> = when (attribute.inputType) {
-        AttributeInputType.SingleSelect -> resolveSuggestedOptionValues(attribute, suggestion)
-            .take(1)
-
-        AttributeInputType.MultiSelect -> resolveSuggestedOptionValues(attribute, suggestion)
-
-        AttributeInputType.NumericInput -> extractNumericValue(suggestion.valueText)
-            ?.takeIf { value ->
-                val number = value.toDoubleOrNull() ?: return@takeIf false
-                val min = attribute.validationRules.min
-                val max = attribute.validationRules.max
-                (min == null || number >= min) && (max == null || number <= max)
-            }
-            ?.let { listOf(OlxAttributeValue(code = attribute.code, label = it)) }
-            .orEmpty()
-
-        AttributeInputType.TextInput -> suggestion.valueText
-            ?.trim()
-            ?.takeIf { it.isNotEmpty() }
-            ?.let { listOf(OlxAttributeValue(code = attribute.code, label = it)) }
-            .orEmpty()
-    }
-
-    private fun resolveSuggestedOptionValues(
-        attribute: OlxAttribute,
-        suggestion: OpenAIAttributeSuggestionResponse,
-    ): List<OlxAttributeValue> = buildList {
-        suggestion.valueCodes
-            .orEmpty()
-            .forEach { candidate ->
-                resolveAllowedValue(attribute.allowedValues, candidate)?.let(::add)
-            }
-
-        suggestion.valueText
-            ?.takeIf { it.isNotBlank() }
-            ?.let(::splitSuggestedValues)
-            .orEmpty()
-            .forEach { candidate ->
-                resolveAllowedValue(attribute.allowedValues, candidate)?.let(::add)
-            }
-    }.distinctBy { it.code }
-
-    private fun splitSuggestedValues(valueText: String): List<String> = valueText
-        .split(",", ";", "/", "\n")
-        .map { it.trim() }
-        .filter { it.isNotEmpty() }
-        .ifEmpty { listOf(valueText.trim()) }
-
-    private fun extractNumericValue(valueText: String?): String? = valueText
-        ?.replace(',', '.')
-        ?.let { numericText ->
-            NUMBER_PATTERN.find(numericText)?.value
-        }
-        ?.takeIf { it.isNotBlank() }
-
-    private fun AttributeInputType.toOpenAIType(): String = when (this) {
-        AttributeInputType.SingleSelect -> "single_select"
-        AttributeInputType.MultiSelect -> "multi_select"
-        AttributeInputType.NumericInput -> "number"
-        AttributeInputType.TextInput -> "text"
     }
 
     private fun sanitizeJsonPayload(payload: String): String {

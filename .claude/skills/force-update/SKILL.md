@@ -51,7 +51,8 @@ document id, for example `force-update-ios-3.11.json`. Then:
 - Replace the template's title and body with a warm, short message in every app language:
   it works again, update, a short sorry (AGENTS.md § Localization, be warm and short). No
   cause, no blame. Write it from the owner's request and publish, no extra approval round.
-  `force-update-ios-4.0.json` is the reference.
+  `force-update-ios-4.0.json` is the reference; each language keeps its register (the table in
+  `.claude/agents/localize.md`).
 - `ru` is a byte copy of `uk`. The script refuses a file where they differ.
 
 Done when the file has no placeholder left.
@@ -69,6 +70,10 @@ only when a check in steps 1–3 failed or a fact was missing.
 Done when the script prints `Published announcements/<id>`.
 
 ## 5. Record it
+
+A gate that says "it works again" ends every notice that said "it is broken". Run
+`node scripts/publish-announcement.mjs --list` and turn off each problem notice the fixed
+version resolves: `"active": false` in its file, publish, commit.
 
 Commit the gate file with a subject such as `Force iOS 3.9 and older to update to 3.11`, then
 push as AGENTS.md § Git says. Report to the owner: the document id, platform, blocked range,
