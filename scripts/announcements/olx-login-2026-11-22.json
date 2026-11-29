@@ -1,0 +1,30 @@
+{
+  "active": false,
+  "rules": {
+    "priority": 10,
+    "dismissible": true,
+    "showMode": "once"
+  },
+  "content": {
+    "body": {
+      "kk": "Қазір кейбір сатушылар SellSnap арқылы OLX-ке кіре алмай жатыр. Біз мұны түзетіп жатырмыз. Кешірім сұраймыз, шыдамдылығың үшін рахмет.",
+      "ru": "Зараз частина продавців не може увійти в OLX через SellSnap. Ми вже це виправляємо. Вибачте за незручності й дякуємо за терпіння.",
+      "uk": "Зараз частина продавців не може увійти в OLX через SellSnap. Ми вже це виправляємо. Вибачте за незручності й дякуємо за терпіння.",
+      "ro": "Momentan, unii vânzători nu se pot conecta la OLX prin SellSnap. Lucrăm deja la rezolvare. Ne pare rău și îți mulțumim pentru răbdare.",
+      "pl": "Część sprzedających nie może teraz zalogować się do OLX przez SellSnap. Już to naprawiamy. Przepraszamy za kłopot i dziękujemy za cierpliwość.",
+      "bg": "В момента някои продавачи не могат да влязат в OLX през SellSnap. Вече работим по проблема. Извинявай за неудобството и благодарим за търпението.",
+      "en": "Some sellers can't sign in to OLX through SellSnap right now. We're already fixing it. Sorry for the trouble, and thanks for your patience.",
+      "pt": "Neste momento, alguns vendedores não conseguem iniciar sessão no OLX através do SellSnap. Já estamos a resolver. Pedimos desculpa pelo incómodo e obrigado pela paciência."
+    },
+    "title": {
+      "kk": "OLX-ке кіру мәселесі",
+      "ru": "Проблеми із входом в OLX",
+      "uk": "Проблеми із входом в OLX",
+      "ro": "Probleme la conectarea la OLX",
+      "pl": "Problem z logowaniem do OLX",
+      "bg": "Проблем с влизането в OLX",
+      "en": "Trouble signing in to OLX",
+      "pt": "Problemas a iniciar sessão no OLX"
+    }
+  }
+}

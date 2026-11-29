@@ -71,6 +71,10 @@ Done when the script prints `Published announcements/<id>`.
 
 ## 5. Record it
 
+A gate that says "it works again" ends every notice that said "it is broken". Run
+`node scripts/publish-announcement.mjs --list` and turn off each problem notice the fixed
+version resolves: `"active": false` in its file, publish, commit.
+
 Commit the gate file with a subject such as `Force iOS 3.9 and older to update to 3.11`, then
 push as AGENTS.md § Git says. Report to the owner: the document id, platform, blocked range,
 and how to lift it (below).

@@ -6,9 +6,10 @@
 //
 //   node scripts/publish-announcement.mjs scripts/announcements/<id>.json --dry-run
 //   node scripts/publish-announcement.mjs scripts/announcements/<id>.json
+//   node scripts/publish-announcement.mjs --list    (every active document in Firestore)
 
 import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const PROJECT_ID = "sellsnap-6e85c";
@@ -30,6 +31,32 @@ function compareVersions(a, b) {
     if (diff !== 0) return diff;
   }
   return 0;
+}
+
+// --list prints every active document, live in Firestore, so a fix or a release can turn off the
+// notices it resolves. A document without a file in scripts/announcements is flagged: nobody
+// reading the repo knows it is live.
+if (process.argv.includes("--list")) {
+  const token = execSync("gcloud auth print-access-token", { encoding: "utf8" }).trim();
+  const response = await fetch(
+    `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/announcements?pageSize=300`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+  if (!response.ok) {
+    console.error(`List FAILED: ${response.status} ${response.statusText}\n${await response.text()}`);
+    process.exit(1);
+  }
+  for (const d of (await response.json()).documents ?? []) {
+    const f = d.fields;
+    if (!f.active?.booleanValue) continue;
+    const docId = d.name.split("/").pop();
+    const r = f.rules?.mapValue?.fields ?? {};
+    const versions = `${r.minVersion?.stringValue ?? "any"} .. ${r.maxVersion?.stringValue ?? "any"}`;
+    const title = f.content?.mapValue?.fields?.title?.mapValue?.fields?.en?.stringValue;
+    const noFile = existsSync(`scripts/announcements/${docId}.json`) ? "" : "  [NO FILE IN REPO]";
+    console.log(`${docId}  versions ${versions}  updated ${d.updateTime.slice(0, 10)}${noFile}\n  ${title}`);
+  }
+  process.exit(0);
 }
 
 const file = process.argv.slice(2).find((arg) => !arg.startsWith("--"));

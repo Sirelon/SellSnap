@@ -25,6 +25,11 @@ Take them from the owner's request; ask only for what is missing.
   `buttonText` (for example "Connect OLX") and `minVersion` "4.2" or later.
 - **Frequency**: `once` (default, shows until closed once) or `everyLaunch`.
 - **Versions** (optional): `minVersion` / `maxVersion`, inclusive, exact released versions.
+- **End**: a notice about a problem ("we're fixing it") must stop once the fix is out. When an
+  app release fixes it, set `maxVersion` to the latest released version
+  (`git log origin/main --grep="^Release version" --format=%s -1`): the fixed build and every
+  new install drop it on their own. When the fix is server-side, the report names the event that
+  turns it off. A problem notice with neither stays live for every new seller.
 
 Done when audience, message, button and frequency are known.
 
@@ -84,6 +89,10 @@ Read the dry run: versions, platforms, OLX connection, link and title must match
 the whole document, so editing a live announcement means editing its file and publishing again.
 
 Done when the script prints `Published announcements/<id>`.
+
+Publish only through this script, so every live document has its file in the repo.
+`node scripts/publish-announcement.mjs --list` prints what is live and flags a document with no
+file.
 
 ## 5. Record and follow up
 

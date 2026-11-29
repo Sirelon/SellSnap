@@ -13,7 +13,7 @@ One request runs steps 1 to 12 in one go. The owner pre-approved every decision 
 yourself, publish it, and report once at the end. Stop to ask only when a step fails in a way you cannot fix.
 
 The run uploads to Play internal testing and TestFlight, prepares the App Store draft (`fastlane ios release`,
-which never submits), and submits that draft for review as its last action (step 12). The draft's release type is
+which never submits), and submits that draft for review as its last action (step 13). The draft's release type is
 `AFTER_APPROVAL`, so Apple publishes it on approval. Promoting on Play is the owner's manual step: the service
 account may not release to production (reference, "Play production promotion"). Background for each step: [reference.md](reference.md).
 
@@ -248,7 +248,17 @@ Done when: the report says "OLX browser login: still broken" (the flow failed at
 owner can set `systemBrowser` to `true`" (the flow passed). A failure at any earlier step is a broken flow, not an
 answer: say so.
 
-## 12. Commit, push, report
+## 12. Turn off notices this release fixes
+
+Run `node scripts/publish-announcement.mjs --list`. For each live notice about a problem this
+version fixes ("we're fixing it", "sign-in trouble"), set `"active": false` in its
+`scripts/announcements/<id>.json`, publish it, and commit it with the release. A notice with no
+file gets one first (fetch the document, write it, then publish). List the notices turned off in
+the report; when none were live, say so.
+
+Done when: no live notice describes a problem this version fixes.
+
+## 13. Commit, push, report
 
 Commit everything the run changed in tracked files: `version.properties`,
 `iosApp/iosApp.xcodeproj/project.pbxproj`, `store/copy/store-listing.md`, `scripts/release-notes.json`, and `docs/`
