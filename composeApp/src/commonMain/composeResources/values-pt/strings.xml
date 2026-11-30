@@ -15,10 +15,7 @@
     <string name="continue_as_guest">Experimentar sem conta</string>
     <string name="guest_description">Pode criar o anúncio e copiar o texto — só precisará de o colar no OLX manualmente.</string>
     <string name="olx_login_closed_title">Continuar sem OLX?</string>
-    <string name="guest_mode_banner_title">Modo convidado</string>
-    <string name="guest_mode_banner_message">Quer publicar? Precisará de uma conta OLX. Por agora, copie o título, a descrição e o preço abaixo e cole-os no OLX.</string>
     <string name="guest_connect_olx_cta">Ligar o OLX para publicar num toque</string>
-    <string name="guest_copy_hint">Toque nos botões de copiar ao lado do título, descrição e preço — e depois cole-os no OLX quando estiver pronto.</string>
     <string name="guest_open_olx">Abrir o OLX</string>
     <string name="guest_connect_prompt_title">Publique num toque</string>
     <string name="guest_connect_prompt_body">Copiou 3 anúncios. Ligue a sua conta OLX e o SellSnap pode publicá-los por si.</string>
@@ -58,21 +55,16 @@
     <!-- Preview Ad Screen -->
     <string name="publish_on_olx">Publicar no OLX</string>
     <string name="publish_errors">Publicar · %1$d a corrigir</string>
-    <string name="banner_ready_in">Pronto em %1$s — leia antes de publicar.</string>
-    <string name="validation_all_valid">Está ótimo — tudo pronto ✨</string>
-    <string name="validation_fields_remaining">%1$d por preencher</string>
     <string name="validation_error_title_too_short">O título precisa de 10+ caracteres</string>
     <string name="validation_error_desc_too_short">A descrição precisa de 40+ caracteres</string>
     <string name="validation_error_no_category">Escolha uma categoria</string>
     <string name="validation_error_no_location">Adicione uma localização</string>
-    <string name="validation_errors_more">…e mais %1$d</string>
     <string name="min_characters">Pelo menos %1$d caracteres, por favor</string>
     <string name="character_count_range">%1$d/%2$d</string>
     <string name="images_carousel_counter">%1$d/%2$d</string>
     <string name="change_button">Alterar</string>
 
     <!-- Analyze Screen -->
-    <string name="bullet_item">• %1$s</string>
 
     <!-- Photos Section -->
     <string name="add_photo_cd">Adicionar foto</string>
@@ -229,7 +221,6 @@
     <string name="cancel">Cancelar</string>
 
     <!-- Attributes -->
-    <string name="ad_attributes_label">Detalhes</string>
     <string name="attr_select_placeholder">Escolha uma opção…</string>
     <string name="confirm">Confirmar</string>
     <string name="error_attr_required">Este campo é obrigatório</string>
@@ -299,19 +290,31 @@
     <string name="error_photo_unreadable">Não conseguimos reconhecer o artigo nas suas fotos. Tente tirá-las de novo.</string>
     <string name="error_photo_different_items">Parecem ser artigos diferentes. Remova os que não está a vender.</string>
     <string name="error_regenerate_description_failed">Não foi possível gerar a descrição novamente. Tentar de novo?</string>
-    <string name="regenerate_pill_default">Gerar novamente</string>
     <string name="dictate_pill">Ditar</string>
     <string name="dictate_pill_listening">A ouvir… toque para parar</string>
     <string name="error_dictation_permission">Permita o acesso ao microfone para ditar.</string>
     <string name="error_dictation_failed">Não percebi. Tentar de novo?</string>
-    <string name="polish_pill">Melhorar</string>
-    <string name="polish_sheet_title">O que deve mudar?</string>
     <string name="polish_sheet_placeholder">ex.: mais curto, mencione a entrega gratuita</string>
-    <string name="polish_sheet_action">Melhorar descrição</string>
     <string name="error_polish_failed">Não foi possível melhorar a descrição. Tentar de novo?</string>
     <string name="publish_updating_listing">A atualizar o anúncio…</string>
     <string name="vote_up_label">Útil</string>
     <string name="vote_down_label">Não útil</string>
+    <!-- SIR-219: the listing preview -->
+    <string name="preview_ready_in">Pronto em %1$s</string>
+    <string name="preview_problems_title">Antes de publicar</string>
+    <string name="preview_ai_picks_title">Escolhido pela IA · vale a pena ver</string>
+    <string name="preview_ai_pick_mark">Escolha da IA</string>
+    <string name="preview_field_updated">Atualizado</string>
+    <string name="preview_on_olx_title">No OLX</string>
+    <string name="preview_ai_pill">IA</string>
+    <string name="preview_ai_pick_looks_right">Está certo</string>
+    <string name="preview_fix_pick">Escolher</string>
+    <string name="preview_copy_title">Copiar título</string>
+    <string name="preview_copy_description">Copiar descrição</string>
+    <string name="preview_sheet_done">Concluído</string>
+    <string name="improve_sheet_title">Melhorar o anúncio</string>
+    <string name="improve_sheet_polish">Aperfeiçoar anúncio</string>
+    <string name="improve_sheet_regenerate">Gerar de novo a partir das fotos</string>
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Está no ar! 🎉</string>

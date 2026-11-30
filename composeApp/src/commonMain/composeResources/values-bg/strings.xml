@@ -15,10 +15,7 @@
     <string name="continue_as_guest">Пробвай без акаунт</string>
     <string name="guest_description">Можеш да създадеш обявата и да копираш текста — просто ще трябва да го поставиш в OLX сам.</string>
     <string name="olx_login_closed_title">Да продължиш без OLX?</string>
-    <string name="guest_mode_banner_title">Гостови режим</string>
-    <string name="guest_mode_banner_message">Искаш да публикуваш? Ще ти трябва OLX акаунт. Засега копирай заглавието, описанието и цената по-долу и ги постни в OLX.</string>
     <string name="guest_connect_olx_cta">Свържи OLX и публикувай с един допир</string>
-    <string name="guest_copy_hint">Докосни бутоните за копиране до заглавието, описанието и цената — после ги постни в OLX, когато си готов.</string>
     <string name="guest_open_olx">Отвори OLX</string>
     <string name="guest_connect_prompt_title">Публикувай с един допир</string>
     <string name="guest_connect_prompt_body">Копира 3 обяви. Свържи акаунта си в OLX и SellSnap може да ги публикува вместо теб.</string>
@@ -58,21 +55,16 @@
     <!-- Preview Ad Screen -->
     <string name="publish_on_olx">Публикувай в OLX</string>
     <string name="publish_errors">Публикувай · %1$d за поправяне</string>
-    <string name="banner_ready_in">Готово за %1$s — прегледай преди да публикуваш.</string>
-    <string name="validation_all_valid">Изглежда страхотно — готов си ✨</string>
-    <string name="validation_fields_remaining">%1$d за попълване</string>
     <string name="validation_error_title_too_short">Заглавието трябва да е поне 10 знака</string>
     <string name="validation_error_desc_too_short">Описанието трябва да е поне 40 знака</string>
     <string name="validation_error_no_category">Избери категория</string>
     <string name="validation_error_no_location">Добави местоположение</string>
-    <string name="validation_errors_more">…и още %1$d</string>
     <string name="min_characters">Поне %1$d знака, моля</string>
     <string name="character_count_range">%1$d/%2$d</string>
     <string name="images_carousel_counter">%1$d/%2$d</string>
     <string name="change_button">Промени</string>
 
     <!-- Analyze Screen -->
-    <string name="bullet_item">• %1$s</string>
 
     <!-- Photos Section -->
     <string name="add_photo_cd">Добави снимка</string>
@@ -229,7 +221,6 @@
     <string name="cancel">Отказ</string>
 
     <!-- Attributes -->
-    <string name="ad_attributes_label">Детайли</string>
     <string name="attr_select_placeholder">Избери…</string>
     <string name="confirm">Потвърди</string>
     <string name="error_attr_required">Това поле е задължително</string>
@@ -299,19 +290,31 @@
     <string name="error_photo_unreadable">Не можах да разпозная артикула на снимките. Опитай пак.</string>
     <string name="error_photo_different_items">Това изглежда като различни артикули. Премахни тези, които не продаваш.</string>
     <string name="error_regenerate_description_failed">Описанието не можа да се генерира отново. Опитай пак?</string>
-    <string name="regenerate_pill_default">Регенерирай</string>
     <string name="dictate_pill">Диктувай</string>
     <string name="dictate_pill_listening">Слушам… докосни за стоп</string>
     <string name="error_dictation_permission">Разреши достъп до микрофона, за да диктуваш.</string>
     <string name="error_dictation_failed">Не те чух. Опитай пак?</string>
-    <string name="polish_pill">Подобри</string>
-    <string name="polish_sheet_title">Какво да се промени?</string>
     <string name="polish_sheet_placeholder">напр. направи го по-кратко, спомени безплатна доставка</string>
-    <string name="polish_sheet_action">Подобри описанието</string>
     <string name="error_polish_failed">Описанието не можа да се подобри. Опитай пак?</string>
     <string name="publish_updating_listing">Обновяване на обявата…</string>
     <string name="vote_up_label">Полезно</string>
     <string name="vote_down_label">Безполезно</string>
+    <!-- SIR-219: the listing preview -->
+    <string name="preview_ready_in">Готово за %1$s</string>
+    <string name="preview_problems_title">Преди да публикуваш</string>
+    <string name="preview_ai_picks_title">Избрано от AI · хвърли едно око</string>
+    <string name="preview_ai_pick_mark">Избор на AI</string>
+    <string name="preview_field_updated">Обновено</string>
+    <string name="preview_on_olx_title">В OLX</string>
+    <string name="preview_ai_pill">AI</string>
+    <string name="preview_ai_pick_looks_right">Изглежда вярно</string>
+    <string name="preview_fix_pick">Избери</string>
+    <string name="preview_copy_title">Копирай заглавие</string>
+    <string name="preview_copy_description">Копирай описание</string>
+    <string name="preview_sheet_done">Готово</string>
+    <string name="improve_sheet_title">Подобри обявата</string>
+    <string name="improve_sheet_polish">Изглади обявата</string>
+    <string name="improve_sheet_regenerate">Генерирай отново от снимките</string>
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">На живо си! 🎉</string>

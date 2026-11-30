@@ -42,7 +42,7 @@ data class OlxAttributeState(
 )
 
 /** The text fields on the preview screen that take dictation (SIR-85). */
-enum class DictationField { Description, PolishInstruction }
+enum class DictationField { Title, Description, PolishInstruction }
 
 /** The parts of the listing a regeneration or a polish can rewrite (SIR-86). */
 enum class ListingField { Title, Description, Price, Category }
@@ -138,9 +138,23 @@ interface PreviewAdContract {
         // SIR-122: whether a removed photo can still be put back at its original position -
         // see PreviewAdEvent.UndoRemoveImage.
         val canUndoRemoveImage: Boolean = false,
+        // SIR-219: AI picks the seller answered "Looks right" to, by attribute code.
+        val confirmedAiPicks: Set<String> = emptySet(),
     ) {
         /** A regeneration or a polish is rewriting the listing: it is locked and cannot be published. */
         val isUpdatingListing: Boolean get() = isRegeneratingDescription || isPolishingDescription
+
+        /**
+         * SIR-219: the attributes the AI filled but was unsure about ([AiFilledAttribute.isUnsure]),
+         * still holding the AI's value and not yet confirmed. They never block Publish.
+         */
+        val aiPicks: List<OlxAttributeState>
+            get() = attributeItems.filter { item ->
+                val ai = aiFilledAttributes[item.attribute.code] ?: return@filter false
+                ai.isUnsure &&
+                    item.attribute.code !in confirmedAiPicks &&
+                    item.selectedValues.singleOrNull()?.code == ai.value.code
+            }
     }
 
     sealed interface PreviewAdEvent {
@@ -231,6 +245,21 @@ interface PreviewAdContract {
 
         /** SIR-201: the seller tapped Reconnect on the [PreviewAdEffect.PublishNeedsReconnect] snackbar. */
         data object ReconnectClicked : PreviewAdEvent
+
+        /** SIR-219: the seller tapped "Looks right" on the AI pick for [attributeCode]. */
+        data class AiPickConfirmed(val attributeCode: String) : PreviewAdEvent
+
+        /** SIR-219: the AI pill opened the "Improve the listing" sheet. */
+        data object ImproveSheetOpened : PreviewAdEvent
+
+        /** SIR-219: the title or description sheet opened for [field]. */
+        data class TextEditOpened(val field: ListingField) : PreviewAdEvent
+
+        /** SIR-219: the seller set the price; [input] is `slider` or `typed`. */
+        data class PriceEdited(val input: String) : PreviewAdEvent
+
+        /** SIR-219: "Before you publish" shows these problem [types] (snake_case codes). */
+        data class ProblemsShown(val types: List<String>) : PreviewAdEvent
     }
 
     sealed interface PreviewAdEffect {

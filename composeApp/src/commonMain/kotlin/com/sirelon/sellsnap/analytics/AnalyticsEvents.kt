@@ -192,6 +192,8 @@ object AnalyticsEvents {
     // (publishing to the wrong OLX account). Must be zero in the wild.
     const val PUBLISH_ACCOUNT_MISMATCH_ABORTED = "publish_account_mismatch_aborted"
 
+    // Every regenerate and polish event carries `source`: `improve_sheet`, the "Improve the
+    // listing" sheet behind the AI pill on the preview photo (SIR-219). Older builds sent none.
     const val AD_DESCRIPTION_REGENERATE_STARTED = "ad_description_regenerate_started"
     const val AD_DESCRIPTION_REGENERATE_SUCCEEDED = "ad_description_regenerate_succeeded"
     const val AD_DESCRIPTION_REGENERATE_FAILED = "ad_description_regenerate_failed"
@@ -207,16 +209,62 @@ object AnalyticsEvents {
     // sellers want a price they set by hand kept through a polish.
     const val AD_PRICE_EDITED_AFTER_POLISH = "ad_price_edited_after_polish"
 
-    // SIR-85: one event per recognized phrase. Carries `field` (description | polish_instruction | ai_hint),
+    // SIR-85: one event per recognized phrase. Carries `field` (title | description | polish_instruction | ai_hint),
     // never the text.
     const val AD_TEXT_DICTATED = "ad_text_dictated"
 
     const val AD_GENERATED_CONTENT_VOTED = "ad_generated_content_voted"
 
     // Carries `field` (title | description | price | published_url), never the copied text itself.
-    // For a guest - who cannot publish and is told by guest_copy_hint to copy the fields into OLX
-    // by hand - this is the only success signal the funnel has.
+    // For a guest - who cannot publish and copies the fields into OLX by hand - this is the only
+    // success signal the funnel has. On the preview it also carries `source` (SIR-219): `dock`, the
+    // guest's copy buttons at the bottom, or `card`, the Copy pill on a field.
     const val AD_CONTENT_COPIED = "ad_content_copied"
+
+    // SIR-219, the preview screen. Each carries `generation_id`.
+
+    /** The AI pill on the preview photo opened the "Improve the listing" sheet. Is the pill used? */
+    const val AD_IMPROVE_SHEET_OPENED = "ad_improve_sheet_opened"
+
+    /**
+     * The first attribute list of a preview held AI picks: values the AI filled but was unsure
+     * about. Once per preview, only when `count` (Int, the number of picks) is above 0.
+     */
+    const val AD_AI_PICK_SHOWN = "ad_ai_pick_shown"
+
+    /**
+     * The seller answered an AI pick. `attribute` (OLX attribute code); `answer` (`looks_right`,
+     * or `changed` when they picked another value); `confidence_bucket` (see [AD_ATTRIBUTE_CHANGED]).
+     * Sets where the SIR-216 threshold should sit.
+     */
+    const val AD_AI_PICK_ANSWERED = "ad_ai_pick_answered"
+
+    /**
+     * "Before you publish" showed problems a type of which this preview had not shown before.
+     * `types`: comma-joined, sorted codes of every problem on screen: `title`, `description`,
+     * `category`, `location`, `details_failed` (the category's attributes did not load), and
+     * `attribute_missing:<code>` or `attribute_invalid:<code>` per OLX attribute.
+     */
+    const val AD_PREVIEW_PROBLEMS_SHOWN = "ad_preview_problems_shown"
+
+    /** The seller set the price, once per `input` per preview: `slider` or `typed`. */
+    const val AD_PRICE_EDITED = "ad_price_edited"
+
+    /** The seller picked a category in the category picker. `category_id` (Int). */
+    const val AD_CATEGORY_CHANGED = "ad_category_changed"
+
+    /**
+     * The seller set an attribute, once per attribute per preview. `attribute` (OLX attribute
+     * code); `confidence_bucket`: `none` when the AI did not fill it, else the AI's confidence as
+     * `lt_50`, `50_69`, `70_89` or `90_plus` (percent).
+     */
+    const val AD_ATTRIBUTE_CHANGED = "ad_attribute_changed"
+
+    /** The seller picked a location in the location picker. No other params. */
+    const val AD_LOCATION_CHANGED = "ad_location_changed"
+
+    /** The title or description edit sheet opened. `field`: `title` or `description`. */
+    const val AD_TEXT_EDIT_OPENED = "ad_text_edit_opened"
 
     // Drafts (SIR-133). `field` is title | description | price, never the text itself - same rule
     // as AD_CONTENT_COPIED. Kept separate from that event so copies that skipped a regeneration
@@ -240,7 +288,7 @@ object AnalyticsEvents {
     /** `choice` is `connect` | `not_now` | `dismissed` (swiped away). Carries `generation_id`. */
     const val GUEST_CONNECT_PROMPT_ANSWERED = "guest_connect_prompt_answered"
 
-    /** A guest tapped "Open OLX" under the copy hint on the preview. Carries `generation_id`. */
+    /** A guest tapped "Open OLX" in the copy dock on the preview. Carries `generation_id`. */
     const val GUEST_OPEN_OLX_TAPPED = "guest_open_olx_tapped"
 
     /**

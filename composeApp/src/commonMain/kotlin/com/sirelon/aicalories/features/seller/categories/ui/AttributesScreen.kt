@@ -60,6 +60,8 @@ fun AttributeItem(
     modifier: Modifier = Modifier,
     validationError: ValidationError? = null,
     autoOpenRequest: Int = 0,
+    // Shown after the label of a picked attribute, such as the preview's "AI pick" mark.
+    labelTrailing: (@Composable () -> Unit)? = null,
 ) {
     when (attribute.inputType) {
         AttributeInputType.SingleSelect -> AttributeSelectCell(
@@ -69,6 +71,7 @@ fun AttributeItem(
             onSelectionChange = onSelectionChange,
             validationError = validationError,
             autoOpenRequest = autoOpenRequest,
+            labelTrailing = labelTrailing,
             modifier = modifier,
         )
 
@@ -79,6 +82,7 @@ fun AttributeItem(
             onSelectionChange = onSelectionChange,
             validationError = validationError,
             autoOpenRequest = autoOpenRequest,
+            labelTrailing = labelTrailing,
             modifier = modifier,
         )
 
@@ -112,6 +116,7 @@ private fun AttributeSelectCell(
     onSelectionChange: (List<OlxAttributeValue>) -> Unit,
     validationError: ValidationError?,
     autoOpenRequest: Int,
+    labelTrailing: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     var showDialog by remember { mutableStateOf(false) }
@@ -128,7 +133,17 @@ private fun AttributeSelectCell(
         Cell(
             transparent = true,
             overline = {
-                Text(text = label)
+                if (labelTrailing == null) {
+                    Text(text = label)
+                } else {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(AppDimens.Spacing.m),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(text = label)
+                        labelTrailing()
+                    }
+                }
             },
             headline = {
                 Text(
