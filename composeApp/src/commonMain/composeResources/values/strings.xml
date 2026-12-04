@@ -314,6 +314,7 @@
     <string name="preview_copy_title">Copy title</string>
     <string name="preview_copy_description">Copy description</string>
     <string name="preview_sheet_done">Done</string>
+    <string name="polish_pill">Polish</string>
     <string name="improve_sheet_title">Improve the listing</string>
     <string name="improve_sheet_polish">Polish listing</string>
     <string name="improve_sheet_regenerate">Regenerate from photos</string>

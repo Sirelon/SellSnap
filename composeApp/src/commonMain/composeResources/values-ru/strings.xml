@@ -315,6 +315,7 @@
     <string name="preview_copy_title">Копіювати назву</string>
     <string name="preview_copy_description">Копіювати опис</string>
     <string name="preview_sheet_done">Готово</string>
+    <string name="polish_pill">Покращити</string>
     <string name="improve_sheet_title">Покращити оголошення</string>
     <string name="improve_sheet_polish">Допрацювати оголошення</string>
     <string name="improve_sheet_regenerate">Перегенерувати за фото</string>

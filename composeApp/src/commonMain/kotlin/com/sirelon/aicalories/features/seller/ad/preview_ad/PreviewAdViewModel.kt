@@ -647,8 +647,10 @@ class PreviewAdViewModel internal constructor(
                 setState { it.copy(confirmedAiPicks = it.confirmedAiPicks + event.attributeCode) }
             }
 
-            PreviewAdEvent.ImproveSheetOpened ->
-                analytics.logEvent(AnalyticsEvents.AD_IMPROVE_SHEET_OPENED, generationParams)
+            is PreviewAdEvent.ImproveSheetOpened -> analytics.logEvent(
+                AnalyticsEvents.AD_IMPROVE_SHEET_OPENED,
+                generationParams + mapOf("source" to event.source),
+            )
 
             is PreviewAdEvent.TextEditOpened -> analytics.logEvent(
                 AnalyticsEvents.AD_TEXT_EDIT_OPENED,

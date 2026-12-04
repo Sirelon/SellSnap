@@ -312,6 +312,7 @@
     <string name="preview_copy_title">Тақырыпты көшіру</string>
     <string name="preview_copy_description">Сипаттаманы көшіру</string>
     <string name="preview_sheet_done">Дайын</string>
+    <string name="polish_pill">Жақсарту</string>
     <string name="improve_sheet_title">Хабарландыруды жақсарту</string>
     <string name="improve_sheet_polish">Хабарландыруды түзету</string>
     <string name="improve_sheet_regenerate">Фотолардан қайта жасау</string>

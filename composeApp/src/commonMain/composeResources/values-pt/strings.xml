@@ -312,6 +312,7 @@
     <string name="preview_copy_title">Copiar título</string>
     <string name="preview_copy_description">Copiar descrição</string>
     <string name="preview_sheet_done">Concluído</string>
+    <string name="polish_pill">Melhorar</string>
     <string name="improve_sheet_title">Melhorar o anúncio</string>
     <string name="improve_sheet_polish">Aperfeiçoar anúncio</string>
     <string name="improve_sheet_regenerate">Gerar de novo a partir das fotos</string>

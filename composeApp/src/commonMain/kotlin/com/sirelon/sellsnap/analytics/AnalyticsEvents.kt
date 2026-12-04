@@ -223,7 +223,10 @@ object AnalyticsEvents {
 
     // SIR-219, the preview screen. Each carries `generation_id`.
 
-    /** The AI pill on the preview photo opened the "Improve the listing" sheet. Is the pill used? */
+    /**
+     * The "Improve the listing" sheet opened. Is it used, and from where? `source`: `ai_pill`, the
+     * pill on the preview photo, or `description_sheet`, the Polish pill in the description sheet.
+     */
     const val AD_IMPROVE_SHEET_OPENED = "ad_improve_sheet_opened"
 
     /**

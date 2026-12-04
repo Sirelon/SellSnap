@@ -250,7 +250,8 @@ interface PreviewAdContract {
         data class AiPickConfirmed(val attributeCode: String) : PreviewAdEvent
 
         /** SIR-219: the AI pill opened the "Improve the listing" sheet. */
-        data object ImproveSheetOpened : PreviewAdEvent
+        /** [source]: `ai_pill`, the pill on the photo, or `description_sheet`, the Polish pill in the description sheet. */
+        data class ImproveSheetOpened(val source: String) : PreviewAdEvent
 
         /** SIR-219: the title or description sheet opened for [field]. */
         data class TextEditOpened(val field: ListingField) : PreviewAdEvent

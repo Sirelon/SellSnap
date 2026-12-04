@@ -312,6 +312,7 @@
     <string name="preview_copy_title">Копирай заглавие</string>
     <string name="preview_copy_description">Копирай описание</string>
     <string name="preview_sheet_done">Готово</string>
+    <string name="polish_pill">Подобри</string>
     <string name="improve_sheet_title">Подобри обявата</string>
     <string name="improve_sheet_polish">Изглади обявата</string>
     <string name="improve_sheet_regenerate">Генерирай отново от снимките</string>

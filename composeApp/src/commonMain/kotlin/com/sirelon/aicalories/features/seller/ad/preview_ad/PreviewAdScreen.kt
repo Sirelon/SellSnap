@@ -200,6 +200,7 @@ import com.sirelon.sellsnap.generated.resources.polish_sheet_placeholder
 import com.sirelon.sellsnap.generated.resources.preview_ai_pick_looks_right
 import com.sirelon.sellsnap.generated.resources.preview_ai_pick_mark
 import com.sirelon.sellsnap.generated.resources.preview_ai_picks_title
+import com.sirelon.sellsnap.generated.resources.polish_pill
 import com.sirelon.sellsnap.generated.resources.preview_ai_pill
 import com.sirelon.sellsnap.generated.resources.preview_copy_description
 import com.sirelon.sellsnap.generated.resources.preview_copy_title
@@ -505,6 +506,12 @@ internal fun PreviewAdScreenContent(
                 readOnly = state.isUpdatingListing,
                 onEvent = onEvent,
                 onDone = close,
+                // The same sheet the AI pill opens, swapped in place of this one.
+                onPolish = {
+                    dismissKeyboard()
+                    onEvent(PreviewAdEvent.ImproveSheetOpened(source = "description_sheet"))
+                    openSheet = PreviewSheet.Improve
+                },
             )
 
             PreviewSheet.Improve -> ImproveListingSheet(
@@ -689,7 +696,7 @@ internal fun PreviewAdScreenContent(
             },
             onImproveClick = {
                 dismissKeyboard()
-                onEvent(PreviewAdEvent.ImproveSheetOpened)
+                onEvent(PreviewAdEvent.ImproveSheetOpened(source = "ai_pill"))
                 openSheet = PreviewSheet.Improve
             },
             onImageClick = {
@@ -1828,6 +1835,7 @@ private fun TextEditSheet(
     readOnly: Boolean,
     onEvent: (PreviewAdEvent) -> Unit,
     onDone: () -> Unit,
+    onPolish: (() -> Unit)? = null,
 ) {
     var dictationError by remember { mutableStateOf<SpeechToTextError?>(null) }
     val speechToText = rememberSpeechToText(
@@ -1889,6 +1897,23 @@ private fun TextEditSheet(
                     speechToText = speechToText,
                     enabled = !readOnly,
                     modifier = Modifier.testTag("preview_ad_dictate_pill"),
+                )
+            }
+            if (onPolish != null) {
+                if (speechToText != null) Spacer(modifier = Modifier.width(AppDimens.Spacing.s))
+                Pill(
+                    text = stringResource(Res.string.polish_pill),
+                    iconResource = Res.drawable.ic_wand_sparkles,
+                    color = if (readOnly) AppTheme.colors.onSurfaceMuted else AppTheme.colors.primary,
+                    onClick = if (readOnly) {
+                        null
+                    } else {
+                        {
+                            speechToText?.stop()
+                            onPolish()
+                        }
+                    },
+                    modifier = Modifier.testTag("preview_ad_polish_pill"),
                 )
             }
             Spacer(modifier = Modifier.weight(1f))
