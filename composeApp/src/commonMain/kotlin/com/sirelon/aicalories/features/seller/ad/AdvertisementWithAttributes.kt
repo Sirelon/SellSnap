@@ -45,12 +45,20 @@ data class AdvertisementWithAttributes(
 )
 
 /**
+ * SIR-216 sets this from `ad_attribute_ai_outcome` data: a fill below it is an "AI pick" the preview
+ * asks the seller to look at (SIR-219). At 0 no fill is below it, so the preview shows no AI picks.
+ */
+internal const val AiPickConfidenceThreshold = 0.0
+
+/**
  * SIR-215: one value the attribute fill chose, with the Decisions API's [confidence] in it (0 to 1).
- * SIR-216 will point the seller at the unsure ones.
  */
 @Immutable
 @Serializable
 data class AiFilledAttribute(
     val value: OlxAttributeValue,
     val confidence: Double,
-)
+) {
+    /** SIR-219: the preview shows this value as an "AI pick" for the seller to look at. */
+    val isUnsure: Boolean get() = confidence < AiPickConfidenceThreshold
+}

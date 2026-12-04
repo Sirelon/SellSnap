@@ -51,6 +51,8 @@ fun ImagesCarousel(
     onImageClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = PhotoCarouselShape,
+    counterAlignment: Alignment = Alignment.TopEnd,
+    showPageDots: Boolean = true,
 ) {
     val containerModifier = modifier
         .fillMaxWidth()
@@ -92,11 +94,11 @@ fun ImagesCarousel(
                 color = Color.White,
                 bgColor = Color.Black.copy(alpha = 0.45f),
                 modifier = Modifier
-                    .align(Alignment.TopEnd)
+                    .align(counterAlignment)
                     .padding(AppDimens.Spacing.xl3),
             )
 
-            PageDots(
+            if (showPageDots) PageDots(
                 pageCount = images.size,
                 currentPage = pagerState.currentPage,
                 modifier = Modifier

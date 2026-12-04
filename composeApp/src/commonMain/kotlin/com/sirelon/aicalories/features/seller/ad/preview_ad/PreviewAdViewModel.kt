@@ -103,11 +103,9 @@ import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.getString
-import com.sirelon.sellsnap.features.media.SpeechToTextError
 import com.sirelon.sellsnap.features.media.analyticsCode
 import com.sirelon.sellsnap.features.media.appendDictatedText
 import com.sirelon.sellsnap.features.media.isDefect
-import com.sirelon.sellsnap.features.media.messageRes
 import com.sirelon.sellsnap.generated.resources.error_polish_failed
 
 private const val PreviewAdSavedStateKey = "preview_ad_saved_state"
@@ -182,6 +180,9 @@ class PreviewAdViewModel internal constructor(
     // the generation's own events in BigQuery. See AnalyticsEvents.AD_GENERATION_STARTED.
     private val generationParams: Map<String, Any> get() = mapOf("generation_id" to generationSessionId)
 
+    // SIR-219: a regeneration or a polish starts only from the "Improve the listing" sheet.
+    private val rewriteParams: Map<String, Any> get() = generationParams + mapOf("source" to "improve_sheet")
+
     // What the seller last set, else the model's suggestion. `advertisement.suggestedPrice` itself
     // stays the model's number: publish records it against the published price.
     private val initialPrice =
@@ -237,6 +238,13 @@ class PreviewAdViewModel internal constructor(
     // allowed to count the same listing again, which can only make the ask slightly earlier.
     private var listingCopyCounted = false
     private var copyReviewDecided = false
+
+    // SIR-219: what this preview has already logged, so a field that flips back and forth is
+    // counted once.
+    private val loggedPriceInputs = mutableSetOf<String>()
+    private val loggedProblemTypes = mutableSetOf<String>()
+    private val loggedAttributeChanges = mutableSetOf<String>()
+    private var aiPicksShownLogged = false
 
     init {
         combine(
@@ -424,8 +432,12 @@ class PreviewAdViewModel internal constructor(
 
     override fun onEvent(event: PreviewAdEvent) {
         when (event) {
-            is CategorySelected -> viewModelScope.launch {
-                updateSelectedCategory(event.category)
+            is CategorySelected -> {
+                analytics.logEvent(
+                    AnalyticsEvents.AD_CATEGORY_CHANGED,
+                    generationParams + mapOf("category_id" to event.category.id),
+                )
+                viewModelScope.launch { updateSelectedCategory(event.category) }
             }
 
             is PreviewAdEvent.OnPriceChanged -> {
@@ -455,7 +467,10 @@ class PreviewAdViewModel internal constructor(
                 viewModelScope.launch { fetchUserLocation() }
             } else Unit
 
-            is PreviewAdEvent.LocationSelected -> setState { it.copy(location = event.location) }
+            is PreviewAdEvent.LocationSelected -> {
+                analytics.logEvent(AnalyticsEvents.AD_LOCATION_CHANGED, generationParams)
+                setState { it.copy(location = event.location) }
+            }
 
             PreviewAdEvent.OnChangeCategoryClick -> postEffect(PreviewAdEffect.GoToGategoryPicker)
 
@@ -569,6 +584,10 @@ class PreviewAdViewModel internal constructor(
 
             is PreviewAdEvent.TextDictated -> {
                 when (event.field) {
+                    DictationField.Title -> titleState.setTextAndPlaceCursorAtEnd(
+                        appendDictatedText(titleState.text.toString(), event.text)
+                    )
+
                     DictationField.Description -> descriptionState.setTextAndPlaceCursorAtEnd(
                         appendDictatedText(descriptionState.text.toString(), event.text)
                     )
@@ -585,12 +604,9 @@ class PreviewAdViewModel internal constructor(
 
             is PreviewAdEvent.DictationFailed -> {
                 val error = event.error
+                // Every dictating field sits in a sheet, which covers the snackbar, so the sheet
+                // shows the error inline under its field.
                 reportShownError(reason = "dictation_${error.analyticsCode}", recordNonFatal = error.isDefect)
-                // The polish sheet covers the snackbar, so it shows its own dictation error inline.
-                // An unsupported language hides the mic instead, which says enough.
-                if (event.field == DictationField.Description && error != SpeechToTextError.LanguageUnsupported) {
-                    viewModelScope.launch { postEffect(ShowMessage(getString(error.messageRes))) }
-                }
             }
 
             is VoteGeneratedContent -> {
@@ -613,25 +629,94 @@ class PreviewAdViewModel internal constructor(
                 }
             }
 
-            is PreviewAdEvent.AttributeValueChanged -> setState { currentState ->
-                val index =
-                    currentState.attributeItems.indexOfFirst { it.attribute.code == event.attributeCode }
-                if (index == -1) return@setState currentState
-                val item = currentState.attributeItems[index]
-                val valuesToValidate = when (item.attribute.inputType) {
-                    AttributeInputType.SingleSelect, AttributeInputType.MultiSelect ->
-                        event.values.map { it.code }
-
-                    AttributeInputType.NumericInput, AttributeInputType.TextInput ->
-                        event.values.map { it.label }
-                }
-                val error = (
-                    attributeValidator.validate(item.attribute, valuesToValidate) as? AttributeValidationResult.Invalid
-                    )?.reason
-                val updatedItems = currentState.attributeItems.toMutableList()
-                updatedItems[index] = item.copy(selectedValues = event.values, error = error)
-                currentState.copy(attributeItems = updatedItems)
+            is PreviewAdEvent.AttributeValueChanged -> {
+                logAttributeChanged(event)
+                updateAttributeValue(event)
             }
+
+            is PreviewAdEvent.AiPickConfirmed -> {
+                val ai = currentState().aiFilledAttributes[event.attributeCode]
+                analytics.logEvent(
+                    AnalyticsEvents.AD_AI_PICK_ANSWERED,
+                    generationParams + mapOf(
+                        "attribute" to event.attributeCode,
+                        "answer" to "looks_right",
+                        "confidence_bucket" to confidenceBucket(ai?.confidence),
+                    ),
+                )
+                setState { it.copy(confirmedAiPicks = it.confirmedAiPicks + event.attributeCode) }
+            }
+
+            is PreviewAdEvent.ImproveSheetOpened -> analytics.logEvent(
+                AnalyticsEvents.AD_IMPROVE_SHEET_OPENED,
+                generationParams + mapOf("source" to event.source),
+            )
+
+            is PreviewAdEvent.TextEditOpened -> analytics.logEvent(
+                AnalyticsEvents.AD_TEXT_EDIT_OPENED,
+                generationParams + mapOf("field" to event.field.name.lowercase()),
+            )
+
+            is PreviewAdEvent.PriceEdited -> if (loggedPriceInputs.add(event.input)) {
+                analytics.logEvent(AnalyticsEvents.AD_PRICE_EDITED, generationParams + mapOf("input" to event.input))
+            }
+
+            is PreviewAdEvent.ProblemsShown -> if (loggedProblemTypes.addAll(event.types)) {
+                analytics.logEvent(
+                    AnalyticsEvents.AD_PREVIEW_PROBLEMS_SHOWN,
+                    generationParams + mapOf("types" to event.types.sorted().joinToString(",").take(100)),
+                )
+            }
+        }
+    }
+
+    /**
+     * SIR-219: `ad_attribute_changed` for every pick, and `ad_ai_pick_answered` when the attribute
+     * was an AI pick on screen. Read before the change lands: after it, the pick is gone.
+     */
+    private fun logAttributeChanged(event: PreviewAdEvent.AttributeValueChanged) {
+        val s = currentState()
+        val bucket = confidenceBucket(s.aiFilledAttributes[event.attributeCode]?.confidence)
+        // A typed attribute sends a change per keystroke: one event per attribute is the answer.
+        if (loggedAttributeChanges.add(event.attributeCode)) {
+            analytics.logEvent(
+                AnalyticsEvents.AD_ATTRIBUTE_CHANGED,
+                generationParams + mapOf("attribute" to event.attributeCode, "confidence_bucket" to bucket),
+            )
+        }
+        val wasAiPick = s.aiPicks.any { it.attribute.code == event.attributeCode }
+        val pickedSame = event.values.singleOrNull()?.code == s.aiFilledAttributes[event.attributeCode]?.value?.code
+        if (wasAiPick && !pickedSame) {
+            analytics.logEvent(
+                AnalyticsEvents.AD_AI_PICK_ANSWERED,
+                generationParams + mapOf(
+                    "attribute" to event.attributeCode,
+                    "answer" to "changed",
+                    "confidence_bucket" to bucket,
+                ),
+            )
+        }
+    }
+
+    private fun updateAttributeValue(event: PreviewAdEvent.AttributeValueChanged) {
+        setState { currentState ->
+            val index =
+                currentState.attributeItems.indexOfFirst { it.attribute.code == event.attributeCode }
+            if (index == -1) return@setState currentState
+            val item = currentState.attributeItems[index]
+            val valuesToValidate = when (item.attribute.inputType) {
+                AttributeInputType.SingleSelect, AttributeInputType.MultiSelect ->
+                    event.values.map { it.code }
+
+                AttributeInputType.NumericInput, AttributeInputType.TextInput ->
+                    event.values.map { it.label }
+            }
+            val error = (
+                attributeValidator.validate(item.attribute, valuesToValidate) as? AttributeValidationResult.Invalid
+                )?.reason
+            val updatedItems = currentState.attributeItems.toMutableList()
+            updatedItems[index] = item.copy(selectedValues = event.values, error = error)
+            currentState.copy(attributeItems = updatedItems)
         }
     }
 
@@ -1034,6 +1119,7 @@ class PreviewAdViewModel internal constructor(
     private fun logAttributesLoaded(attributeItems: List<OlxAttributeState>) {
         if (attributesLoadedLogged) return
         attributesLoadedLogged = true
+        logAiPicksShown()
 
         val s = currentState()
         val missingRequired = attributeItems
@@ -1052,6 +1138,16 @@ class PreviewAdViewModel internal constructor(
                 "missing_required" to missingRequired.joinToString(",").take(100),
             ),
         )
+    }
+
+    /** SIR-219: `ad_ai_pick_shown` once per preview, when the first attribute list shows AI picks. */
+    private fun logAiPicksShown() {
+        if (aiPicksShownLogged) return
+        aiPicksShownLogged = true
+        val count = currentState().aiPicks.size
+        if (count > 0) {
+            analytics.logEvent(AnalyticsEvents.AD_AI_PICK_SHOWN, generationParams + mapOf("count" to count))
+        }
     }
 
     private fun reportShownError(reason: String, throwable: Throwable? = null, recordNonFatal: Boolean = true) {
@@ -1120,7 +1216,7 @@ class PreviewAdViewModel internal constructor(
 
         val before = listingSnapshot()
         setState { it.copy(isRegeneratingDescription = true) }
-        analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_REGENERATE_STARTED, generationParams)
+        analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_REGENERATE_STARTED, rewriteParams)
         try {
             val original = descriptionState.text.toString()
             val analysis = openAiClient.analyzeThing(
@@ -1135,7 +1231,7 @@ class PreviewAdViewModel internal constructor(
             val generated = when (analysis) {
                 is AdAnalysis.Generated -> analysis.advertisement
                 is AdAnalysis.Unusable -> {
-                    analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_REGENERATE_FAILED, generationParams)
+                    analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_REGENERATE_FAILED, rewriteParams)
                     reportShownError(reason = "regenerate_photos_unusable:${analysis.reason.code}")
                     postEffect(ShowMessage(getString(Res.string.error_regenerate_description_failed)))
                     return
@@ -1175,13 +1271,13 @@ class PreviewAdViewModel internal constructor(
                 )
             }
             highlightChangesSince(before)
-            analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_REGENERATE_SUCCEEDED, generationParams)
+            analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_REGENERATE_SUCCEEDED, rewriteParams)
         } catch (error: CancellationException) {
             // Leaving the screen mid-request is not a failure and must not skew the metric.
             throw error
         } catch (error: Throwable) {
             if (error is CancellationException) throw error
-            analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_REGENERATE_FAILED, generationParams)
+            analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_REGENERATE_FAILED, rewriteParams)
             reportShownError(reason = "regenerate_failed", throwable = error)
             postEffect(ShowMessage(getString(Res.string.error_regenerate_description_failed)))
         } finally {
@@ -1196,7 +1292,7 @@ class PreviewAdViewModel internal constructor(
 
         val before = listingSnapshot()
         setState { it.copy(isPolishingDescription = true) }
-        analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_POLISH_STARTED, generationParams)
+        analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_POLISH_STARTED, rewriteParams)
         try {
             val original = descriptionState.text.toString()
             val polished = openAiClient.polishListing(
@@ -1218,7 +1314,7 @@ class PreviewAdViewModel internal constructor(
             if (merged == null) {
                 // The seller changed the text while the request ran; their edit wins, and the
                 // kept instruction lets them polish again.
-                analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_POLISH_FAILED, generationParams)
+                analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_POLISH_FAILED, rewriteParams)
                 reportShownError(reason = "polish_stale", recordNonFatal = false)
                 postEffect(ShowMessage(getString(Res.string.error_polish_failed)))
                 return
@@ -1245,7 +1341,7 @@ class PreviewAdViewModel internal constructor(
             }
             analytics.logEvent(
                 AnalyticsEvents.AD_DESCRIPTION_POLISH_SUCCEEDED,
-                generationParams + mapOf(
+                rewriteParams + mapOf(
                     "same_item" to polished.sameItem,
                     "price_was_hand_set" to priceWasHandSetBeforePolish,
                     "price_change_pct" to percentChange(from = priceBefore, to = listing.suggestedPrice),
@@ -1259,7 +1355,7 @@ class PreviewAdViewModel internal constructor(
             // Leaving the screen mid-request is not a failure and must not skew the metric.
             throw error
         } catch (error: Throwable) {
-            analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_POLISH_FAILED, generationParams)
+            analytics.logEvent(AnalyticsEvents.AD_DESCRIPTION_POLISH_FAILED, rewriteParams)
             reportShownError(reason = "polish_failed", throwable = error)
             postEffect(ShowMessage(getString(Res.string.error_polish_failed)))
         } finally {
@@ -1485,9 +1581,22 @@ private data class ListingSnapshot(
 
 private val DictationField.analyticsCode: String
     get() = when (this) {
+        DictationField.Title -> "title"
         DictationField.Description -> "description"
         DictationField.PolishInstruction -> "polish_instruction"
     }
+
+/**
+ * SIR-219: the `confidence_bucket` param: `none` when the AI did not fill the attribute, else
+ * `lt_50`, `50_69`, `70_89` or `90_plus` (percent).
+ */
+internal fun confidenceBucket(confidence: Double?): String = when {
+    confidence == null -> "none"
+    confidence < 0.5 -> "lt_50"
+    confidence < 0.7 -> "50_69"
+    confidence < 0.9 -> "70_89"
+    else -> "90_plus"
+}
 
 /** Whole percent from [from] to [to]; 0 when [from] is not a price. */
 internal fun percentChange(from: Float, to: Float): Int =

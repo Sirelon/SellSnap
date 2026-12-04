@@ -15,10 +15,7 @@
     <string name="continue_as_guest">Încearcă fără cont</string>
     <string name="guest_description">Poți crea anunțul și copia textul — va trebui doar să îl lipești singur în OLX.</string>
     <string name="olx_login_closed_title">Continui fără OLX?</string>
-    <string name="guest_mode_banner_title">Mod oaspete</string>
-    <string name="guest_mode_banner_message">Vrei să publici? Ai nevoie de un cont OLX. Deocamdată, copiază titlul, descrierea și prețul de mai jos și lipește-le în OLX.</string>
     <string name="guest_connect_olx_cta">Conectează OLX pentru a posta dintr-o atingere</string>
-    <string name="guest_copy_hint">Atinge butoanele de copiere de lângă titlu, descriere și preț — apoi lipește-le în OLX când ești gata.</string>
     <string name="guest_open_olx">Deschide OLX</string>
     <string name="guest_connect_prompt_title">Postează dintr-o atingere</string>
     <string name="guest_connect_prompt_body">Ai copiat 3 anunțuri. Conectează-ți contul OLX și SellSnap le poate posta pentru tine.</string>
@@ -58,21 +55,16 @@
     <!-- Preview Ad Screen -->
     <string name="publish_on_olx">Publică pe OLX</string>
     <string name="publish_errors">Publică · %1$d de corectat</string>
-    <string name="banner_ready_in">Gata în %1$s — citește-l înainte de a publica.</string>
-    <string name="validation_all_valid">Arată grozav — ești pregătit ✨</string>
-    <string name="validation_fields_remaining">%1$d de completat</string>
     <string name="validation_error_title_too_short">Titlul trebuie să aibă cel puțin 10 caractere</string>
     <string name="validation_error_desc_too_short">Descrierea trebuie să aibă cel puțin 40 de caractere</string>
     <string name="validation_error_no_category">Alege o categorie</string>
     <string name="validation_error_no_location">Adaugă o locație</string>
-    <string name="validation_errors_more">…și %1$d altele</string>
     <string name="min_characters">Cel puțin %1$d caractere, te rugăm</string>
     <string name="character_count_range">%1$d/%2$d</string>
     <string name="images_carousel_counter">%1$d/%2$d</string>
     <string name="change_button">Modifică</string>
 
     <!-- Analyze Screen -->
-    <string name="bullet_item">• %1$s</string>
 
     <!-- Photos Section -->
     <string name="add_photo_cd">Adaugă fotografie</string>
@@ -229,7 +221,6 @@
     <string name="cancel">Anulează</string>
 
     <!-- Attributes -->
-    <string name="ad_attributes_label">Detalii</string>
     <string name="attr_select_placeholder">Alege una…</string>
     <string name="confirm">Confirmă</string>
     <string name="error_attr_required">Avem nevoie de acesta</string>
@@ -299,19 +290,32 @@
     <string name="error_photo_unreadable">Nu am putut recunoaște articolul din fotografiile tale. Încearcă să le refaci.</string>
     <string name="error_photo_different_items">Par a fi articole diferite. Elimină-le pe cele pe care nu le vinzi.</string>
     <string name="error_regenerate_description_failed">Nu s-a putut regenera descrierea. Încerci din nou?</string>
-    <string name="regenerate_pill_default">Regenerează</string>
     <string name="dictate_pill">Dictează</string>
     <string name="dictate_pill_listening">Ascult… atinge pentru stop</string>
     <string name="error_dictation_permission">Permite accesul la microfon ca să dictezi.</string>
     <string name="error_dictation_failed">Nu am înțeles. Încerci din nou?</string>
-    <string name="polish_pill">Îmbunătățește</string>
-    <string name="polish_sheet_title">Ce să se schimbe?</string>
     <string name="polish_sheet_placeholder">de ex. fă-l mai scurt, menționează livrarea gratuită</string>
-    <string name="polish_sheet_action">Îmbunătățește descrierea</string>
     <string name="error_polish_failed">Nu s-a putut îmbunătăți descrierea. Încerci din nou?</string>
     <string name="publish_updating_listing">Se actualizează anunțul…</string>
     <string name="vote_up_label">Util</string>
     <string name="vote_down_label">Neutil</string>
+    <!-- SIR-219: the listing preview -->
+    <string name="preview_ready_in">Gata în %1$s</string>
+    <string name="preview_problems_title">Înainte să publici</string>
+    <string name="preview_ai_picks_title">Alese de AI · merită o privire</string>
+    <string name="preview_ai_pick_mark">Ales de AI</string>
+    <string name="preview_field_updated">Actualizat</string>
+    <string name="preview_on_olx_title">Pe OLX</string>
+    <string name="preview_ai_pill">AI</string>
+    <string name="preview_ai_pick_looks_right">Pare corect</string>
+    <string name="preview_fix_pick">Alege</string>
+    <string name="preview_copy_title">Copiază titlul</string>
+    <string name="preview_copy_description">Copiază descrierea</string>
+    <string name="preview_sheet_done">Gata</string>
+    <string name="polish_pill">Îmbunătățește</string>
+    <string name="improve_sheet_title">Îmbunătățește anunțul</string>
+    <string name="improve_sheet_polish">Șlefuiește anunțul</string>
+    <string name="improve_sheet_regenerate">Regenerează din fotografii</string>
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Ești live! 🎉</string>
