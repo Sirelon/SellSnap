@@ -36,9 +36,14 @@ private class IosImageFormatConverter : ImageFormatConverter {
             }.getOrNull()
                 ?: return@withContext file
 
-            val uiImage = UIImage(data = imageData.toNSData())
+            // Every format UIImage decodes is accepted, so the seller can use any photo the
+            // Photos app shows (SIR-220). Inferred: that covers ProRAW DNG, GIF, TIFF and AVIF;
+            // not checked on a device.
+            val uiImage = UIImage.imageWithData(imageData.toNSData())
+                ?: throw UndecodableImageException()
 
             val originalSize = uiImage.size.useContents { width to height }
+            if (originalSize.first <= 0.0 || originalSize.second <= 0.0) throw UndecodableImageException()
             val targetSize = downscaledImageSize(
                 originalWidth = originalSize.first.toInt(),
                 originalHeight = originalSize.second.toInt(),
