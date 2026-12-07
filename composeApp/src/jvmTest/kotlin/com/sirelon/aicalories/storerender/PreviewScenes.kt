@@ -75,7 +75,7 @@ val previewScenes: List<StoreScene> = listOf(
     },
 )
 
-/** The Android phone is a little too short for the price card, category and details at full size. */
+/** The Android phone is a little too short for the price card and the "On OLX" list at full size. */
 private fun StoreDevice.priceDetailsUiScale(): Float = if (this == StoreDevice.ANDROID_PHONE) 0.92f else 1f
 
 /** Shrink that makes the whole publish-success screen fit the window without scrolling. */
@@ -87,12 +87,11 @@ private fun StoreDevice.publishedUiScale(): Float = when (this) {
 }
 
 /**
- * How far above the end of the page the price_details frame stops, so the price card, the
- * category and the details fill the window. Measured from the end because the text above them
+ * How far above the end of the page the price_details frame stops, so the price card and the
+ * "On OLX" list fill the window. Measured from the end because the text above them
  * wraps differently per language and window, while the cards below the description do not.
  */
 private fun StoreDevice.priceDetailsTailDp(): Int = when (this) {
-    StoreDevice.IPHONE -> 105
     StoreDevice.DUO_OUTER -> 257
     else -> 0
 }

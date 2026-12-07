@@ -1,5 +1,60 @@
 [
   {
+    "version": "4.5",
+    "date": "2026-12-04",
+    "active": true,
+    "changes": [
+      {
+        "id": "clearer-check-before-publish",
+        "icon": "improvement",
+        "title": {
+          "en": "A clearer check before you publish",
+          "uk": "Зрозуміла перевірка перед публікацією",
+          "ru": "Зрозуміла перевірка перед публікацією",
+          "bg": "По-ясна проверка преди публикуване",
+          "kk": "Жариялау алдындағы түсінікті тексеру",
+          "pl": "Przejrzysta kontrola przed publikacją",
+          "pt": "Uma verificação mais clara antes de publicar",
+          "ro": "O verificare mai clară înainte să publici"
+        },
+        "summary": {
+          "en": "Anything still missing comes first, each with a button that fixes it. Your photo, price and details are easy to see at a glance",
+          "uk": "Усе, що ще треба заповнити, тепер на початку, а поруч кнопка, щоб це виправити. Фото, ціну й деталі видно з першого погляду",
+          "ru": "Усе, що ще треба заповнити, тепер на початку, а поруч кнопка, щоб це виправити. Фото, ціну й деталі видно з першого погляду",
+          "bg": "Всичко, което още липсва, е най-отгоре, с бутон, който го оправя. Снимката, цената и подробностите се виждат с един поглед",
+          "kk": "Әлі толтырылмаған нәрсенің бәрі басында тұрады, әрқайсысының қасында оны түзететін түйме бар. Фото, баға мен мәліметтер бір қарағанда көрінеді",
+          "pl": "Wszystko, czego jeszcze brakuje, jest na początku, a obok przycisk, który to naprawia. Zdjęcie, cenę i szczegóły widać od razu",
+          "pt": "O que ainda falta aparece primeiro, cada item com um botão que o resolve. A foto, o preço e os detalhes veem-se num relance",
+          "ro": "Tot ce mai lipsește apare primul, fiecare cu un buton care îl rezolvă. Fotografia, prețul și detaliile se văd dintr-o privire"
+        }
+      },
+      {
+        "id": "improve-with-ai",
+        "icon": "magic",
+        "title": {
+          "en": "Improve your listing with AI",
+          "uk": "Покращуйте оголошення з ШІ",
+          "ru": "Покращуйте оголошення з ШІ",
+          "bg": "Подобри обявата с AI",
+          "kk": "Хабарландыруды AI-мен жақсарт",
+          "pl": "Ulepsz ogłoszenie z AI",
+          "pt": "Melhore o seu anúncio com IA",
+          "ro": "Îmbunătățește-ți anunțul cu AI"
+        },
+        "summary": {
+          "en": "Tap AI to polish your listing or write it again from your photos",
+          "uk": "Натисніть ШІ, щоб допрацювати оголошення або написати його заново за вашими фото",
+          "ru": "Натисніть ШІ, щоб допрацювати оголошення або написати його заново за вашими фото",
+          "bg": "Докосни AI, за да изгладиш обявата или да я напишеш наново по снимките си",
+          "kk": "Хабарландыруды түзету немесе оны фотоларыңнан қайта жазу үшін AI түймесін бас",
+          "pl": "Stuknij AI, aby dopracować ogłoszenie albo napisać je od nowa na podstawie zdjęć",
+          "pt": "Toque em IA para aperfeiçoar o anúncio ou escrevê-lo de novo a partir das suas fotos",
+          "ro": "Atinge AI ca să șlefuiești anunțul sau să-l scrii din nou din fotografiile tale"
+        }
+      }
+    ]
+  },
+  {
     "version": "4.3",
     "date": "2026-11-29",
     "active": true,

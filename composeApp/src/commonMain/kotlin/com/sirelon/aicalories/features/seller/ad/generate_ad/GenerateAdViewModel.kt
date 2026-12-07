@@ -611,11 +611,7 @@ class GenerateAdViewModel internal constructor(
     private fun onFileResult(event: GenerateAdContract.GenerateAdEvent.UploadFilesResult) {
         viewModelScope.launch {
             mediaUploadHelper
-                // Screenshot-mode photos are bundled resources with a known-supported format
-                // (see ScreenshotPhotos.kt), so the format check — and the Calf Android-context
-                // requirement it carries — is skipped for them. Unaffected when screenshotMode
-                // is false: validateFormat then evaluates to true, i.e. the prior behavior.
-                .prepareFiles(selectionResult = event.result, validateFormat = !screenshotMode)
+                .prepareFiles(selectionResult = event.result)
                 .mapCatching { files -> files.mapNotNull { draftMediaFileStore.persist(it) } }
                 .onSuccess { persistedFiles ->
                     val existingCount = currentState().uploads.size

@@ -28,7 +28,7 @@ private class AndroidImageFormatConverter : ImageFormatConverter {
 
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@withContext file
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw UndecodableImageException()
 
         val orientation = runCatching {
             ExifInterface(ByteArrayInputStream(bytes)).getAttributeInt(
@@ -51,7 +51,7 @@ private class AndroidImageFormatConverter : ImageFormatConverter {
             inSampleSize = calculateInSampleSize(bounds.outWidth, bounds.outHeight, targetRawWidth, targetRawHeight)
         }
         val sampledBitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, sampleOptions)
-            ?: return@withContext file
+            ?: throw UndecodableImageException()
 
         val uprightBitmap = sampledBitmap.applyExifOrientation(orientation)
         val resizedBitmap = if (uprightBitmap.width == targetSize.width && uprightBitmap.height == targetSize.height) {

@@ -2,7 +2,6 @@ package com.sirelon.sellsnap.features.media.upload
 
 import com.mohamedrejeb.calf.io.KmpFile
 import com.mohamedrejeb.calf.io.getName
-import com.mohamedrejeb.calf.io.getPath
 import com.sirelon.sellsnap.features.media.ImageFormatConverter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -21,18 +20,15 @@ class MediaUploadHelper(
     suspend fun publicUrl(path: String): String = repository.publicUrl(path)
 
     /**
-     * Validates and converts selected files without uploading them.
+     * Converts selected files without uploading them.
      * Store the returned list in your ViewModel and call [uploadPreparedFiles] when ready.
      *
-     * @param validateFormat When false, skips the supported-format check below. Only safe for
-     * files whose format is already known good (e.g. bundled screenshot-mode photos): the check
-     * calls Calf's [KmpFile.getFileExtension], which on Android needs Calf's internal Android
-     * context — populated only when a Calf composable such as the real file picker has been
-     * composed. Screenshot-mode seeding never composes one, so calling it there throws.
+     * There is no file-type allow-list: every file goes to [ImageFormatConverter], which turns
+     * whatever the platform can decode into a JPEG and throws for a file it cannot decode
+     * (SIR-220: an allow-list refused photos iOS opens fine, such as ProRAW `.dng`).
      */
     suspend fun prepareFiles(
         selectionResult: Result<List<KmpFile>>,
-        validateFormat: Boolean = true,
     ): Result<List<KmpFile>> {
         val selectedFiles = selectionResult.getOrElse { error ->
             return Result.failure(Exception(error.message ?: "Unable to access selected files."))
@@ -40,15 +36,6 @@ class MediaUploadHelper(
 
         if (selectedFiles.isEmpty()) {
             return Result.failure(Exception("No files were selected."))
-        }
-
-        if (validateFormat) {
-            val unsupportedFiles = selectedFiles.filterNot {
-                it.isSupportedOrConvertible()
-            }
-            if (unsupportedFiles.isNotEmpty()) {
-                return Result.failure(Exception("Only JPG, PNG, or WEBP images are supported."))
-            }
         }
 
         return runCatching {
@@ -160,20 +147,4 @@ private fun PhotoUploadStatus.Progress.toProgressPercent(): Double {
     } else {
         0.0
     }
-}
-
-private val SUPPORTED_IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp")
-private val CONVERTIBLE_IMAGE_EXTENSIONS = setOf("heic", "heif")
-
-private fun KmpFile.isSupportedOrConvertible(): Boolean {
-    val extension = getFileExtension() ?: return true
-    return extension in SUPPORTED_IMAGE_EXTENSIONS || extension in CONVERTIBLE_IMAGE_EXTENSIONS
-}
-
-private fun KmpFile.getFileExtension(): String? {
-    val candidate = getName()
-        ?: getPath()
-        ?: return null
-    val rawExtension = candidate.substringAfterLast('.', missingDelimiterValue = "")
-    return rawExtension.takeIf { it.isNotBlank() }?.lowercase()
 }
