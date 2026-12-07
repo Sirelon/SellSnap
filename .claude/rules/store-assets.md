@@ -18,6 +18,7 @@ material that is not a store asset lives under `brand/`.
 | `store/tools/` | The compositor, its `scenes.json` manifest, and the upload script |
 | `store/previews/` | Contact sheets the compositor writes for review. Not in git |
 | `store/docs/` | `README.md`: the layout of the generated assets |
+| `store/video/` | Remotion project for promo videos; how to run, skills, timing and licences in its `README.md` |
 | `brand/` | App icon sources, Claude Design prototype files |
 | `Design/store-banners/<name>/` | App Store banner sources: `banner.html` is tracked, the images beside it are not. Made with the owner's global `store-banners` skill, which is outside this repo |
 
