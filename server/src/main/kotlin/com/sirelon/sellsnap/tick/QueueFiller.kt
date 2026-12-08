@@ -101,9 +101,9 @@ class QueueFiller(
     }
 
     /**
-     * Sends the preview again for a post that should carry buttons but has no Telegram message,
-     * for example after a Telegram outage. Approved posts without buttons, such as `/post now`
-     * posts, are left alone.
+     * Sends the preview again for a pending or approved post that has no Telegram message, for
+     * example after a Telegram outage. Every such post carries buttons, so an approved
+     * `/post now` post whose inline publish was deferred is re-sent too.
      */
     private suspend fun resendMissingPreviews(accountId: String): Int {
         val account = store.account(accountId) ?: return 0
