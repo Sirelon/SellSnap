@@ -292,6 +292,8 @@ build and checks every pending ticket in one pass.
   - `features/notifications/`
   - `androidApp/.../PushMessagingService.kt`, `PushNotifications.kt`
   - `iosApp/iosApp/iOSApp.swift`
+- Make or change a promo video:
+  - `store/video/` (start with its `README.md`)
 - Change whether a market may extend listings:
   - `features/seller/auth/domain/OlxCountry.kt` (`supportsExtendCommand`)
 

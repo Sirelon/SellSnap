@@ -1,0 +1,22 @@
+{
+  "name": "sellsnap-promo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "./scripts/prepare-assets.sh",
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts Promo out/promo.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/fonts": "^4.0.549",
+    "@remotion/media": "4.0.549",
+    "react": "^19",
+    "react-dom": "^19",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}
