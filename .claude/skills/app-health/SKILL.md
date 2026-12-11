@@ -26,6 +26,7 @@ comes from a query run in this session; the queries live in [queries.md](queries
 - Owner and test devices: an Android emulator reports `sdk_gphone*` in Crashlytics and a null
   model in Analytics. The owner's own phones are not recorded yet: ask him once which rows
   are his and write their `user_pseudo_id` prefixes here.
+- Installs the owner confirmed as real sellers, not his: `B4BDA2` (iPhone 15 Pro Max, Portugal).
 
 ## Steps
 
