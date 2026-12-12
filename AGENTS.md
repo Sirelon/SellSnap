@@ -109,8 +109,8 @@ build and checks every pending ticket in one pass.
 | `composeApp/` | Shared Compose Multiplatform module: app shell, navigation, feature UIs and view models, design system, Koin wiring, Ktor clients. Targets Android, iOS, Desktop JVM, Web JS, Web Wasm. It is an Android KMP library, not the app, so it has no `assembleDebug` |
 | `androidApp/` | Thin Android wrapper: `MainActivity`, the push service, OLX auth deep links |
 | `iosApp/` | Xcode entry point, a SwiftUI wrapper around the shared framework |
-| `shared/` | Config and platform helpers used by app and server: BuildKonfig secrets, the Supabase client, `PlatformTargets` |
-| `server/` | Minimal Ktor JVM backend, and the design doc of the Threads promotion agent (`THREADS-AGENT-DESIGN.md`). App business logic does not live here |
+| `shared/` | Config and platform helpers used by the app: BuildKonfig secrets, the Supabase client, `PlatformTargets` |
+| `server/` | Ktor JVM backend on Cloud Run for the Threads agent; see [Server](#server). App business logic does not live here |
 | `functions/` | Firebase Cloud Functions (TypeScript, Node 22), outside the Gradle build: the `openai` proxy |
 | `docs/` | The public website; GitHub Pages serves it from `main` (landing page, privacy policy, terms, support). Documentation lives in this file, `.claude/rules/`, `.claude/skills/` and `research/` |
 | `store/`, `brand/`, `Design/` | Store listing text and images, brand sources, store banner sources |
@@ -143,6 +143,15 @@ build and checks every pending ticket in one pass.
 - A change that needs a device check gets it on the running Android emulator, even when another
   app is in front; "not verified" in a report is for what no emulator can show. How to boot an
   emulator and capture its screen is in the `install-mobile-app` skill.
+
+## Server
+
+- Design: `server/THREADS-AGENT-DESIGN.md`. Standalone: does not depend on `:shared`. Builds with JDK 21 (`jvmToolchain(21)`) and reads its settings from environment variables (`Config`).
+- Deploy: `OWNER_TELEGRAM_ID=<id> OWNER_EMAIL=<email> server/deploy/deploy.sh [step ...]` runs the idempotent steps (APIs, service accounts, secrets, Firestore TTL, Cloud Run, log exclusion, Telegram webhook, Scheduler jobs, Storage rules, image cleanup, BigQuery access; the alert policy is step 10, off by default); each billable, public or IAM step asks `confirm`. `server/Dockerfile` and `server/.gcloudignore` upload only `build/install/server`, so run `./gradlew :server:installDist` first.
+- Seed loader: `./gradlew :server:loadSeed --args="--accounts seed/accounts.json"` upserts accounts; `--args="--account <id> --lang <uk|pl> --tips seed/tips.json"` loads tips. It uses Application Default Credentials; when those belong to another account, prefix `SEED_ACCESS_TOKEN=$(gcloud auth print-access-token)`.
+- Batch jobs: `POST /batch` drafts the coming week and then sends the Sunday digests; `sellsnap-batch-manual` runs it for `["ua"]`. It stays paused, and Cloud Scheduler refuses `jobs run` on a paused job (`Job.state must be ENABLED`), so run it as `resume`, `run`, `pause` (each `gcloud scheduler jobs <verb> sellsnap-batch-manual --location europe-west1 --project sellsnap-6e85c`); pausing right after `run` does not stop the dispatched attempt. The the weekly `sellsnap-batch` job stays paused until `gcloud scheduler jobs resume sellsnap-batch --location europe-west1 --project sellsnap-6e85c` switches weekly batches on.
+- Staging check: `server/deploy/STAGING-CHECKLIST.md` lists the live steps and the bot command or URL for each.
+- `*.html` and `*.js` are gitignored: a new one under `server/` needs `git add -f`.
 
 ## Conventions
 
