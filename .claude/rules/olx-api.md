@@ -95,11 +95,12 @@ the rest is how this app shipped two wrong status meanings.
 - The browser login (Custom Tab, `ASWebAuthenticationSession`) is kept beside the web view, behind
   the Firestore switch `config/olx_login.systemBrowser` (`OlxLoginModeRepository`, default
   `false`): turn it on once `.maestro/olx_login_canary.yaml`, run each release, passes again.
-- **Per market, in-app login on Android (2026-11-22):** ro connects. pt reaches OLX's
-  redirect check and stops at "The redirect URI provided is missing or does not match" until the
-  HTTPS URI is on the pt portal. bg: `/oauth/authorize` checks `login.olx.bg` silently, and that
-  page itself says the login moved to the home page, so the partner login cannot finish there; an
-  OLX fix, not an app fix. pl and ua were not verified. kz: a phone typing into OLX's form with
+- **Per market, in-app login on Android (2026-11-22, one OLX account):** ro, pt and pl connect.
+  pt only after the HTTPS URI was added to the pt portal; before that OLX answered "The redirect URI
+  provided is missing or does not match". pl still serves OLX's older one-page login form, and it
+  works. bg fails on OLX's side: `/oauth/authorize` checks `login.olx.bg` silently, fails, logs the
+  seller out and shows the home page, and the two retries end the same way; an OLX fix, not an app
+  fix. ua: not tested (separate credentials). kz: a phone typing into OLX's form with
   Maestro got OLX's anti-bot page "Доступ временно ограничен" right after submit (2026-11-24), so
   a KZ login is checked by a person typing.
 - To trace a login on Android: the debug WebView is debuggable, so forward its DevTools socket
