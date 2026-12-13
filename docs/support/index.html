@@ -5,65 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SellSnap — Підтримка</title>
   <meta name="description" content="Підтримка SellSnap — поширені питання та контакти.">
+  <meta name="theme-color" content="#F5FBFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#030605" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/legal.css">
   <style>
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --bg: #1e0d00;
-        --surface: #2b1400;
-        --text: #f5e8d8;
-        --muted: #c4a98e;
-        --border: #3d2510;
-      }
-      :root:not([data-theme="light"]) .notice { background: rgba(216,95,31,.12); }
-    }
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #1e0d00;
-      --surface: #2b1400;
-      --text: #f5e8d8;
-      --muted: #c4a98e;
-      --border: #3d2510;
-    }
-    [data-theme="dark"] .notice { background: rgba(216,95,31,.12); }
-
     [lang="uk"] .en-only { display: none; }
     [lang="en"] .uk-only { display: none; }
 
+    .page { position: relative; }
     .site-controls {
-      position: fixed;
-      top: 12px;
-      right: 16px;
+      position: absolute;
+      top: 40px;
+      right: 0;
       display: flex;
       align-items: center;
-      gap: 6px;
-      z-index: 50;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface);
     }
     .site-controls button {
-      padding: 4px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
+      min-width: 34px;
+      height: 30px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
       color: var(--muted);
       font-family: inherit;
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       cursor: pointer;
-      line-height: 1.6;
       transition: background 0.15s, color 0.15s;
     }
+    .site-controls button:hover { color: var(--text); }
     .site-controls button[aria-pressed="true"] {
       background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+      color: var(--on-accent);
     }
     .site-controls .sep {
       width: 1px;
-      height: 20px;
-      background: var(--border);
+      height: 18px;
+      margin: 0 3px;
+      background: var(--border-strong);
     }
   </style>
   <script>
@@ -77,18 +67,18 @@
   </script>
 </head>
 <body>
-  <nav class="site-controls" aria-label="Preferences">
-    <button data-set-lang="uk" aria-pressed="true">UA</button>
-    <button data-set-lang="en" aria-pressed="false">EN</button>
-    <span class="sep" role="separator"></span>
-    <button data-set-theme="system" aria-pressed="true" aria-label="System theme">◑</button>
-    <button data-set-theme="light" aria-pressed="false" aria-label="Light theme">☀</button>
-    <button data-set-theme="dark" aria-pressed="false" aria-label="Dark theme">☾</button>
-  </nav>
 
   <main class="page">
+    <nav class="site-controls" aria-label="Preferences">
+      <button data-set-lang="uk" aria-pressed="true">UA</button>
+      <button data-set-lang="en" aria-pressed="false">EN</button>
+      <span class="sep" role="separator"></span>
+      <button data-set-theme="system" aria-pressed="true" aria-label="System theme">◑</button>
+      <button data-set-theme="light" aria-pressed="false" aria-label="Light theme">☀</button>
+      <button data-set-theme="dark" aria-pressed="false" aria-label="Dark theme">☾</button>
+    </nav>
     <article class="document">
-      <p class="eyebrow">SellSnap</p>
+      <a class="brand" href="../"><img src="../assets/app-icon.png" alt="" width="30" height="30"><span>SellSnap</span></a>
       <h1 data-i18n="title">Підтримка</h1>
       <p class="meta" data-i18n="meta">Оновлено: 3 червня 2026</p>
 
