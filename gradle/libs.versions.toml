@@ -26,7 +26,7 @@ composeMultiplatform = "1.12.2"
 junit = "4.13.2"
 # https://github.com/InsertKoinIO/koin/releases
 koin = "4.2.2"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 # https://github.com/Kotlin/kotlinx.coroutines/releases
 kotlinx-coroutines = "1.11.0"
 # https://github.com/Kotlin/kotlinx-datetime/releases
