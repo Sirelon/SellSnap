@@ -101,7 +101,10 @@ the rest is how this app shipped two wrong status meanings.
   redirect (iOS, `ASWebAuthenticationSession`, 2026-12-14), which matches the early return to
   `/oauth/authorize` seen on olx.ro (SIR-195, 2026-11-22). Closing that page and choosing "Try
   again" in SellSnap connected the account at once, without the password (owner, iPhone 15,
-  2026-12-14): the login itself succeeds, only OLX's return after it fails. After a Google login on the same iPhone
+  2026-12-14): the login itself succeeds, only OLX's return after it fails. So the first-connect
+  flow asks OLX for the code once more by itself when the first login of an attempt closes
+  without a code (`SellerAuthViewModel`, owner's OK 2026-12-14). Only once, and never for a login
+  page that did not open: OLX bans accounts after repeated failed logins. After a Google login on the same iPhone
   the OLX app opened. Inferred: the same failed return, here a tap from another domain
   (`accounts.google.com`) that iOS hands to the claiming app ("If the user taps a universal link
   in a different domain, the system opens the link in your app",

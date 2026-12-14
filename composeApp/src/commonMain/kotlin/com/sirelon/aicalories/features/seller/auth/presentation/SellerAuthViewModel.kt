@@ -31,6 +31,9 @@ class SellerAuthViewModel(
     // Set when auth_started is logged; auth_abandoned reports the time since then.
     private var authStartedAt: TimeMark? = null
 
+    // True once this login attempt has asked OLX for the code a second time by itself.
+    private var resumedAfterClose = false
+
     override fun initialState(): SellerAuthContract.SellerAuthState =
         SellerAuthContract.SellerAuthState()
 
@@ -74,11 +77,26 @@ class SellerAuthViewModel(
                     AnalyticsEvents.AUTH_ABANDONED,
                     authParams(reason = event.reason.analyticsValue) + abandonDuration(),
                 )
+                // OLX often fails to send the browser back after a successful login: the seller
+                // stays on the OLX site (e-mail) or lands in the OLX app (Google). Asking for the
+                // code again then returns it at once, with no password (owner, iPhone 15,
+                // 2026-12-14; `.claude/rules/olx-api.md`). So the first close of an attempt asks
+                // once more by itself (owner's OK, 2026-12-14). Only once: OLX bans accounts after
+                // repeated failed logins, and a seller who really closed the login sees the form
+                // again a single time.
+                val loginWasOpen = authStartedAt != null && event.reason != OlxAuthDismissReason.LaunchFailed
+                if (loginWasOpen && !resumedAfterClose) {
+                    resumedAfterClose = true
+                    viewModelScope.launch {
+                        authRepository.abandonPendingAuthorization()
+                        startAuthorization(resumed = true)
+                    }
+                    return
+                }
                 viewModelScope.launch { authRepository.abandonPendingAuthorization() }
                 // First-connect only (this VM backs the landing/onboarding flow, never Profile's
                 // add-account). Guest mode is offered, not entered: switching the moment the login
-                // closed read as the app deciding for the seller (owner, 2026-09-25). Never
-                // relaunch login automatically - OLX bans accounts after repeated failures.
+                // closed read as the app deciding for the seller (owner, 2026-09-25).
                 setState {
                     it.copy(
                         status = SellerAuthContract.SellerAuthStatus.Idle,
@@ -88,7 +106,6 @@ class SellerAuthViewModel(
                 }
             }
 
-            // The seller's own tap, so it does not break the never-relaunch-automatically rule.
             SellerAuthContract.SellerAuthEvent.LoginClosedRetryChosen -> {
                 setState { it.copy(showLoginClosedSheet = false) }
                 logLoginClosedChoice("try_again")
@@ -144,8 +161,13 @@ class SellerAuthViewModel(
         }
     }
 
-    private suspend fun startAuthorization() {
-        analytics.logEvent(AnalyticsEvents.AUTH_STARTED)
+    /** [resumed]: the automatic second request after the first login closed (see OlxAuthDismissed). */
+    private suspend fun startAuthorization(resumed: Boolean = false) {
+        if (!resumed) resumedAfterClose = false
+        analytics.logEvent(
+            AnalyticsEvents.AUTH_STARTED,
+            mapOf("resumed" to resumed.toString()),
+        )
         authStartedAt = TimeSource.Monotonic.markNow()
         setState {
             it.copy(

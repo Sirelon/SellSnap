@@ -87,13 +87,60 @@ class SellerAuthViewModelTest {
             harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.CountryConfirmed(OlxCountry.UA))
             harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
             harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
 
-            val params = harness.analytics.events.single { it.first == AnalyticsEvents.AUTH_ABANDONED }.second
+            val params = harness.analytics.events.first { it.first == AnalyticsEvents.AUTH_ABANDONED }.second
             assertEquals("user_cancelled", params["reason"])
             assertEquals("ua", params["country"])
             assertTrue(assertIs<Long>(params["duration_ms"]) >= 0L)
             advanceUntilIdle()
             assertEquals(true, harness.sessionStore.read()?.abandoned)
+        }
+
+    @Test
+    fun `the first close of a started login asks OLX for the code once more by itself`() =
+        runTest(testDispatcher) {
+            val harness = harness(engine = MockEngine { error("No HTTP call expected.") })
+
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.CountryConfirmed(OlxCountry.UA))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+
+            assertFalse(harness.viewModel.state.value.showLoginClosedSheet)
+            val starts = harness.analytics.events.filter { it.first == AnalyticsEvents.AUTH_STARTED }.map { it.second["resumed"] }
+            assertEquals(listOf("false", "true"), starts)
+            advanceUntilIdle()
+            assertEquals(false, harness.sessionStore.read()?.abandoned)
+        }
+
+    @Test
+    fun `the second close of the same login shows the login-closed sheet`() =
+        runTest(testDispatcher) {
+            val harness = harness(engine = MockEngine { error("No HTTP call expected.") })
+
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.CountryConfirmed(OlxCountry.UA))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+
+            assertTrue(harness.viewModel.state.value.showLoginClosedSheet)
+            assertEquals(2, harness.analytics.events.count { it.first == AnalyticsEvents.AUTH_STARTED })
+        }
+
+    @Test
+    fun `a login page that never appeared is not asked again by itself`() =
+        runTest(testDispatcher) {
+            val harness = harness(engine = MockEngine { error("No HTTP call expected.") })
+
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.CountryConfirmed(OlxCountry.UA))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.LaunchFailed))
+
+            assertTrue(harness.viewModel.state.value.showLoginClosedSheet)
+            assertEquals(1, harness.analytics.events.count { it.first == AnalyticsEvents.AUTH_STARTED })
         }
 
     @Test
