@@ -99,7 +99,9 @@ the rest is how this app shipped two wrong status meanings.
   through `www.olx.<tld>/<lang>/account/?ref[...]` and `m.olx.<tld>/<lang>/account/` (curl,
   olx.ua, 2026-12-14). After an e-mail login on an iPhone the seller stayed on the OLX site with no
   redirect (iOS, `ASWebAuthenticationSession`, 2026-12-14), which matches the early return to
-  `/oauth/authorize` seen on olx.ro (SIR-195, 2026-11-22). After a Google login on the same iPhone
+  `/oauth/authorize` seen on olx.ro (SIR-195, 2026-11-22). Closing that page and choosing "Try
+  again" in SellSnap connected the account at once, without the password (owner, iPhone 15,
+  2026-12-14): the login itself succeeds, only OLX's return after it fails. After a Google login on the same iPhone
   the OLX app opened. Inferred: the same failed return, here a tap from another domain
   (`accounts.google.com`) that iOS hands to the claiming app ("If the user taps a universal link
   in a different domain, the system opens the link in your app",
