@@ -15,9 +15,8 @@ enum class OlxAuthDismissReason(val analyticsValue: String) {
     SystemCancelled("system_cancelled"),
 
     /**
-     * iOS only: `ASWebAuthenticationSession.start()` returned false, so the login page never
-     * appeared and the completion handler will never run. Without this the tap did nothing
-     * visible and nothing was logged.
+     * The login page never appeared: on iOS `ASWebAuthenticationSession.start()` returned false,
+     * so its completion handler will never run; on Android no app can show a web page.
      */
     LaunchFailed("launch_failed"),
 }

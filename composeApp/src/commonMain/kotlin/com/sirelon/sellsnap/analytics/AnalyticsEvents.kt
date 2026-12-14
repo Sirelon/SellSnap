@@ -23,24 +23,10 @@ object AnalyticsEvents {
      * tab with no OLX callback, see OlxAuthReturnTracker), `system_cancelled` (iOS: any other
      * `ASWebAuthenticationSession` error; either platform: the process was killed with the login
      * open, reported on the next start with `interrupted` = "true" and no duration) or
-     * `launch_failed` (iOS: the session never presented). `country` is the OLX market the seller
-     * chose. `duration_ms` is present only in the first-connect flow (time since `auth_started`).
+     * `launch_failed` (the login page never appeared: iOS session start failed, or Android has no
+     * browser). `country` is the OLX market the seller chose. `duration_ms` is present only in the first-connect flow (time since `auth_started`).
      */
     const val AUTH_ABANDONED = "auth_abandoned"
-
-    /**
-     * The in-app OLX login web view (Android WebView, iOS WKWebView) closed, in every flow: first
-     * connect, add account and reconnect. `outcome` is `callback` (OLX sent the seller back with a
-     * result, which `auth_completed` or `auth_failed` follows), `closed` (the seller closed it,
-     * which `auth_abandoned` follows) or `system_browser` (the seller chose Google's sign-in, which
-     * Google blocks in a web view, so the login restarts in the system browser, whose own
-     * `auth_*` events follow). `page` is where the seller was (OlxLoginPage): `login` (OLX's
-     * sign-in pages), `consent` (OLX's permission page), `olx_home` (OLX left the seller on its
-     * home page), `waiting` (the app's spinner while it holds the request to OLX) or `loading`
-     * (no page had opened). `waits` (Int) is how often the app held or repeated that request,
-     * `country` the OLX market. SIR-203: answers where sellers stop and whether the wait helps.
-     */
-    const val OLX_LOGIN_WEB_VIEW_ENDED = "olx_login_web_view_ended"
 
     /**
      * The seller answered the sheet shown after closing the OLX login in the first-connect flow
@@ -302,14 +288,6 @@ object AnalyticsEvents {
      * first session rather than only after a connect.
      */
     const val USER_PROPERTY_CONNECTED_ACCOUNT_COUNT = "connected_account_count"
-
-    /**
-     * User property: which screen runs the OLX login on Android and iOS, `in_app` (WebView /
-     * WKWebView) or `system_browser` (Custom Tab / ASWebAuthenticationSession). Set when the app
-     * first reads the Firestore switch `config/olx_login` (OlxLoginModeRepository), so
-     * `auth_started` → `auth_completed` can be compared per mode.
-     */
-    const val USER_PROPERTY_OLX_LOGIN_MODE = "olx_login_mode"
 
     // Which button the seller pressed on the "close this listing?" sheet, as `choice`
     // (stay | leave | dismissed - swiped away or system back, which keeps editing like stay).
