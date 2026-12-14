@@ -1,5 +1,6 @@
 package com.sirelon.sellsnap.features.seller.profile.presentation
 
+import com.sirelon.sellsnap.features.seller.auth.presentation.OlxAuthDismissReason
 import androidx.lifecycle.viewModelScope
 import com.sirelon.sellsnap.analytics.Analytics
 import com.sirelon.sellsnap.analytics.reportShownError
@@ -90,6 +91,10 @@ class ProfileViewModel(
     private var entrySource: String? = null
     private var pendingAddAccountSource: String? = null
 
+    // The last login this screen opened, and whether it already asked OLX again by itself.
+    private var lastLoginForceReauth: Boolean? = null
+    private var resumedAfterClose = false
+
     fun setEntrySource(source: String?) {
         entrySource = source
     }
@@ -103,6 +108,7 @@ class ProfileViewModel(
             is ProfileEvent.SetActiveAccountClicked -> setActiveAccount(event.localIndex)
             is ProfileEvent.ReconnectClicked -> reconnect(event.localIndex)
             ProfileEvent.AddAccountConfirmed -> startAuthorization(forceReauth = true)
+            is ProfileEvent.OlxAuthDismissed -> onAuthDismissed(event.reason)
             is ProfileEvent.CountrySelected -> viewModelScope.launch {
                 olxCountryStore.save(event.country)
                 val location = accountRepository.savedLocation()
@@ -185,7 +191,28 @@ class ProfileViewModel(
         showError(getString(Res.string.error_user_profile_fetch_failed))
     }
 
-    private fun startAuthorization(forceReauth: Boolean) {
+    /**
+     * OLX often fails to send the browser back after a successful login, and asking for the code
+     * again then returns it with no password (`.claude/rules/olx-api.md`, owner's iPhone 15,
+     * 2026-12-14). So the first close of a guest's "Connect OLX" login asks once more by itself
+     * (owner's OK, 2026-12-14), as the first-connect flow does (SellerAuthViewModel). Not for
+     * add-account or reconnect: their private session forgets the login when it closes, so a
+     * second request would only show the form again.
+     */
+    private fun onAuthDismissed(reason: OlxAuthDismissReason) {
+        val resume = lastLoginForceReauth == false &&
+            reason != OlxAuthDismissReason.LaunchFailed &&
+            !resumedAfterClose
+        if (resume) resumedAfterClose = true
+        viewModelScope.launch {
+            accountRepository.abandonPendingAuthorization()
+            if (resume) startAuthorization(forceReauth = false, resumed = true)
+        }
+    }
+
+    private fun startAuthorization(forceReauth: Boolean, resumed: Boolean = false) {
+        if (!resumed) resumedAfterClose = false
+        lastLoginForceReauth = forceReauth
         pendingAddAccountSource = entrySource ?: SOURCE_PROFILE_TAB
         viewModelScope.launch {
             setState { it.copy(isAuthenticating = true, errorMessage = null) }

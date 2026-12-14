@@ -104,7 +104,19 @@ the rest is how this app shipped two wrong status meanings.
   2026-12-14): the login itself succeeds, only OLX's return after it fails. So the first-connect
   flow asks OLX for the code once more by itself when the first login of an attempt closes
   without a code (`SellerAuthViewModel`, owner's OK 2026-12-14). Only once, and never for a login
-  page that did not open: OLX bans accounts after repeated failed logins. After a Google login on the same iPhone
+  page that did not open: OLX bans accounts after repeated failed logins.
+  The guest "Connect OLX" button in Profile does the same. Add-account and reconnect do not:
+  their private session forgets the login when it closes. OLX's web sign-out runs only in its
+  own JavaScript, and neither the spec nor the page has a sign-out URL, so the app cannot sign
+  out of OLX before a normal session (2026-12-14).
+- **olx.ro: the second request ends on `login.olx.ro`** with "S-a schimbat modul în care intri în
+  cont… Mergi la prima pagină" ("the way you sign in has changed, go to the home page"; owner,
+  iPhone 15, 2026-12-14). OLX is moving from Cognito (`login.olx.<tld>`) to Auth0
+  (`auth.olx.<tld>`): both hosts sit in each market's page config (`authConfig.cognito`,
+  `authConfig.auth0`), and the web flag `identity-migration-useAuth0` is on for ro and ua.
+  Inferred: on ro, `/oauth/authorize` still checks the old Cognito login while the site signs in
+  through Auth0, so the partner flow cannot see the new login. Nothing in the app reaches that
+  check; it is OLX's to fix (developer.olx.ro). After a Google login on the same iPhone
   the OLX app opened. Inferred: the same failed return, here a tap from another domain
   (`accounts.google.com`) that iOS hands to the claiming app ("If the user taps a universal link
   in a different domain, the system opens the link in your app",
