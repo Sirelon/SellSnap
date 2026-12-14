@@ -23,7 +23,6 @@ import io.ktor.client.HttpClient
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.bind
-import com.sirelon.sellsnap.features.seller.auth.data.olxLoginModeModule
 import org.koin.dsl.module
 
 val olxHttpClientQualifier = named("olxHttpClient")
@@ -32,7 +31,6 @@ val olxUnauthenticatedApiClientQualifier = named("olxUnauthenticatedApiClient")
 val olxAppApiClientQualifier = named("olxAppApiClient")
 
 val sellerAuthModule = module {
-    includes(olxLoginModeModule)
     single { OlxCountryStore(get()) }
     single<HttpClient>(qualifier = olxHttpClientQualifier) { createOlxHttpClient() }
     single { OlxRemoteErrorParser(get()) }

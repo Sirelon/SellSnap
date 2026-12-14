@@ -238,15 +238,13 @@ into the final report and leave the two pages as they are; edit and push them af
 
 Done when: the report lists each added SDK, permission and data flow with the paragraph that covers it.
 
-## 11. Check whether OLX's browser login works again
+## 11. Leave the OLX login check to a phone
 
-Run while the Firestore switch `config/olx_login.systemBrowser` is `false` (SIR-195): on the booted Android emulator,
-`maestro test -e OLX_EMAIL=… -e OLX_PASSWORD=… .maestro/olx_login_canary.yaml` (credentials in `.maestro/.env`). It logs
-in once; never re-run it on a failure in the same release.
+The emulator cannot finish an OLX login: OLX's bot check blocks a form filled in from it
+(`.claude/rules/olx-api.md`). When this release touches the login, the report's open checks list
+"OLX login on a phone: e-mail and Google".
 
-Done when: the report says "OLX browser login: still broken" (the flow failed at "Open SellSnap") or "works again —
-owner can set `systemBrowser` to `true`" (the flow passed). A failure at any earlier step is a broken flow, not an
-answer: say so.
+Done when: the report either lists that check or says the release does not touch the login.
 
 ## 12. Turn off notices this release fixes
 

@@ -129,6 +129,11 @@ build and checks every pending ticket in one pass.
 - Compile check (fast): `./gradlew :composeApp:compileAndroidMain`
 - Unit tests: `./gradlew :composeApp:jvmTest` (the shared tests run on the JVM target)
 - CI (`.github/workflows/ci.yml`) runs the compile check and the unit tests on every pull request and every push to `main`.
+- CI does not catch a mixed Compose version at runtime. A bump that pulls `androidx.compose.ui` to a
+  newer version than `foundation` (navigation3 1.3.0-alpha06 did) compiles, then crashes the app on
+  the first touch with `NoSuchFieldError` in `ComposeUiFlags`. After a dependency bump, run
+  `./gradlew :androidApp:dependencies --configuration debugRuntimeClasspath` and check that
+  `compose.ui` and `compose.foundation` resolve to one version.
 - At most two sessions or agents run Gradle at once, and each runs its Gradle tasks one after
   another. Six building agents in parallel took the Mac's load average past 40 and killed every
   session.
