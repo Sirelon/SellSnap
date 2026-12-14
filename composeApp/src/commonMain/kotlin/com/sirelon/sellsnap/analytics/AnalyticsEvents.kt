@@ -31,8 +31,10 @@ object AnalyticsEvents {
     /**
      * The in-app OLX login web view (Android WebView, iOS WKWebView) closed, in every flow: first
      * connect, add account and reconnect. `outcome` is `callback` (OLX sent the seller back with a
-     * result, which `auth_completed` or `auth_failed` follows) or `closed` (the seller closed it,
-     * which `auth_abandoned` follows). `page` is where the seller was (OlxLoginPage): `login` (OLX's
+     * result, which `auth_completed` or `auth_failed` follows), `closed` (the seller closed it,
+     * which `auth_abandoned` follows) or `system_browser` (the seller chose Google's sign-in, which
+     * Google blocks in a web view, so the login restarts in the system browser, whose own
+     * `auth_*` events follow). `page` is where the seller was (OlxLoginPage): `login` (OLX's
      * sign-in pages), `consent` (OLX's permission page), `olx_home` (OLX left the seller on its
      * home page), `waiting` (the app's spinner while it holds the request to OLX) or `loading`
      * (no page had opened). `waits` (Int) is how often the app held or repeated that request,

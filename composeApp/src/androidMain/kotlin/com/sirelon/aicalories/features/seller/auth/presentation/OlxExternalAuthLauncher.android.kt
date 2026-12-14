@@ -44,8 +44,13 @@ actual fun rememberOlxAuthLauncher(
 ): (String) -> Unit {
     val loginMode = koinInject<OlxLoginModeRepository>()
     val systemBrowser by produceState(initialValue = false, loginMode) { value = loginMode.useSystemBrowser() }
-    val inApp = rememberInAppOlxAuthLauncher(forceReauth, onDismissed)
-    val browser = rememberSystemBrowserOlxAuthLauncher(
+    lateinit var browser: (String) -> Unit
+    val inApp = rememberInAppOlxAuthLauncher(
+        forceReauth = forceReauth,
+        onDismissed = onDismissed,
+        onSystemBrowser = { url -> browser(url) },
+    )
+    browser = rememberSystemBrowserOlxAuthLauncher(
         forceReauth = forceReauth,
         onDismissed = onDismissed,
         onNoBrowser = inApp,
@@ -69,14 +74,18 @@ actual fun rememberOlxAuthLauncher(
  *
  * [forceReauth] clears the WebView's cookies first, so OLX serves a real login form.
  * [onDismissed] fires when the seller closes the screen without finishing.
+ * [onSystemBrowser] gets the authorize URL when the seller picks Google's sign-in, which Google
+ * blocks in a WebView ([isGoogleSignIn]); the WebView closes and the login restarts there.
  */
 @Composable
 private fun rememberInAppOlxAuthLauncher(
     forceReauth: Boolean,
     onDismissed: (OlxAuthDismissReason) -> Unit,
+    onSystemBrowser: (String) -> Unit,
 ): (String) -> Unit {
     var authUrl by remember { mutableStateOf<String?>(null) }
     val currentOnDismissed by rememberUpdatedState(onDismissed)
+    val currentOnSystemBrowser by rememberUpdatedState(onSystemBrowser)
     val analytics = koinInject<Analytics>()
 
     authUrl?.let { url ->
@@ -86,6 +95,11 @@ private fun rememberInAppOlxAuthLauncher(
                 authUrl = null
                 client.logEnded(analytics, outcome = "callback")
                 OlxAuthCallbackBridge.publishCallback(callbackUrl)
+            },
+            onSystemBrowser = { client ->
+                authUrl = null
+                client.logEnded(analytics, outcome = "system_browser")
+                currentOnSystemBrowser(url)
             },
             onClose = { client ->
                 authUrl = null
@@ -107,15 +121,18 @@ private fun rememberInAppOlxAuthLauncher(
 private fun OlxAuthWebViewDialog(
     authorizeUrl: String,
     onCallback: (String, OlxAuthWebViewClient) -> Unit,
+    onSystemBrowser: (OlxAuthWebViewClient) -> Unit,
     onClose: (OlxAuthWebViewClient) -> Unit,
 ) {
     val currentOnCallback by rememberUpdatedState(onCallback)
+    val currentOnSystemBrowser by rememberUpdatedState(onSystemBrowser)
     var waiting by remember { mutableStateOf(false) }
     val client = remember(authorizeUrl) {
         OlxAuthWebViewClient(
             authorizeUrl = authorizeUrl,
             onWaiting = { waiting = it },
             onCallback = { url, self -> currentOnCallback(url, self) },
+            onSystemBrowser = { self -> currentOnSystemBrowser(self) },
         )
     }
     Dialog(
@@ -162,6 +179,7 @@ private class OlxAuthWebViewClient(
     private val authorizeUrl: String,
     private val onWaiting: (Boolean) -> Unit,
     private val onCallback: (String, OlxAuthWebViewClient) -> Unit,
+    private val onSystemBrowser: (OlxAuthWebViewClient) -> Unit,
 ) : WebViewClient() {
     private var done = false
     private var retries = 0
@@ -188,6 +206,15 @@ private class OlxAuthWebViewClient(
     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
         val url = request.url.toString()
         if (interceptCallback(url)) return true
+        // Also reached through OLX's popup: without multiple-window support, the WebView opens a
+        // `window.open` in this same page.
+        if (request.isForMainFrame && isGoogleSignIn(request.url.host.orEmpty())) {
+            if (!done) {
+                done = true
+                onSystemBrowser(this)
+            }
+            return true
+        }
         // OLX's own jump back to the partner page right after the login: hold it (see KDoc above).
         if (request.isForMainFrame && !request.isRedirect && pageOf(url) == OlxLoginPage.Authorize) {
             hold(view, url)

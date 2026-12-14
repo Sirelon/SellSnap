@@ -38,6 +38,8 @@ import platform.WebKit.WKNavigation
 import platform.WebKit.WKNavigationAction
 import platform.WebKit.WKNavigationActionPolicy
 import platform.WebKit.WKNavigationDelegateProtocol
+import platform.WebKit.WKUIDelegateProtocol
+import platform.WebKit.WKWindowFeatures
 import platform.WebKit.WKWebView
 import platform.WebKit.WKWebViewConfiguration
 import platform.WebKit.WKWebsiteDataStore
@@ -60,8 +62,12 @@ actual fun rememberOlxAuthLauncher(
 ): (String) -> Unit {
     val loginMode = koinInject<OlxLoginModeRepository>()
     val systemBrowser by produceState(initialValue = false, loginMode) { value = loginMode.useSystemBrowser() }
-    val inApp = rememberInAppOlxAuthLauncher(forceReauth, onDismissed)
     val browser = rememberSystemBrowserOlxAuthLauncher(forceReauth, onDismissed)
+    val inApp = rememberInAppOlxAuthLauncher(
+        forceReauth = forceReauth,
+        onDismissed = onDismissed,
+        onSystemBrowser = browser,
+    )
     return remember(systemBrowser, inApp, browser) { if (systemBrowser) browser else inApp }
 }
 
@@ -80,13 +86,17 @@ actual fun rememberOlxAuthLauncher(
  *
  * [forceReauth] uses a non-persistent data store, so OLX serves a real login form.
  * [onDismissed] fires when the seller closes the screen without finishing.
+ * [onSystemBrowser] gets the authorize URL when the seller picks Google's sign-in, which Google
+ * blocks in a WKWebView ([isGoogleSignIn]); the web view closes and the login restarts there.
  */
 @Composable
 private fun rememberInAppOlxAuthLauncher(
     forceReauth: Boolean,
     onDismissed: (OlxAuthDismissReason) -> Unit,
+    onSystemBrowser: (String) -> Unit,
 ): (String) -> Unit {
     val currentOnDismissed by rememberUpdatedState(onDismissed)
+    val currentOnSystemBrowser by rememberUpdatedState(onSystemBrowser)
     val analytics = koinInject<Analytics>()
     return remember(forceReauth, analytics) {
         { url: String ->
@@ -95,6 +105,7 @@ private fun rememberInAppOlxAuthLauncher(
                 ephemeral = forceReauth,
                 analytics = analytics,
                 onDismissed = { currentOnDismissed(it) },
+                onSystemBrowser = { currentOnSystemBrowser(it) },
             )
             if (!controller.present()) currentOnDismissed(OlxAuthDismissReason.LaunchFailed)
         }
@@ -118,7 +129,8 @@ private class OlxAuthViewController(
     private val ephemeral: Boolean,
     private val analytics: Analytics,
     private val onDismissed: (OlxAuthDismissReason) -> Unit,
-) : NSObject(), WKNavigationDelegateProtocol, UIAdaptivePresentationControllerDelegateProtocol {
+    private val onSystemBrowser: (String) -> Unit,
+) : NSObject(), WKNavigationDelegateProtocol, WKUIDelegateProtocol, UIAdaptivePresentationControllerDelegateProtocol {
 
     private val content = UIViewController()
     private val navigation = UINavigationController(rootViewController = content)
@@ -149,6 +161,7 @@ private class OlxAuthViewController(
         webView = WKWebView(frame = CGRectZero.readValue(), configuration = configuration)
         webView.customUserAgent = DESKTOP_USER_AGENT
         webView.navigationDelegate = this
+        webView.UIDelegate = this
         // Polls the address because OLX's newer site shows its home page with an in-page
         // navigation, which no navigation delegate call reports.
         urlWatch = NSTimer.scheduledTimerWithTimeInterval(interval = 0.5, repeats = true) { _ -> checkPage() }
@@ -206,6 +219,10 @@ private class OlxAuthViewController(
                 decisionHandler(WKNavigationActionPolicy.WKNavigationActionPolicyCancel)
                 finish(callbackUrl = url)
             }
+            isMainFrame && isGoogle(url) -> {
+                decisionHandler(WKNavigationActionPolicy.WKNavigationActionPolicyCancel)
+                handOffToSystemBrowser()
+            }
             // OLX's own jump back to the partner page right after the login: hold it (see KDoc).
             isMainFrame && holdNextAuthorize && isAuthorize(url) &&
                 decidePolicyForNavigationAction.request.HTTPMethod == "GET" -> {
@@ -215,6 +232,17 @@ private class OlxAuthViewController(
             }
             else -> decisionHandler(WKNavigationActionPolicy.WKNavigationActionPolicyAllow)
         }
+    }
+
+    /** OLX may open Google's sign-in as a popup, which a WKWebView without this ignores. */
+    override fun webView(
+        webView: WKWebView,
+        createWebViewWithConfiguration: WKWebViewConfiguration,
+        forNavigationAction: WKNavigationAction,
+        windowFeatures: WKWindowFeatures,
+    ): WKWebView? {
+        if (isGoogle(forNavigationAction.request.URL?.absoluteString.orEmpty())) handOffToSystemBrowser()
+        return null
     }
 
     @ObjCSignatureOverride
@@ -256,6 +284,16 @@ private class OlxAuthViewController(
             onDismissed(OlxAuthDismissReason.UserCancelled)
         }
     }
+
+    private fun handOffToSystemBrowser() {
+        if (done) return
+        done = true
+        release()
+        logEnded(outcome = "system_browser")
+        navigation.dismissViewControllerAnimated(true) { onSystemBrowser(authorizeUrl) }
+    }
+
+    private fun isGoogle(url: String): Boolean = isGoogleSignIn(NSURL(string = url).host.orEmpty())
 
     private fun release() {
         urlWatch?.invalidate()

@@ -40,6 +40,16 @@ enum class OlxLoginPage(val analyticsValue: String) {
 }
 
 /**
+ * True when the in-app web view is about to open Google's sign-in, which OLX's login page offers
+ * ("Continue with Google"). Google refuses its sign-in in an embedded web view: "Google does not
+ * support the use of embedded webviews for sign-in [...] is blocked by Google's OAuth 2.0
+ * policies" (developers.google.com/identity/siwg/best-practices, sections "Android
+ * implementation" and "iOS implementation"); the seller sees the error `disallowed_useragent`.
+ * The web views close and start the same OLX login again in the system browser instead.
+ */
+internal fun isGoogleSignIn(host: String): Boolean = host == "accounts.google.com"
+
+/**
  * The user agent of desktop Chrome, made from the Android WebView's own one so the Chrome
  * version stays true. iOS sets a desktop Safari one (`OlxExternalAuthLauncher.ios.kt`).
  *
