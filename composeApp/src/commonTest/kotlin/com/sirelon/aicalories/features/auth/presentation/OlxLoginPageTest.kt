@@ -1,7 +1,6 @@
 package com.sirelon.sellsnap.features.auth.presentation
 
 import com.sirelon.sellsnap.features.seller.auth.presentation.OlxLoginPage
-import com.sirelon.sellsnap.features.seller.auth.presentation.desktopUserAgent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -22,17 +21,5 @@ class OlxLoginPageTest {
         assertEquals(OlxLoginPage.Authorize, OlxLoginPage.of("www.olx.ua", "/uk/oauth/authorize/"))
         assertEquals(OlxLoginPage.SignIn, OlxLoginPage.of("www.olx.ua", "/uk/account/"))
         assertEquals(OlxLoginPage.SignIn, OlxLoginPage.of("www.olx.ro", "/cont/"))
-    }
-
-    @Test
-    fun `the Android WebView user agent becomes desktop Chrome of the same version`() {
-        val webView = "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) " +
-            "Version/4.0 Chrome/149.0.0.0 Mobile Safari/537.36"
-
-        assertEquals(
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) " +
-                "Chrome/149.0.0.0 Safari/537.36",
-            desktopUserAgent(webView),
-        )
     }
 }

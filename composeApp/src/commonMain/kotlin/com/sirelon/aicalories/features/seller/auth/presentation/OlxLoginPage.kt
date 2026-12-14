@@ -48,21 +48,3 @@ enum class OlxLoginPage(val analyticsValue: String) {
  * The web views close and start the same OLX login again in the system browser instead.
  */
 internal fun isGoogleSignIn(host: String): Boolean = host == "accounts.google.com"
-
-/**
- * The user agent of desktop Chrome, made from the Android WebView's own one so the Chrome
- * version stays true. iOS sets a desktop Safari one (`OlxExternalAuthLauncher.ios.kt`).
- *
- * Why: OLX sends a phone browser through `m.olx.<tld>`, whose sign-in ends on
- * `m.olx.<tld>/callback/` and then jumps to `www.olx.<tld>/oauth/authorize`. That `www` request
- * comes too soon after the sign-in and lands on the OLX home page (SIR-195, SIR-203). With a
- * desktop user agent, `www.olx.<tld>/account/` sends the seller to `login.olx.<tld>` or
- * `auth.olx.<tld>` directly, and the sign-in returns to `www.olx.<tld>/d/callback/`: the whole
- * login stays on `www`. Traced in the Android WebView on olx.kz, olx.ro and olx.pl, 2026-11-26.
- * The sign-in page itself is responsive and still renders for a phone.
- */
-internal fun desktopUserAgent(mobileUserAgent: String): String =
-    mobileUserAgent
-        .replace(Regex("""\(Linux; Android[^)]*\)"""), "(X11; Linux x86_64)")
-        .replace(Regex("""Version/[\d.]+ (?=Chrome/)"""), "")
-        .replace(" Mobile Safari/", " Safari/")

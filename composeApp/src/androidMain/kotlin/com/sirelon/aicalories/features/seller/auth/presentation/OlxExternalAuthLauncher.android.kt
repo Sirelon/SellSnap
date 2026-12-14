@@ -20,9 +20,6 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.net.toUri
-import androidx.webkit.UserAgentMetadata
-import androidx.webkit.WebSettingsCompat
-import androidx.webkit.WebViewFeature
 import com.sirelon.sellsnap.analytics.Analytics
 import com.sirelon.sellsnap.analytics.AnalyticsEvents
 import com.sirelon.sellsnap.designsystem.screens.LoadingOverlay
@@ -67,10 +64,10 @@ actual fun rememberOlxAuthLauncher(
  * silently, logs the seller out and shows the OLX home page. Five seconds later the same request
  * succeeds and redirects to our `redirect_uri` with a code (Inferred: from tests on olx.ro,
  * 2026-11-22; the cause on OLX's side is unknown). A Custom Tab cannot hold that jump, so the app
- * owns the WebView. It sends a desktop user agent, which keeps the whole login on `www` and avoids
- * the `m.olx` jump ([desktopUserAgent], SIR-203). It still delays any jump to `/oauth/authorize`
- * that follows the sign-in, asks OLX again if it lands on its home page, and catches the HTTPS
- * callback itself.
+ * owns the WebView. It delays any jump to `/oauth/authorize` that follows the sign-in, asks OLX
+ * again if it lands on its home page, and catches the HTTPS callback itself. It keeps the
+ * WebView's own user agent: with a desktop one, OLX showed "You have been blocked" as soon as the
+ * login page opened (olx.ua and olx.ro, 2026-12-14).
  *
  * [forceReauth] clears the WebView's cookies first, so OLX serves a real login form.
  * [onDismissed] fires when the seller closes the screen without finishing.
@@ -150,19 +147,6 @@ private fun OlxAuthWebViewDialog(
                         )
                         settings.javaScriptEnabled = true
                         settings.domStorageEnabled = true
-                        settings.userAgentString = desktopUserAgent(settings.userAgentString)
-                        // OLX picks its mobile site from the `Sec-CH-UA-Mobile` client hint, not
-                        // only from the user agent: a desktop agent alone still got a 302 to
-                        // `m.olx.kz` (traced 2026-11-26).
-                        if (WebViewFeature.isFeatureSupported(WebViewFeature.USER_AGENT_METADATA)) {
-                            WebSettingsCompat.setUserAgentMetadata(
-                                settings,
-                                UserAgentMetadata.Builder(WebSettingsCompat.getUserAgentMetadata(settings))
-                                    .setMobile(false)
-                                    .setPlatform("Linux")
-                                    .build(),
-                            )
-                        }
                         webViewClient = client
                         loadUrl(authorizeUrl)
                     }

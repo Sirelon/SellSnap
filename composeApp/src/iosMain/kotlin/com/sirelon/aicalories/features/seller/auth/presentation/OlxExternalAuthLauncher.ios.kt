@@ -79,10 +79,10 @@ actual fun rememberOlxAuthLauncher(
  * second of the login, `/oauth/authorize` rejects the brand-new session and lands the seller on
  * the OLX home page; five seconds later the same request redirects to our `redirect_uri` with a
  * code (Inferred: from tests on olx.ro, 2026-11-22). An auth session cannot hold that jump, so the
- * app owns the web view. It sends a desktop Safari user agent, which keeps the whole login on
- * `www` and avoids the `m.olx` jump (`desktopUserAgent`, SIR-203). It still delays any jump to
- * `/oauth/authorize` that follows the sign-in, asks OLX again if it lands on its home page, and
- * catches the HTTPS callback itself. Same logic as the Android launcher.
+ * app owns the web view. It delays any jump to `/oauth/authorize` that follows the sign-in, asks
+ * OLX again if it lands on its home page, and catches the HTTPS callback itself. It keeps the
+ * web view's own user agent, like the Android launcher: a desktop one made OLX block the Android
+ * login page on load (2026-12-14; Inferred for iOS). Same logic as the Android launcher.
  *
  * [forceReauth] uses a non-persistent data store, so OLX serves a real login form.
  * [onDismissed] fires when the seller closes the screen without finishing.
@@ -114,14 +114,6 @@ private fun rememberInAppOlxAuthLauncher(
 
 private const val AUTHORIZE_DELAY_MS = 5_000L
 private const val MAX_RETRIES = 2
-
-/**
- * Safari on a Mac. Inferred: OLX picks its mobile site from the user agent; with this one the
- * login stays on `www` (traced with the Android WebView's desktop Chrome agent, see
- * `desktopUserAgent`).
- */
-private const val DESKTOP_USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) " +
-    "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
 
 @OptIn(ExperimentalForeignApi::class)
 private class OlxAuthViewController(
@@ -159,7 +151,6 @@ private class OlxAuthViewController(
         val configuration = WKWebViewConfiguration()
         if (ephemeral) configuration.websiteDataStore = WKWebsiteDataStore.nonPersistentDataStore()
         webView = WKWebView(frame = CGRectZero.readValue(), configuration = configuration)
-        webView.customUserAgent = DESKTOP_USER_AGENT
         webView.navigationDelegate = this
         webView.UIDelegate = this
         // Polls the address because OLX's newer site shows its home page with an in-page

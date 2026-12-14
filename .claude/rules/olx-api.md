@@ -75,23 +75,26 @@ the rest is how this app shipped two wrong status meanings.
   to `selolxai://olx-auth/callback` (`OlxConfig.appCallbackScheme`), which the app catches. It
   must be registered under "Your apps" on every market's developer portal; a market without it
   rejects the login.
-- **On phones the login runs in an in-app web view that presents itself as a desktop browser
-  (SIR-195, SIR-203).** A phone browser is sent from `www.olx.<tld>` to `m.olx.<tld>`, whose
-  sign-in returns to `m.olx.<tld>/callback/` and then jumps to `www.olx.<tld>/oauth/authorize`.
-  Within seconds of the sign-in that `www` request does not see the new session and shows the OLX
-  home page (olx.ro 2026-11-22; Inferred for olx.kz on iOS, 2026-11-26); a few seconds later the same request
-  redirects to `redirect_uri` with a code. A desktop browser never leaves `www`:
-  `www.olx.<tld>/account/` sends it to `login.olx.<tld>` (kz) or `auth.olx.<tld>` (ro, pl, pt,
-  bg; ua uses `auth.olx.pl`), and the sign-in returns to `www.olx.<tld>/d/callback/` (traced on
-  all six markets up to the sign-in page, 2026-11-26). The sign-in pages are responsive and still
-  fit a phone. `OlxExternalAuthLauncher.android.kt` and `.ios.kt` therefore send a desktop user
-  agent, still delay any post-sign-in jump to `/oauth/authorize` by 5 s, ask OLX again up to twice
-  when it shows its home page (`OlxLoginPage`), and catch the HTTPS callback directly.
-  `olx_login_web_view_ended` reports where a seller closed the login.
-- **OLX picks the mobile site from the `Sec-CH-UA-Mobile` client hint, not only from the user
-  agent.** Android WebView sends `?1` even with a desktop user agent string, and OLX answered
-  `www.olx.kz/account/` with a 302 to `m.olx.kz`. The Android launcher also sets
-  `UserAgentMetadata` (androidx.webkit) with `mobile = false`. WebKit on iOS sends no client hints.
+- **On phones the login runs in an in-app web view (SIR-195).** A phone browser is sent from
+  `www.olx.<tld>` to `m.olx.<tld>`, whose sign-in returns to `m.olx.<tld>/callback/` and then
+  jumps to `www.olx.<tld>/oauth/authorize`. Within seconds of the sign-in that `www` request does
+  not see the new session and shows the OLX home page (olx.ro 2026-11-22; Inferred for olx.kz on
+  iOS, 2026-11-26); a few seconds later the same request redirects to `redirect_uri` with a code.
+  `OlxExternalAuthLauncher.android.kt` and `.ios.kt` therefore delay any post-sign-in jump to
+  `/oauth/authorize` by 5 s, ask OLX again up to twice when it shows its home page
+  (`OlxLoginPage`), and catch the HTTPS callback directly. `olx_login_web_view_ended` reports
+  where a seller closed the login.
+- **Never give the login web view a desktop user agent.** OLX's bot check answers it with
+  "Access is temporarily restricted / You have been blocked" as soon as the login page opens:
+  olx.ua and olx.ro in the Android WebView, 2026-12-14, while plain Chrome from the same IP got
+  the form. Inferred for iOS.
+- OLX's bot check also blocks a form filled in at machine speed: Maestro's `inputText` into the
+  e-mail field was answered with the same page right after submit (olx.kz 2026-11-24, olx.ua
+  2026-12-14). Type slowly when checking a login with Maestro.
+- **Google refuses its sign-in inside any embedded web view** ("Google does not support the use
+  of embedded webviews for sign-in", developers.google.com/identity/siwg/best-practices). OLX's
+  login page offers "Continue with Google", so the web views hand `accounts.google.com` to the
+  system browser (`isGoogleSignIn`).
 - The browser login (Custom Tab, `ASWebAuthenticationSession`) is kept beside the web view, behind
   the Firestore switch `config/olx_login.systemBrowser` (`OlxLoginModeRepository`, default
   `false`): turn it on once `.maestro/olx_login_canary.yaml`, run each release, passes again.
