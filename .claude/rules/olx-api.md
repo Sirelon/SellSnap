@@ -86,6 +86,13 @@ the rest is how this app shipped two wrong status meanings.
   - OLX's bot check answered a WebView with a desktop user agent with "Access is temporarily
     restricted / You have been blocked" as soon as the login page opened (olx.ua and olx.ro,
     2026-12-14), while plain Chrome from the same IP got the form.
+- **OLX's own app claims `www.olx.<tld>`** as a verified App Link (`/.well-known/assetlinks.json`,
+  `handle_all_urls`; iOS `apple-app-site-association`, `paths: ["*"]`), and the sign-in returns
+  through `www.olx.<tld>` before the redirect to our callback. A Custom Tab without a session
+  hands that redirect to the OLX app and the seller never comes back (2026-12-14, a phone with
+  the OLX app). The Android launcher binds the Custom Tabs service and launches with that session
+  and `setSendToExternalDefaultHandlerEnabled(false)`; `getPackageName` finds no browser on
+  API 30+ without the `CustomTabsService` `<queries>` entry in the manifest.
 - **OLX's sign-in lives on `auth.olx.<tld>`.** A phone's `/oauth/authorize` goes straight to
   `auth.olx.<tld>/u/login/identifier` (olx.ua and olx.ro in Chrome on Android, 2026-12-14); the
   page itself says the sign-in link changed. The `m.olx.<tld>` sign-in that once returned to
