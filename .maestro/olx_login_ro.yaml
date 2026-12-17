@@ -4,8 +4,8 @@ tags:
   - olx-login
 ---
 # End-to-end OLX login on olx.ro from a clean install. Passes only when SellSnap's Profile shows
-# the connected OLX account ID (OLX_ACCOUNT_ID). Works for both login screens: the in-app web view
-# and the Chrome Custom Tab (config/olx_login.systemBrowser); OLX's page is the same in both.
+# the connected OLX account ID (OLX_ACCOUNT_ID). The login runs in a Chrome Custom Tab. OLX's bot
+# check blocks the e-mail submit from an emulator (.claude/rules/olx-api.md): run it on a phone.
 #   maestro test -e OLX_EMAIL=... -e OLX_PASSWORD=... -e OLX_ACCOUNT_ID=... .maestro/olx_login_ro.yaml
 # One real login per run. OLX locks accounts after repeated failures: never loop it unattended.
 
