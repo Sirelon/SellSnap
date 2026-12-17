@@ -16,6 +16,7 @@
 
       hero_h1: "Сфотографуй. ШІ напише. Публікуй на OLX.",
       hero_sub: "Фото — на вхід, оголошення — на вихід. ШІ напише за вас.",
+      hero_markets: "Почніть безкоштовно · працює з OLX в Україні, Польщі, Румунії, Казахстані, Болгарії та Португалії",
 
       store_apple_eyebrow: "Завантажуйте в",
       store_apple_name: "App Store",
@@ -76,6 +77,7 @@
 
       hero_h1: "Snap it. AI writes it. OLX gets it.",
       hero_sub: "Photo in, listing out — AI does the typing.",
+      hero_markets: "Free to start · works with OLX in Ukraine, Poland, Romania, Kazakhstan, Bulgaria and Portugal",
 
       store_apple_eyebrow: "Download on the",
       store_apple_name: "App Store",
@@ -135,6 +137,7 @@
       theme_dark_label: "Тъмна",
       hero_h1: "Снимай. AI пише. OLX го получава.",
       hero_sub: "Снимка влиза, обява излиза — AI пише вместо теб.",
+      hero_markets: "Безплатно за старт · работи с OLX в Украйна, Полша, Румъния, Казахстан, България и Португалия",
       store_apple_eyebrow: "Изтегли от",
       store_apple_name: "App Store",
       store_google_eyebrow: "Изтегли от",
@@ -186,6 +189,7 @@
       theme_dark_label: "Қараңғы",
       hero_h1: "Түсір. AI жазады. OLX алады.",
       hero_sub: "Суретті сал, хабарландыруды ал — терудің бәрін AI жасайды.",
+      hero_markets: "Бастау тегін · OLX-пен Украинада, Польшада, Румынияда, Қазақстанда, Болгарияда және Португалияда жұмыс істейді",
       store_apple_eyebrow: "Жүктеп ал",
       store_apple_name: "App Store",
       store_google_eyebrow: "Жүктеп ал",
@@ -237,6 +241,7 @@
       theme_dark_label: "Ciemny",
       hero_h1: "Zrób zdjęcie. AI pisze. OLX publikuje.",
       hero_sub: "Zdjęcie na wejściu, ogłoszenie na wyjściu — AI pisze za ciebie.",
+      hero_markets: "Na start za darmo · działa z OLX na Ukrainie, w Polsce, Rumunii, Kazachstanie, Bułgarii i Portugalii",
       store_apple_eyebrow: "Pobierz w",
       store_apple_name: "App Store",
       store_google_eyebrow: "Pobierz w",
@@ -288,6 +293,7 @@
       theme_dark_label: "Escuro",
       hero_h1: "Fotografe. A IA escreve. O OLX recebe.",
       hero_sub: "Uma foto e pronto — a IA trata da escrita.",
+      hero_markets: "Grátis para começar · funciona com o OLX na Ucrânia, na Polónia, na Roménia, no Cazaquistão, na Bulgária e em Portugal",
       store_apple_eyebrow: "Disponível na",
       store_apple_name: "App Store",
       store_google_eyebrow: "Disponível no",
@@ -339,6 +345,7 @@
       theme_dark_label: "Întunecată",
       hero_h1: "Fotografiază. AI scrie. OLX publică.",
       hero_sub: "Faci o poză, primești un anunț — AI scrie tot.",
+      hero_markets: "Gratuit la început · funcționează cu OLX în Ucraina, Polonia, România, Kazahstan, Bulgaria și Portugalia",
       store_apple_eyebrow: "Descarcă din",
       store_apple_name: "App Store",
       store_google_eyebrow: "Descarcă din",

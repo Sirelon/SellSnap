@@ -4,12 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SellSnap Terms and Conditions</title>
+  <meta name="theme-color" content="#F5FBFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#030605" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/legal.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("sellsnap-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <main class="page">
     <article class="document">
-      <p class="eyebrow">SellSnap</p>
+      <a class="brand" href="../"><img src="../assets/app-icon.png" alt="" width="30" height="30"><span>SellSnap</span></a>
       <h1>Terms and Conditions</h1>
       <p class="meta">Effective date: November 3, 2026</p>
 
@@ -70,7 +84,7 @@
       <h2>Changes to These Terms</h2>
       <p>We may update these Terms when SellSnap changes or when legal, operational, or platform requirements change. The effective date at the top of this page shows when this version became effective. Continued use of SellSnap after changes means you accept the updated Terms.</p>
 
-      <p class="footer"><a href="../">Back to legal index</a></p>
+      <p class="footer"><a href="../">Back to home</a></p>
     </article>
   </main>
 </body>
