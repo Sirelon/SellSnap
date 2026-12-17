@@ -395,6 +395,14 @@ p { margin: 0; }
   max-width: 520px;
 }
 
+.hero-markets {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 520px;
+  text-wrap: pretty;
+}
+
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
