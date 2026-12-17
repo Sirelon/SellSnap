@@ -94,8 +94,9 @@ the rest is how this app shipped two wrong status meanings.
   into the e-mail field, even one character at a time, got the same page right after submit, in
   plain Chrome too (olx.kz 2026-11-24, olx.ua 2026-12-14). A full login is checked by a person on
   a phone.
-- **Per market (2026-11-22):** pt reaches OLX's redirect check and stops at "The redirect URI
-  provided is missing or does not match" until the HTTPS URI is on the pt portal. bg:
+- **Per market (2026-11-22, one OLX account, tested in a web view):** ro, pt and pl connect. The
+  HTTPS URI is on the pt portal; without it OLX answers "The redirect URI provided is missing or
+  does not match". ua was not tested in that round (separate credentials). bg:
   `/oauth/authorize` checked `login.olx.bg` silently, and that page said the login moved to the
   home page; recheck bg against `auth.olx.bg`.
 - Android — `MainActivity.publishOlxCallback(intent)` reads `intent.data` and forwards the URL to `OlxAuthCallbackBridge.publishCallback(url)`. The intent filter must match the configured scheme; verify `androidApp/.../AndroidManifest.xml` whenever the scheme changes.
