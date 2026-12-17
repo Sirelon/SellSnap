@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ua",
+    "handle": "sellsnap.app",
+    "language": "uk",
+    "country": "UA",
+    "timezone": "Europe/Kyiv",
+    "codePrefix": "uk",
+    "batchEnabled": true
+  },
+  {
+    "id": "pl",
+    "handle": "sellsnap.pl",
+    "language": "pl",
+    "country": "PL",
+    "timezone": "Europe/Warsaw",
+    "codePrefix": "pl",
+    "batchEnabled": true
+  }
+]
