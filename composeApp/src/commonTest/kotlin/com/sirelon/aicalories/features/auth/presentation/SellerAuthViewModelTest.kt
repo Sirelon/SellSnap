@@ -1,5 +1,7 @@
 package com.sirelon.sellsnap.features.auth.presentation
 
+import com.sirelon.sellsnap.features.seller.profile.presentation.ProfileContract
+import com.sirelon.sellsnap.features.seller.profile.presentation.ProfileViewModel
 import com.mohamedrejeb.calf.io.KmpFile
 import com.sirelon.sellsnap.analytics.Analytics
 import com.sirelon.sellsnap.analytics.AnalyticsEvents
@@ -87,13 +89,95 @@ class SellerAuthViewModelTest {
             harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.CountryConfirmed(OlxCountry.UA))
             harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
             harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
 
-            val params = harness.analytics.events.single { it.first == AnalyticsEvents.AUTH_ABANDONED }.second
+            val params = harness.analytics.events.first { it.first == AnalyticsEvents.AUTH_ABANDONED }.second
             assertEquals("user_cancelled", params["reason"])
             assertEquals("ua", params["country"])
             assertTrue(assertIs<Long>(params["duration_ms"]) >= 0L)
             advanceUntilIdle()
             assertEquals(true, harness.sessionStore.read()?.abandoned)
+        }
+
+    @Test
+    fun `the first close of a started login asks OLX for the code once more by itself`() =
+        runTest(testDispatcher) {
+            val harness = harness(engine = MockEngine { error("No HTTP call expected.") })
+
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.CountryConfirmed(OlxCountry.UA))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+
+            assertFalse(harness.viewModel.state.value.showLoginClosedSheet)
+            val starts = harness.analytics.events.filter { it.first == AnalyticsEvents.AUTH_STARTED }.map { it.second["resumed"] }
+            assertEquals(listOf("false", "true"), starts)
+            advanceUntilIdle()
+            assertEquals(false, harness.sessionStore.read()?.abandoned)
+        }
+
+    @Test
+    fun `the second close of the same login shows the login-closed sheet`() =
+        runTest(testDispatcher) {
+            val harness = harness(engine = MockEngine { error("No HTTP call expected.") })
+
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.CountryConfirmed(OlxCountry.UA))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+
+            assertTrue(harness.viewModel.state.value.showLoginClosedSheet)
+            assertEquals(2, harness.analytics.events.count { it.first == AnalyticsEvents.AUTH_STARTED })
+        }
+
+    @Test
+    fun `profile connect from guest mode asks OLX once more after the first close`() =
+        runTest(testDispatcher) {
+            val harness = harness(engine = MockEngine { error("No HTTP call expected.") })
+            val profile = harness.profileViewModel
+
+            profile.onEvent(ProfileContract.ProfileEvent.LoginClicked)
+            assertFalse(profile.effects.awaitEffect<ProfileContract.ProfileEffect.LaunchOlxAuthFlow>().forceReauth)
+            val firstState = harness.sessionStore.read()?.state
+            profile.onEvent(ProfileContract.ProfileEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+            assertFalse(profile.effects.awaitEffect<ProfileContract.ProfileEffect.LaunchOlxAuthFlow>().forceReauth)
+            advanceUntilIdle()
+            val resumed = harness.sessionStore.read()
+            assertEquals(false, resumed?.abandoned)
+            assertTrue(resumed?.state != firstState)
+
+            profile.onEvent(ProfileContract.ProfileEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+            advanceUntilIdle()
+            assertEquals(true, harness.sessionStore.read()?.abandoned)
+        }
+
+    @Test
+    fun `profile add-account does not ask OLX again after a close`() =
+        runTest(testDispatcher) {
+            val harness = harness(engine = MockEngine { error("No HTTP call expected.") })
+            val profile = harness.profileViewModel
+
+            profile.onEvent(ProfileContract.ProfileEvent.AddAccountConfirmed)
+            assertTrue(profile.effects.awaitEffect<ProfileContract.ProfileEffect.LaunchOlxAuthFlow>().forceReauth)
+            profile.onEvent(ProfileContract.ProfileEvent.OlxAuthDismissed(OlxAuthDismissReason.UserCancelled))
+            advanceUntilIdle()
+
+            assertEquals(true, harness.sessionStore.read()?.abandoned)
+        }
+
+    @Test
+    fun `a login page that never appeared is not asked again by itself`() =
+        runTest(testDispatcher) {
+            val harness = harness(engine = MockEngine { error("No HTTP call expected.") })
+
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.CountryConfirmed(OlxCountry.UA))
+            harness.viewModel.effects.awaitEffect<SellerAuthContract.SellerAuthEffect.LaunchOlxAuthFlow>()
+            harness.viewModel.onEvent(SellerAuthContract.SellerAuthEvent.OlxAuthDismissed(OlxAuthDismissReason.LaunchFailed))
+
+            assertTrue(harness.viewModel.state.value.showLoginClosedSheet)
+            assertEquals(1, harness.analytics.events.count { it.first == AnalyticsEvents.AUTH_STARTED })
         }
 
     @Test
@@ -249,7 +333,12 @@ class SellerAuthViewModelTest {
             analytics = analytics,
             olxCountryStore = countryStore,
         )
-        return TestHarness(viewModel, authRepository, analytics, countryStore, sessionStore)
+        val profileViewModel = ProfileViewModel(
+            accountRepository = accountRepository,
+            olxCountryStore = countryStore,
+            analytics = analytics,
+        )
+        return TestHarness(viewModel, authRepository, analytics, countryStore, sessionStore, profileViewModel)
     }
 
     private data class TestHarness(
@@ -258,6 +347,7 @@ class SellerAuthViewModelTest {
         val analytics: FakeAnalytics,
         val countryStore: OlxCountryStore,
         val sessionStore: OlxAuthSessionStore,
+        val profileViewModel: ProfileViewModel,
     )
 
     private class TestCredentialsProvider : OlxCredentialsProvider {

@@ -1,5 +1,6 @@
 package com.sirelon.sellsnap.features.seller.profile.presentation
 
+import com.sirelon.sellsnap.features.seller.auth.presentation.OlxAuthDismissReason
 import com.sirelon.sellsnap.features.seller.auth.domain.OlxCountry
 import com.sirelon.sellsnap.features.seller.auth.domain.OlxUser
 import com.sirelon.sellsnap.features.seller.auth.domain.SellerSessionMode
@@ -56,6 +57,9 @@ interface ProfileContract {
 
         /** The seller confirmed in a sheet over this screen: start a forced-fresh-login authorization. */
         data object AddAccountConfirmed : ProfileEvent
+
+        /** The OLX login closed without a callback. */
+        data class OlxAuthDismissed(val reason: OlxAuthDismissReason) : ProfileEvent
     }
 
     sealed interface ProfileEffect {

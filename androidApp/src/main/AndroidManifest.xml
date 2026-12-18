@@ -16,6 +16,11 @@
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
+        <!-- The OLX login binds the browser's Custom Tabs service (OlxExternalAuthLauncher.android.kt);
+             CustomTabsClient.getPackageName finds no browser on API 30+ without this entry. -->
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
     </queries>
 
     <application
