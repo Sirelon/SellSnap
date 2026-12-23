@@ -83,6 +83,18 @@ kotlin {
             binaryOptions["bundleId"] = "com.sirelon.sellsnap"
         }
     }
+
+    // The GitLive modules bring firebase-ios-sdk with them (transitive SwiftPM metadata). App Check
+    // has no GitLive module, so its product is declared here; keep the version equal to GitLive's:
+    // https://github.com/GitLiveApp/firebase-kotlin-sdk/blob/v3.0.0/documentation/ios-firebase-linking.md
+    swiftPMDependencies {
+        iosMinimumDeploymentTarget.set("18.2")
+        swiftPackage(
+            url = url("https://github.com/firebase/firebase-ios-sdk.git"),
+            version = from("13.1.1"),
+            products = listOf(product("FirebaseAppCheck")),
+        )
+    }
     
     jvm {
         compilerOptions {

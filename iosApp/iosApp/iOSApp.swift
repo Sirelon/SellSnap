@@ -90,9 +90,9 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         return true
     }
 
-    // Firebase's docs require SwiftUI apps to hand the APNs token to FCM explicitly. On a real
-    // iPhone FCM's own swizzled handler took the token and this method was not called, so it is a
-    // fallback only; topic calls start from the MessagingDelegate callback below.
+    // Firebase's docs require SwiftUI apps to hand the APNs token to FCM explicitly. FCM's own
+    // swizzled handler sets the same token (firebase-ios-sdk 13.3.0 calls both), so topic calls
+    // start from the MessagingDelegate callback below, not from here.
     func application(
         _ application: UIApplication,
         didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
