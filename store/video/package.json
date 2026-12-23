@@ -8,12 +8,12 @@
     "render": "remotion render src/index.ts Promo out/promo.mp4 --codec=h264 --crf=18"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.549",
-    "@remotion/fonts": "^4.0.549",
-    "@remotion/media": "4.0.549",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/fonts": "^4.0.551",
+    "@remotion/media": "4.0.551",
     "react": "^19",
     "react-dom": "^19",
-    "remotion": "^4.0.549"
+    "remotion": "^4.0.551"
   },
   "devDependencies": {
     "@types/react": "^19",
