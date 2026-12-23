@@ -249,16 +249,16 @@ private fun ConversationScene(ctx: StoreRenderContext, scam: Boolean) {
     if (scam) {
         val chat = ctx.seller.scamChat
         messages = listOf(
-            ctx.message(1, 95, isSent = false, chat.buyerAsks),
-            ctx.message(2, 90, isSent = true, chat.sellerYes),
+            ctx.message(1, 12, isSent = false, chat.buyerAsks),
+            ctx.message(2, 10, isSent = true, chat.sellerYes),
             ctx.message(3, 4, isSent = false, "${chat.buyerPaid} ${chat.buyerLink}"),
         )
     } else {
         val chat = ctx.seller.guitarChat
         val prices = sellerPricesFor(ctx.lang.country.currencyCode)
         messages = listOf(
-            ctx.message(1, 95, isSent = false, chat.buyerAsks),
-            ctx.message(2, 90, isSent = true, "${chat.sellerYes} ${chat.sellerCase}"),
+            ctx.message(1, 12, isSent = false, chat.buyerAsks),
+            ctx.message(2, 10, isSent = true, "${chat.sellerYes} ${chat.sellerCase}"),
             ctx.message(3, 4, isSent = false, chat.buyerOffer(ctx.money(prices.guitarOffer))),
         )
         suggestions = listOf(
