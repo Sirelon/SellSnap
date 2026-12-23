@@ -2,12 +2,15 @@ package com.sirelon.sellsnap.features.seller.ad.preview_ad
 
 import com.sirelon.sellsnap.features.seller.ad.AiFilledAttribute
 import com.sirelon.sellsnap.features.seller.ad.AiPickConfidenceThreshold
+import com.sirelon.sellsnap.features.seller.ad.isOtherBrand
 import com.sirelon.sellsnap.features.seller.categories.domain.AttributeInputType
 import com.sirelon.sellsnap.features.seller.categories.domain.AttributeValidationRules
 import com.sirelon.sellsnap.features.seller.categories.domain.OlxAttribute
 import com.sirelon.sellsnap.features.seller.categories.domain.OlxAttributeValue
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class AiAttributeOutcomesTest {
 
@@ -71,5 +74,37 @@ class AiAttributeOutcomesTest {
         )
 
         assertEquals(listOf("state"), state.aiPicks.map { it.attribute.code })
+    }
+
+    @Test
+    fun `the Other option of a brand attribute is not an AI pick`() {
+        fun isOther(code: String, label: String) = isOtherBrand(code, OlxAttributeValue(code = "x", label = label))
+
+        assertTrue(isOther("brand", "Інший"))
+        assertTrue(isOther("mobile_phone_manufacturer", "Інша марка"))
+        assertTrue(isOther("fashionbrand", "Pozostałe"))
+        assertTrue(isOther("marca", "Outras Marcas"))
+        assertTrue(isOther("marca", "Alte marci"))
+        assertTrue(isOther("fashionbrand", "Други"))
+        assertTrue(isOther("tv_manufacturers", "Басқа марка"))
+
+        assertFalse(isOther("size", "Pozostałe"), "only a brand's Other is expected")
+        assertFalse(isOther("brand", "Altea"))
+        assertFalse(isOther("brand", "InnovaGoods"))
+
+        val otherBrand = OlxAttributeValue("others", "Pozostałe")
+        val state = PreviewAdContract.PreviewAdState(
+            categoryLabel = "",
+            price = 100f,
+            minPrice = 50f,
+            maxPrice = 200f,
+            images = emptyList(),
+            attributeItems = listOf(item("fashionbrand", otherBrand), item("size", otherBrand)),
+            aiFilledAttributes = mapOf(
+                "fashionbrand" to AiFilledAttribute(otherBrand, confidence = 0.3),
+                "size" to AiFilledAttribute(otherBrand, confidence = 0.26),
+            ),
+        )
+        assertEquals(listOf("size"), state.aiPicks.map { it.attribute.code })
     }
 }

@@ -64,3 +64,31 @@ data class AiFilledAttribute(
     /** SIR-219: the preview shows this value as an "AI pick" for the seller to look at. */
     val isUnsure: Boolean get() = confidence < AiPickConfidenceThreshold
 }
+
+/**
+ * SIR-216: whether [value] is the "Other" option of a brand attribute. The AI picks it when OLX does
+ * not list the brand, always with a low confidence: 16 of the bench's 32 fills below 0.6, 15 of them
+ * right, so asking about it would only teach the seller to ignore AI picks. Other attributes keep
+ * their "Other" (the bench has an unsure size of "Pozostałe").
+ *
+ * Source: OLX partner API `GET /categories/{id}/attributes`, UA, PL, PT, RO, BG and KZ, read live on
+ * 2026-12-24. The option's code differs by market and category (`other`, `others`, `outras-marcas`,
+ * `drugoi`, `2110`), so this goes by the label. Not every category was read: an unknown spelling
+ * only shows a pick that was not needed.
+ */
+internal fun isOtherBrand(attributeCode: String, value: OlxAttributeValue): Boolean =
+    BrandAttributeCodeParts.any { it in attributeCode.lowercase() } &&
+        // The whole first word: a prefix would also catch brands such as Altea or InnovaGoods.
+        value.label.trim().lowercase().substringBefore(' ') in OtherOptionFirstWords
+
+private val BrandAttributeCodeParts = listOf("brand", "brend", "marca", "marka", "manufacturer")
+
+private val OtherOptionFirstWords = setOf(
+    "other",
+    "інший", "інша", "інше",
+    "pozostałe", "inny", "inna", "inne",
+    "outras", "outros", "outra", "outro",
+    "alte", "alta", "altul", "altele",
+    "други", "друго", "друг",
+    "басқа", "басқасы",
+)
