@@ -126,15 +126,15 @@ import com.sirelon.sellsnap.generated.resources.profile_reconnect_account_action
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import com.sirelon.sellsnap.features.seller.auth.presentation.OlxAuthDismissReason
+import com.sirelon.sellsnap.features.seller.auth.presentation.rememberOlxAuthLauncher
 
 @Composable
 fun ProfileScreenRoute(
     onBack: (() -> Unit)?,
-    onOpenOlxAuth: (String) -> Unit,
+    // Analytics only: the OLX login closed without a callback (auth_abandoned).
+    onOlxAuthAbandoned: (OlxAuthDismissReason) -> Unit,
     onLogout: () -> Unit,
-    // SIR-83: a second launcher forcing a fresh OLX login, used for add-account and reconnect
-    // only (D5) - first connect above keeps using [onOpenOlxAuth]'s non-forced session.
-    onOpenOlxAuthForceReauth: (String) -> Unit,
     onAddAccountRequested: () -> Unit,
     onDisconnectRequested: (Int) -> Unit,
     onAddAccountFailed: () -> Unit,
@@ -152,6 +152,14 @@ fun ProfileScreenRoute(
     LaunchedEffect(source) { viewModel.setEntrySource(source) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val onAuthDismissed: (OlxAuthDismissReason) -> Unit = { reason ->
+        onOlxAuthAbandoned(reason)
+        viewModel.onEvent(ProfileEvent.OlxAuthDismissed(reason))
+    }
+    val authLauncher = rememberOlxAuthLauncher(onDismissed = onAuthDismissed)
+    // SIR-83 (D5): a second launcher that forces a fresh OLX login, used only for add-account and
+    // reconnect so the seller isn't silently bounced back into an account they already have.
+    val authLauncherForceReauth = rememberOlxAuthLauncher(forceReauth = true, onDismissed = onAuthDismissed)
 
     LaunchedEffect(pendingLocation) {
         if (pendingLocation != null) {
@@ -176,7 +184,7 @@ fun ProfileScreenRoute(
     ObserveAsEvents(viewModel.effects) { effect ->
         when (effect) {
             is ProfileContract.ProfileEffect.LaunchOlxAuthFlow -> {
-                if (effect.forceReauth) onOpenOlxAuthForceReauth(effect.url) else onOpenOlxAuth(effect.url)
+                if (effect.forceReauth) authLauncherForceReauth(effect.url) else authLauncher(effect.url)
             }
 
             is ProfileContract.ProfileEffect.ShowMessage -> {

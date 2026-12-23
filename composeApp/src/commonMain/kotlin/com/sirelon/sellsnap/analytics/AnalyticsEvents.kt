@@ -1,6 +1,12 @@
 package com.sirelon.sellsnap.analytics
 
 object AnalyticsEvents {
+    /**
+     * The first-connect flow opened the OLX login. `resumed` is "true" when the app opened it by
+     * itself after the first login of the attempt closed without a code (SellerAuthViewModel), and
+     * "false" when the seller started it. `auth_completed` right after a resumed start shows that
+     * OLX's lost return was recovered.
+     */
     const val AUTH_STARTED = "auth_started"
     const val AUTH_COMPLETED = "auth_completed"
 

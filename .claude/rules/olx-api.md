@@ -86,14 +86,59 @@ the rest is how this app shipped two wrong status meanings.
   - OLX's bot check answered a WebView with a desktop user agent with "Access is temporarily
     restricted / You have been blocked" as soon as the login page opened (olx.ua and olx.ro,
     2026-12-14), while plain Chrome from the same IP got the form.
+- **OLX's own app claims `www.olx.<tld>`** as a verified App Link (`/.well-known/assetlinks.json`,
+  `handle_all_urls`; iOS `apple-app-site-association`, `paths: ["*"]`), and the sign-in returns
+  through `www.olx.<tld>` before the redirect to our callback. A Custom Tab without a session
+  hands that redirect to the OLX app and the seller never comes back (2026-12-14, a phone with
+  the OLX app). The Android launcher binds the Custom Tabs service and launches with that session
+  and `setSendToExternalDefaultHandlerEnabled(false)`; `getPackageName` finds no browser on
+  API 30+ without the `CustomTabsService` `<queries>` entry in the manifest.
 - **OLX's sign-in lives on `auth.olx.<tld>`.** A phone's `/oauth/authorize` goes straight to
   `auth.olx.<tld>/u/login/identifier` (olx.ua and olx.ro in Chrome on Android, 2026-12-14); the
-  page itself says the sign-in link changed. The `m.olx.<tld>` sign-in that once returned to
-  `/oauth/authorize` too early (olx.ro, 2026-11-22) is no longer on the path.
+  page itself says the sign-in link changed. Before the login, `/oauth/authorize` still redirects
+  through `www.olx.<tld>/<lang>/account/?ref[...]` and `m.olx.<tld>/<lang>/account/` (curl,
+  olx.ua, 2026-12-14). After an e-mail login on an iPhone the seller stayed on the OLX site with no
+  redirect (iOS, `ASWebAuthenticationSession`, 2026-12-14), which matches the early return to
+  `/oauth/authorize` seen on olx.ro (SIR-195, 2026-11-22). Closing that page and choosing "Try
+  again" in SellSnap connected the account at once, without the password (owner, iPhone 15,
+  2026-12-14): the login itself succeeds, only OLX's return after it fails. So the first-connect
+  flow asks OLX for the code once more by itself when the first login of an attempt closes
+  without a code (`SellerAuthViewModel`, owner's OK 2026-12-14). Only once, and never for a login
+  page that did not open: OLX bans accounts after repeated failed logins.
+  The guest "Connect OLX" button in Profile does the same. Add-account and reconnect do not:
+  their private session forgets the login when it closes. OLX's web sign-out runs only in its
+  own JavaScript, and neither the spec nor the page has a sign-out URL, so the app cannot sign
+  out of OLX before a normal session (2026-12-14).
+- **olx.ro: the second request ends on `login.olx.ro`** with "S-a schimbat modul în care intri în
+  cont… Mergi la prima pagină" ("the way you sign in has changed, go to the home page"; owner,
+  iPhone 15, 2026-12-14). OLX is moving from Cognito (`login.olx.<tld>`) to Auth0
+  (`auth.olx.<tld>`): both hosts sit in each market's page config (`authConfig.cognito`,
+  `authConfig.auth0`), and the web flag `identity-migration-useAuth0` is on for ro and ua.
+  Inferred: on ro, `/oauth/authorize` still checks the old Cognito login while the site signs in
+  through Auth0, so the partner flow cannot see the new login. Nothing in the app reaches that
+  check; it is OLX's to fix (developer.olx.ro). After a Google login on the same iPhone
+  the OLX app opened. Inferred: the same failed return, here a tap from another domain
+  (`accounts.google.com`) that iOS hands to the claiming app ("If the user taps a universal link
+  in a different domain, the system opens the link in your app",
+  developer.apple.com/documentation/xcode/allowing-apps-and-websites-to-link-to-your-content).
 - OLX's bot check blocks a form filled in from the emulator: `adb input` and Maestro `inputText`
   into the e-mail field, even one character at a time, got the same page right after submit, in
   plain Chrome too (olx.kz 2026-11-24, olx.ua 2026-12-14). A full login is checked by a person on
   a phone.
+- **Before you change the OLX login** (what went wrong on 2026-12-14):
+  - Read the switches first: `config/olx_login` in Firestore and the code that reads it. The
+    store build's behaviour depends on them, and a fix built without knowing them is aimed at
+    the wrong code path.
+  - Read the OLX spec and these rules before writing code.
+  - Never sign in to OLX from the emulator. Repeated automated logins trip the bot check and
+    risk a ban on the owner's account. The owner signs in on his phone.
+  - A login fix is verified on a real phone: install the build there (`install-mobile-app`)
+    and have the owner run Google and e-mail logins. An emulator check covers only the parts
+    that need no login.
+  - Ask which platform and app version showed the bug before fixing it. His bugs come from his
+    iPhone unless he says otherwise; an Android fix does not answer an iOS report.
+  - Write "fixed" or "no longer happens" only after a real login showed it. Until then mark it
+    `Inferred:` with the evidence.
 - **Per market (2026-11-22):** pt reaches OLX's redirect check and stops at "The redirect URI
   provided is missing or does not match" until the HTTPS URI is on the pt portal. bg:
   `/oauth/authorize` checked `login.olx.bg` silently, and that page said the login moved to the

@@ -96,7 +96,6 @@ import com.sirelon.sellsnap.features.seller.auth.domain.shownErrorCause
 import com.sirelon.sellsnap.features.seller.auth.presentation.OlxAuthDismissReason
 import com.sirelon.sellsnap.features.seller.auth.presentation.OlxCountryPickerScreenRoute
 import com.sirelon.sellsnap.features.seller.auth.presentation.SellerLandingScreenRoute
-import com.sirelon.sellsnap.features.seller.auth.presentation.rememberOlxAuthLauncher
 import com.sirelon.sellsnap.features.seller.categories.domain.OlxCategory
 import com.sirelon.sellsnap.features.seller.categories.presentation.CategoryPickerSheet
 import com.sirelon.sellsnap.features.seller.location.OlxLocation
@@ -185,7 +184,6 @@ fun App() {
                     AnalyticsEvents.AUTH_ABANDONED,
                     mapOf("reason" to reason.analyticsValue, "country" to _currentOlxCountry.code),
                 )
-                coroutineScope.launch { accountRepository.abandonPendingAuthorization() }
             }
             var isDeletingAccountData by remember { mutableStateOf(false) }
             var isDisconnectingAccount by remember { mutableStateOf(false) }
@@ -217,16 +215,6 @@ fun App() {
             var pendingLocation by remember { mutableStateOf<OlxLocation?>(null) }
             var isGeneratingAd by remember { mutableStateOf(false) }
             var isPreviewPublishing by remember { mutableStateOf(false) }
-            val authLauncher = rememberOlxAuthLauncher(
-                onDismissed = logAuthAbandoned,
-            )
-            // SIR-83 (D5): a second launcher that forces a fresh OLX login, used only for
-            // add-account and reconnect so the seller isn't silently bounced back into an account
-            // they already have.
-            val authLauncherForceReauth = rememberOlxAuthLauncher(
-                forceReauth = true,
-                onDismissed = logAuthAbandoned,
-            )
             val connectOlxReason = stringResource(Res.string.guest_connect_olx_cta)
 
             fun leaveSellerFlowToLanding() {
@@ -811,8 +799,7 @@ fun App() {
                                 } else {
                                     { navVm.popDestination() }
                                 },
-                                onOpenOlxAuth = authLauncher,
-                                onOpenOlxAuthForceReauth = authLauncherForceReauth,
+                                onOlxAuthAbandoned = logAuthAbandoned,
                                 onLogout = { leaveSellerFlowToLanding() },
                                 onAddAccountRequested = {
                                     // U3: never let a tap start a fresh attempt while an earlier
