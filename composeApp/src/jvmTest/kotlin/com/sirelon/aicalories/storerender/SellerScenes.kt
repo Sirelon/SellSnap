@@ -25,8 +25,10 @@ import com.sirelon.sellsnap.features.seller.my_ads.model.MyAdvertItem
 import com.sirelon.sellsnap.features.seller.my_ads.presentation.MyAdvertsContract
 import com.sirelon.sellsnap.features.seller.my_ads.ui.MyAdvertsScreen
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atTime
 import kotlinx.datetime.number
 import kotlinx.datetime.offsetAt
+import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.test.Test
 import kotlin.time.Clock
@@ -232,9 +234,18 @@ private fun StoreRenderContext.myAdsState(): MyAdvertsContract.State {
 // Messages
 // ---------------------------------------------------------------------------------------------
 
+/**
+ * The 9:41 of the drawn status bar, today, so message times fit the frame whenever it is cut.
+ * The bubble shows the device's zone and adds the date to any day but today.
+ */
+private fun frameNow(): Instant {
+    val zone = TimeZone.currentSystemDefault()
+    return Clock.System.now().toLocalDateTime(zone).date.atTime(hour = 9, minute = 41).toInstant(zone)
+}
+
 private fun StoreRenderContext.message(id: Long, minutesAgo: Long, isSent: Boolean, text: String) = OlxMessage(
     id = id,
-    createdAt = (Clock.System.now() - minutesAgo.minutes).olxWallClock(zone()),
+    createdAt = (frameNow() - minutesAgo.minutes).olxWallClock(zone()),
     isSent = isSent,
     text = text,
     attachmentUrls = emptyList(),
