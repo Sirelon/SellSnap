@@ -89,6 +89,9 @@ kotlin {
     // https://github.com/GitLiveApp/firebase-kotlin-sdk/blob/v3.0.0/documentation/ios-firebase-linking.md
     swiftPMDependencies {
         iosMinimumDeploymentTarget.set("18.2")
+        // Only Swift code calls App Check. Discovery would also run cinterop over Firestore's C++
+        // modules (grpcpp, absl), which fail to parse.
+        discoverClangModulesImplicitly = false
         swiftPackage(
             url = url("https://github.com/firebase/firebase-ios-sdk.git"),
             version = from("13.1.1"),
