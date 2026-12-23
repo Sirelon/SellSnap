@@ -1,6 +1,7 @@
 package com.sirelon.sellsnap.features.seller.ad.preview_ad
 
 import com.sirelon.sellsnap.features.seller.ad.AiFilledAttribute
+import com.sirelon.sellsnap.features.seller.ad.AiPickConfidenceThreshold
 import com.sirelon.sellsnap.features.seller.categories.domain.AttributeInputType
 import com.sirelon.sellsnap.features.seller.categories.domain.AttributeValidationRules
 import com.sirelon.sellsnap.features.seller.categories.domain.OlxAttribute
@@ -48,5 +49,27 @@ class AiAttributeOutcomesTest {
             ),
             outcomes,
         )
+    }
+
+    @Test
+    fun `AI picks are the unsure fills still holding the AI's value and not confirmed`() {
+        val state = PreviewAdContract.PreviewAdState(
+            categoryLabel = "",
+            price = 100f,
+            minPrice = 50f,
+            maxPrice = 200f,
+            images = emptyList(),
+            attributeItems = listOf(item("state", used), item("brand", nike), item("size", size42), item("color", new)),
+            aiFilledAttributes = mapOf(
+                "state" to AiFilledAttribute(used, confidence = 0.58),
+                "brand" to AiFilledAttribute(nike, confidence = AiPickConfidenceThreshold),
+                "size" to AiFilledAttribute(size42, confidence = 0.12),
+                // The seller picked another value.
+                "color" to AiFilledAttribute(used, confidence = 0.1),
+            ),
+            confirmedAiPicks = setOf("size"),
+        )
+
+        assertEquals(listOf("state"), state.aiPicks.map { it.attribute.code })
     }
 }

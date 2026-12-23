@@ -17,6 +17,7 @@ import com.mohamedrejeb.calf.io.KmpFile
 import com.sirelon.sellsnap.features.review.ReviewPromptCoordinator
 import com.sirelon.sellsnap.features.review.ReviewPromptStore
 import com.sirelon.sellsnap.features.seller.ad.Advertisement
+import com.sirelon.sellsnap.features.seller.ad.AiFilledAttribute
 import com.sirelon.sellsnap.features.seller.ad.AdFlowTimerStore
 import com.sirelon.sellsnap.features.seller.ad.AdvertisementWithAttributes
 import com.sirelon.sellsnap.features.seller.ad.generate_ad.GenerateAdInputStore
@@ -1710,6 +1711,66 @@ class PreviewAdViewModelTest {
         assertTrue(requests[1].contains("input_image"))
         assertEquals(150f, viewModel.state.value.price)
         assertEquals("resp_polish", viewModel.state.value.conversationResponseId)
+    }
+
+    @Test
+    fun `a polish that names a different item asks about its AI picks again`() = runTest(testDispatcher) {
+        val accountStore = OlxAccountStore(InMemoryOlxKeyValueStore(), testJson)
+        accountStore.write(
+            OlxAccountsRecord(
+                accounts = listOf(account(localIndex = 1, olxUserId = 100L, accessToken = "token-a")),
+                activeByCountry = mapOf("ua" to 1),
+                nextLocalIndex = 2,
+            ),
+        )
+        val engine = buildEngine {
+            addHandler { request ->
+                val path = request.url.encodedPath
+                val body = when {
+                    path.endsWith("responses") -> polishResponseJson(
+                        sameItem = false,
+                        title = "Nike Air Max 90 size 42",
+                        description = "A polished test description that is long enough to publish.",
+                        price = 150,
+                    )
+
+                    path.endsWith("decisions") ->
+                        """{"answers":[{"type":"choice","name":"state","choice":"Вживане","confidence":0.3,""" +
+                            """"probabilities":[{"value":"Вживане","probability":0.3}]}],"model":"gpt-6-luna",""" +
+                            """"usage":{"input_tokens":1,"input_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},""" +
+                            """"output_tokens":0,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":1}}"""
+
+                    path.endsWith("categories/suggestion") -> """{"data":[{"id":"987654"}]}"""
+                    path.endsWith("attributes") -> STATE_ATTRIBUTE_JSON
+                    path.endsWith("categories") ->
+                        """{"data":[{"id":987654,"name":"Sneakers","parent_id":null,"is_leaf":true}]}"""
+
+                    else -> "{}"
+                }
+                respond(body, status = HttpStatusCode.OK, headers = jsonHeaders())
+            }
+        }
+        val used = OlxAttributeValue(code = "used", label = "Вживане")
+        val viewModel = buildViewModel(
+            harness = harness(engine, accountStore),
+            listing = testListing.copy(
+                filledAttributes = mapOf("state" to listOf(used)),
+                aiFilledAttributes = mapOf("state" to AiFilledAttribute(value = used, confidence = 0.3)),
+            ),
+            openAiEngine = engine,
+        )
+        advanceUntilIdle()
+        assertEquals(listOf("state"), viewModel.state.value.aiPicks.map { it.attribute.code })
+
+        viewModel.onEvent(PreviewAdEvent.AiPickConfirmed("state"))
+        advanceUntilIdle()
+        assertEquals(emptyList(), viewModel.state.value.aiPicks)
+
+        viewModel.onEvent(PreviewAdEvent.PolishInstructionChanged("these are Nike Air Max 90, not Adidas"))
+        viewModel.onEvent(PreviewAdEvent.PolishDescription)
+        advanceUntilIdle()
+
+        assertEquals(listOf("state"), viewModel.state.value.aiPicks.map { it.attribute.code })
     }
 
     private val chainedListing = testListing.copy(

@@ -45,10 +45,12 @@ data class AdvertisementWithAttributes(
 )
 
 /**
- * SIR-216 sets this from `ad_attribute_ai_outcome` data: a fill below it is an "AI pick" the preview
- * asks the seller to look at (SIR-219). At 0 no fill is below it, so the preview shows no AI picks.
+ * SIR-216: a fill below this is an "AI pick" the preview asks the seller to look at (SIR-219). Set
+ * from the bench in `research/DECISIONS-API-attribute-fill.md`: its two wrong fills came at 0.12 and
+ * 0.58. Right answers fall below it too (0.2, 0.35 and 0.43 there), and a needless look costs the
+ * seller one tap or none. Tune it from `ad_attribute_ai_outcome` once sellers have changed fills.
  */
-internal const val AiPickConfidenceThreshold = 0.0
+internal const val AiPickConfidenceThreshold = 0.6
 
 /**
  * SIR-215: one value the attribute fill chose, with the Decisions API's [confidence] in it (0 to 1).
