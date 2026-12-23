@@ -3,6 +3,7 @@ import { getAppCheck } from "firebase-admin/app-check";
 import { logger } from "firebase-functions";
 import { defineSecret } from "firebase-functions/params";
 import { onRequest } from "firebase-functions/v2/https";
+import { inlinePhotos } from "./inlinePhotos";
 
 initializeApp();
 
@@ -45,10 +46,21 @@ function usageOf(responseBody: string): unknown {
   }
 }
 
+/** OpenAI's reason for refusing a call, without URLs: a photo URL carries its access token. */
+function errorOf(responseBody: string): string | null {
+  try {
+    const message = JSON.parse(responseBody)?.error?.message;
+    return typeof message === "string" ? message.replace(/https?:\/\/\S+/g, "<url>").slice(0, 300) : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Thin proxy in front of OpenAI's Responses and Decisions APIs. The app never holds the key: it sends a Firebase
  * App Check token instead (composeApp/.../network/OpenAIEndpoint.kt), this function verifies the
- * token, pins the model and forwards the body; only a replaced model (REPLACED_MODELS) is rewritten. Status and body go back untouched, so
+ * token, pins the model and forwards the body; only a replaced model (REPLACED_MODELS) and the photo
+ * URLs of a decisions call (inlinePhotos.ts) are rewritten. Status and body go back untouched, so
  * the client's retry on 429 (openai-kotlin RetryStrategy) keeps working.
  */
 export const openai = onRequest(
@@ -103,6 +115,8 @@ export const openai = onRequest(
       return;
     }
 
+    const photosStartedAt = Date.now();
+    const photos = endpoint === "decisions" ? await inlinePhotos(body) : null;
     const startedAt = Date.now();
     let upstream: Response;
     try {
@@ -128,6 +142,8 @@ export const openai = onRequest(
       requestedModel,
       durationMs: Date.now() - startedAt,
       usage: usageOf(responseBody),
+      ...(photos && { photos, photosMs: startedAt - photosStartedAt }),
+      ...(!upstream.ok && { error: errorOf(responseBody) }),
     });
 
     res.status(upstream.status);
