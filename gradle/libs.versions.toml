@@ -17,10 +17,10 @@ androidx-exifinterface = "1.4.2"
 # https://developer.android.com/jetpack/androidx/releases/lifecycle
 androidx-lifecycle = "2.11.0"
 androidx-testExt = "1.3.0"
-coil3 = "3.6.3"
+coil3 = "3.7.0"
 composeHotReload = "1.3.0"
 # https://github.com/JetBrains/compose-multiplatform/releases
-composeMultiplatform = "1.12.2"
+composeMultiplatform = "1.13.0"
 junit = "4.13.2"
 # https://github.com/InsertKoinIO/koin/releases
 koin = "4.2.2"
@@ -32,10 +32,10 @@ kotlinx-datetime = "0.8.0"
 # https://github.com/Kotlin/kotlinx.serialization/releases
 kotlinx-serialization = "1.13.0"
 # https://github.com/ktorio/ktor/releases
-ktor = "3.6.2"
+ktor = "3.6.3"
 logback = "1.6.8"
 # https://mvnrepository.com/artifact/org.jetbrains.compose.material3/material3
-material3 = "1.13.0-rc01"
+material3 = "1.13.0"
 # https://mvnrepository.com/artifact/org.jetbrains.compose.material3.adaptive/adaptive
 material3-adaptive = "1.4.0-alpha01"
 materialIconsExtended = "1.7.3"
@@ -46,7 +46,7 @@ lifecycleViewmodelNav3 = "2.11.0"
 # https://mvnrepository.com/artifact/org.jetbrains.androidx.navigation3/navigation3-ui
 navigation3Ui = "1.2.0"
 # https://github.com/MohamedRejeb/Calf/releases
-calf = "0.14.0"
+calf = "1.0.0"
 # https://github.com/supabase-community/supabase-kt/releases
 supabase = "3.9.0"
 # https://github.com/yshrsmz/BuildKonfig/releases
@@ -54,7 +54,7 @@ buildKonfig = "0.24.1"
 # https://github.com/sqldelight/sqldelight/releases
 sqldelight = "2.4.1"
 
-compose = "1.13.0-rc01"
+compose = "1.13.0"
 playServicesLocation = "21.4.0"
 # https://developer.android.com/guide/playcore/in-app-review
 playReview = "2.0.2"
@@ -62,9 +62,9 @@ playReview = "2.0.2"
 gitliveFirebase = "2.8.0"
 googleServices = "4.6.0"
 crashlyticsPlugin = "3.0.8"
-firebaseBom = "35.2.0"
+firebaseBom = "35.3.0"
 # https://github.com/googleapis/java-cloud-bom/releases
-googleCloudBom = "26.90.0"
+googleCloudBom = "26.97.0"
 
 [libraries]
 androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3Runtime" }
