@@ -62,7 +62,7 @@ playReview = "2.0.2"
 gitliveFirebase = "2.8.0"
 googleServices = "4.6.0"
 crashlyticsPlugin = "3.0.8"
-firebaseBom = "35.2.0"
+firebaseBom = "35.3.0"
 # https://github.com/googleapis/java-cloud-bom/releases
 googleCloudBom = "26.97.0"
 
