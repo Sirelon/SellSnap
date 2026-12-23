@@ -91,7 +91,7 @@ private class IosImageFormatConverter : ImageFormatConverter {
     }
 }
 
-private fun ByteArray.toNSData(): NSData =
+internal fun ByteArray.toNSData(): NSData =
     usePinned { pinned ->
         NSData.create(
             bytes = pinned.addressOf(0),

@@ -334,6 +334,7 @@
     <string name="publish_success_total_time_caption">Суреттен жариялауға дейін</string>
     <string name="publish_success_view_on_olx">OLX-те қарау</string>
     <string name="publish_success_create_another">Басқа нәрсе сату</string>
+    <string name="publish_success_share_story">Стористе бөлісу</string>
     <string name="time_unit_seconds">%1$dс</string>
     <string name="time_unit_minutes_seconds">%1$dм %2$dс</string>
     <string name="time_duration_seconds">%1$d %2$s</string>
