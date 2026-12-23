@@ -7,13 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		7D3A9C1E5B2F4A6089C7E1D3 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 4E8B2D7A9F1C3E5B6A0D8C2F /* FirebaseAppCheck */; };
-		A3F1C8D2E7B94A6051D8E3F7 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = B6D2E9A4C1F87350AE4B9C12 /* FirebaseMessaging */; };
+		3DDAF33575FE87749EC1A209 /* KotlinMultiplatformLinkedPackage in Frameworks */ = {isa = PBXBuildFile; productRef = E603F87C110EFCC51A97A1E9 /* KotlinMultiplatformLinkedPackage */; };
 		BA9CA2DE304879D700465AAF /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BA9CA2D4304879D700465AAF /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		CBB82538187C54E239CCA645 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 44411D86816D71C6EA27A02D /* FirebaseStorage */; };
-		D4E5F6A7B8C9D0E1F2A3B4C5 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = B2C3D4E5F6A7B8C9D0E1F2A3 /* FirebaseAnalytics */; };
-		E5F6A7B8C9D0E1F2A3B4C5D6 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = C3D4E5F6A7B8C9D0E1F2A3B4 /* FirebaseCrashlytics */; };
-		F6A7B8C9D0E1F2A3B4C5D6E7 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -93,12 +88,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D4E5F6A7B8C9D0E1F2A3B4C5 /* FirebaseAnalytics in Frameworks */,
-				E5F6A7B8C9D0E1F2A3B4C5D6 /* FirebaseCrashlytics in Frameworks */,
-				CBB82538187C54E239CCA645 /* FirebaseStorage in Frameworks */,
-				F6A7B8C9D0E1F2A3B4C5D6E7 /* FirebaseFirestore in Frameworks */,
-				7D3A9C1E5B2F4A6089C7E1D3 /* FirebaseAppCheck in Frameworks */,
-				A3F1C8D2E7B94A6051D8E3F7 /* FirebaseMessaging in Frameworks */,
+				3DDAF33575FE87749EC1A209 /* KotlinMultiplatformLinkedPackage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -155,12 +145,7 @@
 			);
 			name = iosApp;
 			packageProductDependencies = (
-				B2C3D4E5F6A7B8C9D0E1F2A3 /* FirebaseAnalytics */,
-				C3D4E5F6A7B8C9D0E1F2A3B4 /* FirebaseCrashlytics */,
-				44411D86816D71C6EA27A02D /* FirebaseStorage */,
-				A7B8C9D0E1F2A3B4C5D6E7F8 /* FirebaseFirestore */,
-				4E8B2D7A9F1C3E5B6A0D8C2F /* FirebaseAppCheck */,
-				B6D2E9A4C1F87350AE4B9C12 /* FirebaseMessaging */,
+				E603F87C110EFCC51A97A1E9 /* KotlinMultiplatformLinkedPackage */,
 			);
 			productName = iosApp;
 			productReference = B84C507A1C2DE7D835D0359B /* SellSnap.app */;
@@ -214,7 +199,7 @@
 			mainGroup = 100967EE1F74D78543CD6FFC;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				95290A3EF2D25C12D3A0FD9D /* XCLocalSwiftPackageReference "KotlinMultiplatformLinkedPackage" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C36D900A9E2E48E57D558E80 /* Products */;
@@ -593,47 +578,17 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 11.0.0;
-			};
+/* Begin XCLocalSwiftPackageReference section */
+		95290A3EF2D25C12D3A0FD9D /* XCLocalSwiftPackageReference "KotlinMultiplatformLinkedPackage" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = KotlinMultiplatformLinkedPackage;
 		};
-/* End XCRemoteSwiftPackageReference section */
+/* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		44411D86816D71C6EA27A02D /* FirebaseStorage */ = {
+		E603F87C110EFCC51A97A1E9 /* KotlinMultiplatformLinkedPackage */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseStorage;
-		};
-		4E8B2D7A9F1C3E5B6A0D8C2F /* FirebaseAppCheck */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAppCheck;
-		};
-		A7B8C9D0E1F2A3B4C5D6E7F8 /* FirebaseFirestore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseFirestore;
-		};
-		B2C3D4E5F6A7B8C9D0E1F2A3 /* FirebaseAnalytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
-		};
-		B6D2E9A4C1F87350AE4B9C12 /* FirebaseMessaging */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseMessaging;
-		};
-		C3D4E5F6A7B8C9D0E1F2A3B4 /* FirebaseCrashlytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseCrashlytics;
+			productName = KotlinMultiplatformLinkedPackage;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
