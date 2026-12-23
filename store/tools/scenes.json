@@ -6,7 +6,7 @@
       "scene": "listing_ready",
       "theme": "light",
       "copy": "hero",
-      "why": "The finished listing: real photos, the AI-written title, 'Done in 14 seconds' banner and the Publish on OLX button. 'Sell faster with AI / Photo in, listing out' is exactly this state."
+      "why": "The finished listing: real photos, the AI-written title, 'Done in 14 seconds' banner and the Publish on OLX button. 'Sell faster with AI / Snap it. We'll list it.' is exactly this state."
     },
     {
       "id": "new-listing",
@@ -64,7 +64,7 @@
       "scene": "listing_ready",
       "theme": "light",
       "copy": "hero",
-      "why": "Tablet two-pane preview: the photos on the left, the AI-written title, description and price on the right with 'Done in 14 seconds' and Publish on OLX: 'Sell faster with AI / Photo in, listing out'."
+      "why": "Tablet two-pane preview: the photos on the left, the AI-written title, description and price on the right with 'Done in 14 seconds' and Publish on OLX: 'Sell faster with AI / Snap it. We'll list it.'."
     },
     {
       "id": "new-listing",
@@ -108,7 +108,7 @@
       "scene": "listing_ready",
       "theme": "light",
       "copy": "hero",
-      "why": "The finished listing: real photos, the AI-written title, 'Done in 14 seconds' banner and the Publish on OLX button. 'Sell faster with AI / Photo in, listing out' is exactly this state.",
+      "why": "The finished listing: real photos, the AI-written title, 'Done in 14 seconds' banner and the Publish on OLX button. 'Sell faster with AI / Snap it. We'll list it.' is exactly this state.",
       "display": "inner"
     },
     {
