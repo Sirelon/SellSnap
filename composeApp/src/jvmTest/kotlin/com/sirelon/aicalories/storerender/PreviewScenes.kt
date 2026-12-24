@@ -76,6 +76,7 @@ private fun StoreDevice.publishedUiScale(): Float = when (this) {
     StoreDevice.IPHONE -> 0.85f
     StoreDevice.ANDROID_PHONE -> 0.9f
     StoreDevice.DUO_OUTER -> 0.68f
+    StoreDevice.ANDROID_TABLET -> 0.82f
     else -> 1f
 }
 
