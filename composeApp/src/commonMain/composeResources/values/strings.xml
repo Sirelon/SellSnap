@@ -23,9 +23,12 @@
     <string name="generate_ad_guest_connect_hint">You're browsing as a guest — connect OLX anytime from Profile to publish in one tap.</string>
     <string name="generate_ad_reconnect_hint">Your OLX login has expired. You can still create listings — reconnect to publish them.</string>
     <string name="continue_with_olx">Continue with OLX</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
     <string name="terms_privacy_prefix">By continuing, you're cool with our </string>
-    <string name="terms_of_service">Terms of Service</string>
+    <string name="terms_privacy_terms_link">Terms of Service</string>
     <string name="terms_privacy_and">and</string>
+    <string name="terms_privacy_policy_link">Privacy Policy</string>
+    <string name="terms_of_service">Terms of Service</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="keyboard_done_action">Done</string>
     <string name="or_divider">or</string>

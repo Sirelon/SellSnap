@@ -23,9 +23,12 @@
     <string name="generate_ad_guest_connect_hint">Қазір қонақ режиміндесің — бір түртіп жариялау үшін кез келген уақытта Профильде OLX-ті қос.</string>
     <string name="generate_ad_reconnect_hint">OLX-ке кіру мерзімі аяқталды. Хабарландыру жасай беруге болады — жариялау үшін қайта қос.</string>
     <string name="continue_with_olx">OLX арқылы кіру</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
     <string name="terms_privacy_prefix">Жалғастырсаң, мына құжаттармен келісесің: </string>
-    <string name="terms_of_service">Пайдалану шарттары</string>
+    <string name="terms_privacy_terms_link">Пайдалану шарттары</string>
     <string name="terms_privacy_and">және</string>
+    <string name="terms_privacy_policy_link">Құпиялылық саясаты</string>
+    <string name="terms_of_service">Пайдалану шарттары</string>
     <string name="privacy_policy">Құпиялылық саясаты</string>
     <string name="keyboard_done_action">Дайын</string>
     <string name="or_divider">немесе</string>

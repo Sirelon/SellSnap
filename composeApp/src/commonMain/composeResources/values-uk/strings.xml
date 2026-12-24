@@ -24,9 +24,12 @@
     <string name="generate_ad_guest_connect_hint">Ви зараз у гостьовому режимі — підключіть OLX будь-коли в Профілі, щоб публікувати в один тап.</string>
     <string name="generate_ad_reconnect_hint">Термін дії вашого входу в OLX минув. Створювати оголошення можна й далі — підключіть OLX знову, щоб їх опублікувати.</string>
     <string name="continue_with_olx">Продовжити з OLX</string>
-    <string name="terms_privacy_prefix">Продовжуючи, ви погоджуєтеся з нашими документами: </string>
-    <string name="terms_of_service">Умови обслуговування</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
+    <string name="terms_privacy_prefix">Продовжуючи, ви приймаєте наші </string>
+    <string name="terms_privacy_terms_link">Умови обслуговування</string>
     <string name="terms_privacy_and">та</string>
+    <string name="terms_privacy_policy_link">Політику конфіденційності</string>
+    <string name="terms_of_service">Умови обслуговування</string>
     <string name="privacy_policy">Політика конфіденційності</string>
     <string name="keyboard_done_action">Готово</string>
     <string name="or_divider">або</string>

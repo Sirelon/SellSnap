@@ -23,9 +23,12 @@
     <string name="generate_ad_guest_connect_hint">Teraz jesteś w trybie gościa — połącz OLX w dowolnym momencie w Profilu, by publikować jednym dotknięciem.</string>
     <string name="generate_ad_reconnect_hint">Twoja sesja OLX wygasła. Nadal możesz tworzyć ogłoszenia — połącz konto ponownie, by je publikować.</string>
     <string name="continue_with_olx">Kontynuuj z OLX</string>
-    <string name="terms_privacy_prefix">Kontynuując, akceptujesz: </string>
-    <string name="terms_of_service">Regulamin</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
+    <string name="terms_privacy_prefix">Kontynuując, akceptujesz </string>
+    <string name="terms_privacy_terms_link">Regulamin</string>
     <string name="terms_privacy_and">i</string>
+    <string name="terms_privacy_policy_link">Politykę prywatności</string>
+    <string name="terms_of_service">Regulamin</string>
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="keyboard_done_action">Gotowe</string>
     <string name="or_divider">lub</string>

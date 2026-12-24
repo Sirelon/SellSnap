@@ -23,9 +23,12 @@
     <string name="generate_ad_guest_connect_hint">Разглеждаш като гост — свържи OLX по всяко време от Профила, за да публикуваш с едно докосване.</string>
     <string name="generate_ad_reconnect_hint">Сесията ти в OLX е изтекла. Пак можеш да създаваш обяви — свържи OLX отново, за да ги публикуваш.</string>
     <string name="continue_with_olx">Продължи с OLX</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
     <string name="terms_privacy_prefix">С продължаването приемаш нашите </string>
-    <string name="terms_of_service">Условия за ползване</string>
+    <string name="terms_privacy_terms_link">Условия за ползване</string>
     <string name="terms_privacy_and">и</string>
+    <string name="terms_privacy_policy_link">Политика за поверителност</string>
+    <string name="terms_of_service">Условия за ползване</string>
     <string name="privacy_policy">Политика за поверителност</string>
     <string name="keyboard_done_action">Готово</string>
     <string name="or_divider">или</string>

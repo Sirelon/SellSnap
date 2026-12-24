@@ -23,9 +23,12 @@
     <string name="generate_ad_guest_connect_hint">Acum ești în modul oaspete — conectează OLX oricând din Profil, ca să publici dintr-o atingere.</string>
     <string name="generate_ad_reconnect_hint">Autentificarea ta în OLX a expirat. Poți crea în continuare anunțuri — reconectează-te pentru a le publica.</string>
     <string name="continue_with_olx">Continuă cu OLX</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
     <string name="terms_privacy_prefix">Continuând, ești de acord cu </string>
-    <string name="terms_of_service">Termenii de serviciu</string>
+    <string name="terms_privacy_terms_link">Termenii de serviciu</string>
     <string name="terms_privacy_and">și</string>
+    <string name="terms_privacy_policy_link">Politica de confidențialitate</string>
+    <string name="terms_of_service">Termenii de serviciu</string>
     <string name="privacy_policy">Politica de confidențialitate</string>
     <string name="keyboard_done_action">Gata</string>
     <string name="or_divider">sau</string>

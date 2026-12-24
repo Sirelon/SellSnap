@@ -23,9 +23,12 @@
     <string name="generate_ad_guest_connect_hint">Está agora no modo convidado — ligue a sua conta OLX a qualquer momento em Perfil para publicar num toque.</string>
     <string name="generate_ad_reconnect_hint">A sua sessão no OLX expirou. Pode continuar a criar anúncios — ligue novamente a conta para os publicar.</string>
     <string name="continue_with_olx">Continuar com o OLX</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
     <string name="terms_privacy_prefix">Ao continuar, aceita os nossos </string>
+    <string name="terms_privacy_terms_link">Termos de Serviço</string>
+    <string name="terms_privacy_and">e a</string>
+    <string name="terms_privacy_policy_link">Política de Privacidade</string>
     <string name="terms_of_service">Termos de Serviço</string>
-    <string name="terms_privacy_and">e</string>
     <string name="privacy_policy">Política de Privacidade</string>
     <string name="keyboard_done_action">Concluído</string>
     <string name="or_divider">ou</string>
