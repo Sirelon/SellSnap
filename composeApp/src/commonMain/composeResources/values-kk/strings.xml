@@ -41,7 +41,7 @@
     <string name="onboarding_step2_title">Мәтінді AI жазады ✍️</string>
     <string name="onboarding_step2_subtitle">Тақырып, сипаттама және әділ баға — кофең суымай дайын болады.</string>
     <string name="onboarding_step3_title">Бір түртіп жариялау 🚀</string>
-    <string name="onboarding_step3_subtitle">Бір түртсең — OLX-те тірісің. Сатып алушылар затыңды тапты.</string>
+    <string name="onboarding_step3_subtitle">Бір түртсең — хабарландырың OLX-те. Сатып алушылар затыңды тапты.</string>
 
     <!-- Generate Ad Screen -->
     <string name="turn_stuff_into_olx_listings">Сатқың келетін нәрсе бар ма? Суретке түсір — хабарландыруды біз жасаймыз.</string>
@@ -318,7 +318,7 @@
     <string name="improve_sheet_regenerate">Фотолардан қайта жасау</string>
 
     <!-- Publish Success Screen -->
-    <string name="publish_success_title">Тірісің! 🎉</string>
+    <string name="publish_success_title">Жарияланды! 🎉</string>
     <string name="publish_success_subtitle">Хабарландырың OLX-те жарияланды. Алғашқы қараулар 10–15 минут ішінде келеді.</string>
     <string name="publish_success_subtitle_new">Модерацияға жіберілді — тез тексерілгеннен кейін жарияланады.</string>
     <string name="publish_success_subtitle_limited">Хабарландыру дайын! Оны белсендіру үшін OLX пакеті қажет.</string>

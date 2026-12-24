@@ -53,7 +53,7 @@ captions in `store/copy/copy.json`. Then:
 - Domain is marketplace/classifieds (OLX). Before translating a term, grep the locale file for how similar existing strings translate it and stay consistent.
 - Brand and product names (SellSnap, OLX, TestFlight, …) stay in Latin script, untranslated.
 - **Kazakh:** "хабарландыру" is a listing ("Менің хабарландыруларым" = My ads); a push notification is "хабарлама".
-- **Ukrainian:** no broadcast/TV vocabulary. "Go live" / "live" means publishing a listing — use wording like "опублікувати", never "ефір" / "в ефірі".
+- **"Live" is never translated literally, in any language.** "Go live" / "You're live" means the listing is published: use the locale's word for "published" (uk "Опубліковано!", kk "Жарияланды!", bg "Публикувано!"). Never broadcast or "alive" wording: "ефір", "на живо", "na żywo", "тірісің".
 - **Register (formal vs informal "you") is fixed per locale.** Every string that addresses the user — imperatives, pronouns, possessives, verb forms — uses the locale's register below. Never mix registers inside a locale, including in new keys.
 
   | Locale | Register | Example |
