@@ -140,7 +140,8 @@
     <string name="notification_channel_updates">Актуализации от SellSnap</string>
 
     <!-- My OLX Ads -->
-    <string name="nav_my_ads">Моите обяви</string>
+    <string name="nav_new_listing">Нова обява</string>
+    <string name="nav_my_ads">Обяви</string>
     <string name="my_ads_screen_title">Моите OLX обяви</string>
     <string name="my_ads_screen_subtitle">Всичките ти OLX обяви на едно място.</string>
     <string name="my_ads_empty_title">Все още няма OLX обяви</string>
