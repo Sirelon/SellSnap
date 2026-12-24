@@ -7,6 +7,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
@@ -1074,12 +1075,14 @@ internal enum class SellerRootTab(
 
 /**
  * A tab gets a fifth of the window, about 65 dp on a narrow phone, and "Налаштування" needs 88 dp at
- * the normal size: a longer label shrinks before it is cut.
+ * the normal size: a longer label shrinks before it is cut. The width cap does the same in the 80 dp
+ * navigation rail, which does not limit its labels.
  */
 @Composable
 internal fun RootTabLabel(tab: SellerRootTab) {
     Text(
         text = stringResource(tab.label),
+        modifier = Modifier.widthIn(max = 72.dp),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         autoSize = TextAutoSize.StepBased(
