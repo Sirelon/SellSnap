@@ -73,3 +73,4 @@ reflect the app's actual experience; no store-performance, price or Play-program
   into its draft, Play with `play --apply`. The images are not in git; on the owner's Mac they are in
   `.claude/worktrees/store-screenshots/store/assets/`. Upload from there, or regenerate when a scene's
   screen has changed since, then set this line back to "nothing".
+  The kk `published` slots (phone, tablet) show the old title "Тірісің!": redo them once #391 is merged.
