@@ -67,7 +67,7 @@ TRY IT WITHOUT AN ACCOUNT
 No OLX account? Use guest mode: build the ad, then copy the title, description, and price and paste them into OLX yourself. Connect OLX later to publish in one tap.
 
 YOUR DATA, YOUR CALL
-Analytics are off by default and never include your photos or listing content. You can delete your local data anytime — straight from Profile.
+Analytics are off by default and never include your photos or listing content. You can delete your local data anytime — straight from Settings.
 
 From snap to live on OLX in about a minute. Download SellSnap and turn your clutter into cash.
 
@@ -122,7 +122,7 @@ SellSnap підтримує OLX в Україні, Польщі, Румунії,
 Немає акаунта OLX? Скористайтеся гостьовим режимом: створіть оголошення, скопіюйте назву, опис і ціну та вставте їх на OLX самостійно. Підключіть OLX пізніше, щоб публікувати одним тапом.
 
 ВАШІ ДАНІ — ВАШЕ РІШЕННЯ
-Аналітика вимкнена за замовчуванням і ніколи не включає ваші фото чи текст оголошень. Локальні дані можна видалити будь-коли — просто у профілі.
+Аналітика вимкнена за замовчуванням і ніколи не включає ваші фото чи текст оголошень. Локальні дані можна видалити будь-коли — просто в налаштуваннях.
 
 Від фото до опублікованого оголошення на OLX — близько хвилини. Завантажуйте SellSnap і перетворюйте зайві речі на гроші.
 
@@ -177,7 +177,7 @@ WYPRÓBUJ BEZ KONTA
 Nie masz konta OLX? Skorzystaj z trybu gościa: przygotuj ogłoszenie, skopiuj tytuł, opis i cenę i wklej je na OLX samodzielnie. Połącz konto OLX później, aby publikować jednym dotknięciem.
 
 TWOJE DANE — TWOJA DECYZJA
-Analityka jest domyślnie wyłączona i nigdy nie obejmuje Twoich zdjęć ani treści ogłoszeń. Dane lokalne możesz usunąć w każdej chwili — prosto z profilu.
+Analityka jest domyślnie wyłączona i nigdy nie obejmuje Twoich zdjęć ani treści ogłoszeń. Dane lokalne możesz usunąć w każdej chwili — prosto z ustawień.
 
 Od zdjęcia do ogłoszenia na OLX w około minutę. Pobierz SellSnap i zamień nieużywane rzeczy w gotówkę.
 
@@ -229,10 +229,10 @@ FUNCȚIONEAZĂ ACOLO UNDE VINZI
 SellSnap funcționează cu OLX în România, Ucraina, Polonia, Bulgaria, Portugalia și Kazahstan. Alege țara, iar anunțurile sunt generate în limba potrivită și în moneda locală.
 
 ÎNCEARCĂ FĂRĂ CONT
-Nu ai cont OLX? Folosește modul de oaspete: creează anunțul, copiază titlul, descrierea și prețul și lipește-le singur pe OLX. Conectează OLX mai târziu ca să publici dintr-o atingere.
+Nu ai cont OLX? Folosește modul de oaspete: creează anunțul, copiază titlul, descrierea și prețul și lipește-le chiar tu pe OLX. Conectează OLX mai târziu ca să publici dintr-o atingere.
 
 DATELE TALE, DECIZIA TA
-Trimiterea datelor de utilizare este dezactivată implicit și nu include niciodată pozele sau textul anunțurilor tale. Poți șterge datele locale oricând — direct din profil.
+Trimiterea datelor de utilizare este dezactivată implicit și nu include niciodată pozele sau textul anunțurilor tale. Poți șterge datele locale oricând — direct din setări.
 
 De la poză la anunț publicat pe OLX în aproximativ un minut. Descarcă SellSnap și transformă lucrurile nefolosite în bani.
 
@@ -287,7 +287,7 @@ SellSnap поддържа OLX в България, Украйна, Полша, �
 Нямаш акаунт в OLX? Продължи като гост: създай обявата, копирай заглавието, описанието и цената и ги постави ръчно в OLX. Свържи OLX по-късно, за да публикуваш с едно докосване.
 
 ТВОИТЕ ДАННИ — ТВОЕТО РЕШЕНИЕ
-Аналитиката е изключена по подразбиране и никога не включва снимките или текста на обявите ти. Можеш да изтриеш локалните данни по всяко време — направо от профила.
+Аналитиката е изключена по подразбиране и никога не включва снимките или текста на обявите ти. Можеш да изтриеш локалните данни по всяко време — направо от настройките.
 
 От снимка до публикувана обява в OLX за около минута. Изтегли SellSnap и превърни ненужните вещи в пари.
 
@@ -342,7 +342,7 @@ EXPERIMENTE SEM CONTA
 Não tem conta OLX? Use o modo convidado: crie o anúncio, copie o título, a descrição e o preço e cole-os no OLX. Ligue a conta OLX mais tarde para publicar com um toque.
 
 OS SEUS DADOS, A SUA DECISÃO
-As estatísticas de utilização estão desativadas por predefinição e nunca incluem as suas fotos nem o texto dos anúncios. Pode apagar os dados locais a qualquer momento — diretamente no perfil.
+As estatísticas de utilização estão desativadas por predefinição e nunca incluem as suas fotos nem o texto dos anúncios. Pode apagar os dados locais a qualquer momento — diretamente nas definições.
 
 Da foto ao anúncio publicado no OLX em cerca de um minuto. Descarregue o SellSnap e transforme o que não usa em dinheiro.
 
@@ -395,7 +395,7 @@ SellSnap Қазақстан, Украина, Польша, Румыния, Бо�
 OLX аккаунтың жоқ па? Қонақ режимін пайдалан: хабарландыруды жасап, атауын, сипаттамасын және бағасын көшіріп, OLX-ке өзің қой. Бір түртумен жариялау үшін OLX-ті кейін қос.
 
 ДЕРЕКТЕРІҢ — ӨЗ ШЕШІМІҢ
-Аналитика әдепкі бойынша өшірулі және ешқашан фотоларың мен хабарландыру мәтінін қамтымайды. Жергілікті деректерді кез келген уақытта профильден жоя аласың.
+Аналитика әдепкі бойынша өшірулі және ешқашан фотоларың мен хабарландыру мәтінін қамтымайды. Жергілікті деректерді кез келген уақытта параметрлерден жоя аласың.
 
 Фотодан OLX-те жарияланған хабарландыруға дейін — шамамен бір минут. SellSnap-ты жүктеп алып, керек емес заттарды ақшаға айналдыр.
 

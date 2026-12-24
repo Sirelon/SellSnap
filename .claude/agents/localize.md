@@ -87,7 +87,9 @@ Each of these reached sellers (full audit of every language, 2026-12-24). Check 
 - **A badge that gives an order.** A badge names a state: "Połączenie wygasło", not "Połącz ponownie", which is the button under it.
 - **An answer in the wrong person.** A button that answers a question speaks as the seller: pt "Sim, vendi", not "Sim, vendeu".
 - **A bottom bar label cut by "…".** Five tabs, one line: use one short word there ("Оголошення", not "Мої оголошення"). The screen title keeps the full form.
-- **System names from memory.** iOS and Android screen names come from Apple's or Google's support page in that language: iOS is "Приватність і безпека" (uk), "Prywatność i ochrona" (pl), "Configurări → Intimitate și securitate" (ro), "Поверителност и сигурност" (bg), "Privacidade e segurança" (pt), "Реттеулер → Құпиялылық және қауіпсіздік" (kk). Say in the report which names you could not confirm.
+- **"Your" that points at the wrong person.** uk "Покупці, знайомтеся з вашими речами" and pt "Compradores, conheçam os seus artigos" tell buyers to meet the buyers' own things. When a line turns to somebody else, "your" turns with it.
+- **An instruction that names the wrong screen.** The consent text sent sellers to Profile; the switch and "Delete account data" are in Settings. Open the code of the screen a text names.
+- **System names from memory.** iOS and Android screen names come from Apple's or Google's support page in that language: iOS is "Приватність і безпека" (uk), "Prywatność i ochrona" (pl), "Configurări → Intimitate și securitate" (ro), "Поверителност и сигурност" (bg), "Privacidade e segurança" (pt), "Реттеулер → Құпиялылық және қауіпсіздік" (kk). The location choice is "За використання програми" (uk), "Gdy używam aplikacji" (pl), "La utilizarea aplicației" (ro), "Ao usar a aplicação" (pt). Say in the report which names you could not confirm.
 
 ## Glossary
 
@@ -119,7 +121,7 @@ Per language:
 - **uk:** "ви" in headlines too. "Правильно", not "вірно". "Ласкаво просимо до". Units take a space: "5 с".
 - **pl:** "na OLX", never "w OLX". "Swój" refers to the subject of the sentence.
 - **ro:** "încă" goes first: "Încă nu ai ciorne", not "Nicio ciornă încă". "A susține" and "a accepta" are not "to support". Avoid "ca c…" ("ca cumpărătorii").
-- **bg:** the app speaks as "ние": "Не успяхме", not "Не можах". The owner of a listing takes "на": "Обяви на %1$s".
+- **bg:** "watching" in the statistics is "Следят я", not "Наблюдаващи" (observers). "Изглади" is what an iron does: "Доработи". The app speaks as "ние": "Не успяхме", not "Не можах". The owner of a listing takes "на": "Обяви на %1$s".
 - **pt:** Portugal, not Brazil: "Percebi", not "Entendi"; no explicit "você"; quotes are « ». "Ligar" alone means to phone or switch on, so it always takes "a conta". "O OLX".
 - **kk:** "сен" on every surface. The possessive is "хабарландыруың", not "хабарландырың". OLX takes front suffixes: OLX-ке, OLX-те, OLX-сіз. "Әдепкі бойынша", not "үнсіз келісім бойынша". Buttons end in -у ("Таңдау"). A buyer conversation is "чат", not "әңгіме". A push notification is "Push-хабарлама" where it could be taken for a buyer message.
 
