@@ -14,10 +14,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import com.sirelon.sellsnap.generated.resources.Res
-import com.sirelon.sellsnap.generated.resources.or_divider
-import com.sirelon.sellsnap.generated.resources.privacy_policy
-import com.sirelon.sellsnap.generated.resources.terms_of_service
+import com.sirelon.sellsnap.generated.resources.terms_privacy_and
+import com.sirelon.sellsnap.generated.resources.terms_privacy_policy_link
 import com.sirelon.sellsnap.generated.resources.terms_privacy_prefix
+import com.sirelon.sellsnap.generated.resources.terms_privacy_terms_link
 import com.sirelon.sellsnap.designsystem.AppDimens
 import com.sirelon.sellsnap.designsystem.AppTheme
 import org.jetbrains.compose.resources.stringResource
@@ -50,8 +50,8 @@ fun TitleWithSubtitle(title: String, subtitle: String, modifier: Modifier = Modi
 @Composable
 fun TermsAndPrivacy(onTermsClick: () -> Unit, onPrivacyClick: () -> Unit) {
     // Terms and Privacy
-    val termsOfService = stringResource(Res.string.terms_of_service)
-    val privacyPolicy = stringResource(Res.string.privacy_policy)
+    val termsOfService = stringResource(Res.string.terms_privacy_terms_link)
+    val privacyPolicy = stringResource(Res.string.terms_privacy_policy_link)
     val annotatedString = buildAnnotatedString {
         append(stringResource(Res.string.terms_privacy_prefix))
         pushStringAnnotation(tag = "terms", annotation = "terms")
@@ -64,7 +64,7 @@ fun TermsAndPrivacy(onTermsClick: () -> Unit, onPrivacyClick: () -> Unit) {
             append(termsOfService)
         }
         pop()
-        append(" " + stringResource(Res.string.or_divider).replace("or", "and") + " ")
+        append(" " + stringResource(Res.string.terms_privacy_and) + " ")
         pushStringAnnotation(tag = "privacy", annotation = "privacy")
         withStyle(
             style = SpanStyle(

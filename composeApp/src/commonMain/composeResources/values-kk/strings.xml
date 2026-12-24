@@ -1,20 +1,20 @@
 <resources>
     <!-- OLX Country Picker -->
     <string name="olx_country_picker_title">Еліңді таңда</string>
-    <string name="olx_country_picker_subtitle">Сені тиісті OLX аймақтық маркетплейсіне қосамыз</string>
+    <string name="olx_country_picker_subtitle">Сені өз еліңдегі OLX сайтына қосамыз</string>
     <string name="olx_country_picker_select_prompt">Елді таңда</string>
     <string name="olx_country_picker_continue">Жалғастыру</string>
 
     <!-- OnBoarding & Authentication -->
     <string name="welcome_to_sellsnap">Сәлем, SellSnap-қа қош келдің 👋</string>
-    <string name="welcome_subtitle">Фото салдың — хабарландыру дайын. Жазуды AI өзі жасайды.</string>
+    <string name="welcome_subtitle">Фото салдың — хабарландыру дайын. Мәтінін AI өзі жазады.</string>
     <string name="why_connect_olx">OLX аккаунтын неге қосу керек?</string>
-    <string name="benefit_publish">OLX-ке тікелей жариялау — көшіріп-қою жоқ</string>
+    <string name="benefit_publish">OLX-ке тікелей жариялау — көшіріп қоюдың қажеті жоқ</string>
     <string name="benefit_sync">Хабарландыруларың автоматты түрде синхрондалады</string>
     <string name="benefit_manage">Барлық хабарландыру бір жерде</string>
     <string name="continue_as_guest">Аккаунтсыз қолданып көру</string>
     <string name="guest_description">Хабарландыруды жасап, мәтінді көшіруге болады — оны OLX-ке өзің қоюың керек болады.</string>
-    <string name="olx_login_closed_title">OLX-сыз жалғастыру керек пе?</string>
+    <string name="olx_login_closed_title">OLX-сіз жалғастырасың ба?</string>
     <string name="guest_connect_olx_cta">Бір түртіп жариялау үшін OLX-ті қос</string>
     <string name="guest_open_olx">OLX-ті ашу</string>
     <string name="guest_connect_prompt_title">Бір түртіп жариялау</string>
@@ -23,34 +23,38 @@
     <string name="generate_ad_guest_connect_hint">Қазір қонақ режиміндесің — бір түртіп жариялау үшін кез келген уақытта Профильде OLX-ті қос.</string>
     <string name="generate_ad_reconnect_hint">OLX-ке кіру мерзімі аяқталды. Хабарландыру жасай беруге болады — жариялау үшін қайта қос.</string>
     <string name="continue_with_olx">OLX арқылы кіру</string>
-    <string name="terms_privacy_prefix">Жалғастыру арқылы сен біздің </string>
-    <string name="terms_of_service">Қызмет шарттарымен</string>
-    <string name="privacy_policy">Құпиялылық саясатымен</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
+    <string name="terms_privacy_prefix">Жалғастырсаң, мына құжаттармен келісесің: </string>
+    <string name="terms_privacy_terms_link">Пайдалану шарттары</string>
+    <string name="terms_privacy_and">және</string>
+    <string name="terms_privacy_policy_link">Құпиялылық саясаты</string>
+    <string name="terms_of_service">Пайдалану шарттары</string>
+    <string name="privacy_policy">Құпиялылық саясаты</string>
     <string name="keyboard_done_action">Дайын</string>
     <string name="or_divider">немесе</string>
 
     <!-- Analytics Consent -->
-    <string name="consent_title">SellSnap-ты жақсартуға көмектесу керек пе?</string>
-    <string name="consent_message">Қателерді түзетіп, SellSnap-ты жақсарта алуымыз үшін анонимді пайдалану аналитикасымен және құлау есептерімен бөліс. Ол үнсіз келісім бойынша өшірулі және ешқашан сенің фотоларыңды немесе хабарландыру мазмұнын қамтымайды — оны кез келген уақытта Профильде өзгерте аласың.</string>
+    <string name="consent_title">SellSnap-ты жақсартуға көмектесесің бе?</string>
+    <string name="consent_message">Қолданбаны пайдалану туралы анонимді деректермен және ақау есептерімен бөліс — қателерді түзетіп, SellSnap-ты жақсартамыз. Бұл әдепкі бойынша өшірулі және фотоларың мен хабарландыруларыңның мазмұнын ешқашан қамтымайды. Кез келген уақытта Профильде өзгерте аласың.</string>
     <string name="consent_allow">Рұқсат ету</string>
     <string name="consent_decline">Қазір емес</string>
 
     <!-- Onboarding Screen Steps -->
     <string name="onboarding_step1_title">Түсіріп ал 📸</string>
-    <string name="onboarding_step1_subtitle">Нұқта, суретке түсір, бітті. Не сатқың келсе де — қалғанын біз жасаймыз.</string>
+    <string name="onboarding_step1_subtitle">Бағытта, түсір, болды. Не сатқың келсе де — қалғанын біз жасаймыз.</string>
     <string name="onboarding_step2_title">Мәтінді AI жазады ✍️</string>
     <string name="onboarding_step2_subtitle">Тақырып, сипаттама және әділ баға — кофең суымай дайын болады.</string>
     <string name="onboarding_step3_title">Бір түртіп жариялау 🚀</string>
-    <string name="onboarding_step3_subtitle">Бір түртсең — хабарландырың OLX-те. Сатып алушылар затыңды тапты.</string>
+    <string name="onboarding_step3_subtitle">Бір түртсең — хабарландыруың OLX-те. Енді оны сатып алушылар көреді.</string>
 
     <!-- Generate Ad Screen -->
     <string name="turn_stuff_into_olx_listings">Сатқың келетін нәрсе бар ма? Суретке түсір — хабарландыруды біз жасаймыз.</string>
-    <string name="snap_photo_ad_desc">Фото түсір. Сөзді AI өзі жасайды.</string>
+    <string name="snap_photo_ad_desc">Фото түсір. Мәтінін AI өзі жазады.</string>
     <string name="sellsnap_title">SellSnap</string>
     <string name="tips_for_better_photos">Фото кеңестері 📷</string>
     <string name="tip_lighting">Жақсы жарық = жақсы нәтиже</string>
     <string name="tip_angles">Бірнеше бұрыштан түсір</string>
-    <string name="tip_defects">Тырнақшаларды жасырма — сатып алушылар адалдықты бағалайды</string>
+    <string name="tip_defects">Сызаттарды жасырма — сатып алушылар адалдықты бағалайды</string>
 
     <!-- Preview Ad Screen -->
     <string name="publish_on_olx">OLX-те жариялау</string>
@@ -58,7 +62,7 @@
     <string name="validation_error_title_too_short">Тақырып 10+ таңбадан тұруы керек</string>
     <string name="validation_error_desc_too_short">Сипаттама 40+ таңбадан тұруы керек</string>
     <string name="validation_error_no_category">Санатты таңда</string>
-    <string name="validation_error_no_location">Орынды қос</string>
+    <string name="validation_error_no_location">Қаланы көрсет</string>
     <string name="min_characters">Кемінде %1$d таңба болуы керек</string>
     <string name="character_count_range">%1$d/%2$d</string>
     <string name="images_carousel_counter">%1$d/%2$d</string>
@@ -84,7 +88,7 @@
     <string name="profile_field_last_login_at">Соңғы кіру</string>
     <string name="profile_screen_title">Профиль</string>
     <string name="settings_screen_title">Параметрлер</string>
-    <string name="settings_notifications_title">Хабарламалар</string>
+    <string name="settings_notifications_title">Push-хабарламалар</string>
     <string name="settings_notifications_on">Қосулы</string>
     <string name="settings_notifications_off">Өшірулі. Қосу үшін түрт.</string>
     <string name="profile_guest_title">Қонақ профилі</string>
@@ -93,35 +97,35 @@
     <string name="profile_country_title">Ел</string>
     <string name="profile_country_subtitle">Хабарландырулар осы OLX нарығы үшін жазылады және бағаланады.</string>
     <string name="profile_location_title">Сату орны</string>
-    <string name="profile_location_subtitle">Келесі хабарландыруларың үшін үнсіз келісім бойынша қолданылады.</string>
+    <string name="profile_location_subtitle">Келесі хабарландыруларыңа әдепкі бойынша осы орын қойылады.</string>
     <string name="profile_theme_title">Тақырып</string>
     <string name="profile_theme_subtitle">SellSnap осы құрылғыда қалай көрінетінін таңда.</string>
     <string name="profile_theme_system">Жүйелік</string>
     <string name="profile_theme_light">Ашық</string>
-    <string name="profile_theme_dark">Күңгірт</string>
+    <string name="profile_theme_dark">Қараңғы</string>
     <string name="profile_logout">Ажырату</string>
     <string name="profile_delete_account_data">SellSnap аккаунт деректерін жою</string>
-    <string name="profile_delete_account_data_title">SellSnap аккаунт деректерін жою керек пе?</string>
-    <string name="profile_delete_account_data_message">Бұл осы құрылғыдан сақталған OLX байланысын, жергілікті профиль кэшін, қонақ сессиясын, сату орнын, таңдалған елді және жобадағы фотоларды жояды. OLX аккаунтың жойылмайды.</string>
+    <string name="profile_delete_account_data_title">SellSnap аккаунт деректерін жоямыз ба?</string>
+    <string name="profile_delete_account_data_message">Бұл осы құрылғыдан сақталған OLX байланысын, жергілікті профиль кэшін, қонақ сессиясын, сату орнын, таңдалған елді және қараламалардағы фотоларды жояды. OLX аккаунтың жойылмайды.</string>
     <string name="profile_delete_account_data_confirm">Деректерді жою</string>
-    <string name="profile_delete_account_data_cancel">Болдырмау</string>
+    <string name="profile_delete_account_data_cancel">Бас тарту</string>
     <string name="profile_privacy_data_title">Құпиялылық және деректер</string>
     <string name="profile_analytics_consent_title">Пайдалану аналитикасымен бөлісу</string>
     <string name="profile_analytics_consent_subtitle">SellSnap-ты жақсартуға көмектесетін анонимді пайдалану деректері. Оны кез келген уақытта өзгертуге болады.</string>
     <string name="profile_contact_data_request">Деректерің туралы бізге хабарласу</string>
-    <string name="profile_not_provided">Орнатылмаған</string>
+    <string name="profile_not_provided">Көрсетілмеген</string>
     <string name="profile_value_yes">Иә</string>
     <string name="profile_value_no">Жоқ</string>
 
     <!-- What's New -->
     <string name="settings_version_history">Нұсқалар тарихы</string>
-    <string name="whats_new_screen_title">Не жаңалық</string>
+    <string name="whats_new_screen_title">Жаңалықтар</string>
     <string name="whats_new_dialog_title">%1$s нұсқасындағы жаңалықтар</string>
     <string name="whats_new_got_it">Түсінікті</string>
     <string name="whats_new_view_all">Барлық жаңартуларды көру</string>
     <string name="whats_new_installed_badge">Орнатылған</string>
     <string name="whats_new_empty_title">Әзірге ештеңе жоқ</string>
-    <string name="whats_new_empty_description">Шығарылым жазбалары үшін кейінірек қайта тексер.</string>
+    <string name="whats_new_empty_description">Кейінірек кіріп көр — жаңартулар туралы осында жазамыз.</string>
 
     <!-- Announcements -->
     <string name="announcement_ok">ОК</string>
@@ -132,11 +136,11 @@
     <!-- Notifications -->
     <string name="notifications_prompt_title">SellSnap-тан маңызды жаңалықтарды біліп отыр</string>
     <string name="notifications_prompt_message">Біз саған тек маңызды кезде ғана жазамыз, мысалы, орнату керек жаңарту шыққанда.</string>
-    <string name="notifications_prompt_enable">Хабарламаларды қосу</string>
+    <string name="notifications_prompt_enable">Push-хабарламаларды қосу</string>
     <string name="notification_channel_updates">SellSnap жаңартулары</string>
 
     <!-- My OLX Ads -->
-    <string name="nav_my_ads">Менің хабарландыруларым</string>
+    <string name="nav_my_ads">Хабарландыруларым</string>
     <string name="my_ads_screen_title">Менің OLX хабарландыруларым</string>
     <string name="my_ads_screen_subtitle">OLX хабарландыруларың, бәрі бір жерде.</string>
     <string name="my_ads_empty_title">Әзірге OLX хабарландыруы жоқ</string>
@@ -151,7 +155,7 @@
     <string name="my_ads_price_not_set">Баға қойылмаған</string>
     <string name="my_ads_load_failed">OLX хабарландыруларын жүктеу мүмкін болмады.</string>
     <string name="my_ads_status_active">Белсенді</string>
-    <string name="my_ads_status_under_review">Қарастырылуда</string>
+    <string name="my_ads_status_under_review">Тексерілуде</string>
     <string name="my_ads_status_needs_payment">Төлем қажет</string>
     <string name="my_ads_status_needs_confirmation">Растау қажет</string>
     <string name="my_ads_status_rejected">Қабылданбады</string>
@@ -160,7 +164,7 @@
 
     <!-- Navigation -->
     <string name="back">Артқа</string>
-    <string name="action_undo">Болдырмау</string>
+    <string name="action_undo">Қайтару</string>
 
     <!-- Capacity Result Screen -->
     <string name="retry">Қайталап көру</string>
@@ -179,31 +183,31 @@
     <string name="next">Келесі</string>
 
     <!-- Drafts -->
-    <string name="drafts_title">Жобалар</string>
-    <string name="drafts_copy_hint">Көшіру үшін «Тақырып», «Сипаттама» немесе «Баға» дегенді бас.</string>
+    <string name="drafts_title">Қараламалар</string>
+    <string name="drafts_copy_hint">Көшіру үшін «Тақырып», «Сипаттама» немесе «Баға» дегенді түрт.</string>
     <string name="drafts_see_all">Барлығын көру</string>
-    <string name="drafts_empty">Әзірге жоба жоқ.</string>
-    <string name="drafts_remove_cd">Жобаны жою</string>
-    <string name="drafts_removed">Жоба жойылды</string>
+    <string name="drafts_empty">Әзірге қаралама жоқ.</string>
+    <string name="drafts_remove_cd">Қараламаны жою</string>
+    <string name="drafts_removed">Қаралама жойылды</string>
 
     <!-- AI Processing -->
     <string name="ai_creating_ad_title">Хабарландыруың дайындалуда</string>
     <string name="ai_analyzing_photo">Фотоларыңды зерттеп, тамаша тақырып, сипаттама және баға жазып жатырмыз…</string>
     <string name="ai_step_uploading_photos">Фотолар жүктелуде</string>
-    <string name="ai_step_analyzing_image">Фотоларыңды қарастырып жатырмыз</string>
+    <string name="ai_step_analyzing_image">Фотоларыңды қарап жатырмыз</string>
     <string name="ai_step_preparing_guest_ad">Біріктіріп жатырмыз</string>
     <string name="ai_step_generating_title">Тақырып жазылуда</string>
     <string name="ai_step_writing_description">Сипаттама жазылуда</string>
     <string name="ai_step_calculating_price">Әділ баға анықталуда</string>
-    <string name="ai_processing_status_in_progress">Жұмыс жасалуда…</string>
+    <string name="ai_processing_status_in_progress">Орындалуда…</string>
     <string name="ai_processing_status_done">Дайын ✓</string>
-    <string name="ai_processing_tip_connect_olx_faster">Кеңес: OLX-ті қос — келесі хабарландырың 5 есе жылдам жарияланады.</string>
+    <string name="ai_processing_tip_connect_olx_faster">Кеңес: OLX-ті қос — келесі хабарландыруың 5 есе жылдам жарияланады.</string>
     <string name="ai_processing_tip_good_lighting">Кеңес: жақсы жарық = AI нәтижесі жақсырақ болады.</string>
-    <string name="ai_processing_tip_capture_details">Кеңес: бөлшектер мен тозу іздерінің жақын суреттері жақсы мәтін жазуға көмектеседі.</string>
+    <string name="ai_processing_tip_capture_details">Кеңес: бөлшектері мен тозған жерлерін жақыннан түсір — мәтін жақсырақ шығады.</string>
     <string name="ai_processing_tip_keep_background_clean">Кеңес: таза фон затыңды ерекшелендіреді.</string>
-    <string name="ai_processing_tip_first_photo_matters">Кеңес: бірінші фото — сатудың 80% -і. Ең жақсысын қой 📸</string>
+    <string name="ai_processing_tip_first_photo_matters">Кеңес: бірінші фото — сатудың 80%-ы. Ең жақсысын қой 📸</string>
     <string name="ai_processing_tip_reply_fast">Кеңес: бір сағат ішінде жауап бер — сатып алушы сенікі болады.</string>
-    <string name="ai_processing_tip_honesty_sells">Кеңес: тырнақшаларды көрсет — сатып алушылар адалдықты бағалайды.</string>
+    <string name="ai_processing_tip_honesty_sells">Кеңес: сызаттарды көрсет — сатып алушылар адалдықты бағалайды.</string>
     <string name="ai_processing_tip_evening_post">Кеңес: кешкісін жарияла — сатып алушылар OLX-ті сол кезде шолады.</string>
     <string name="ai_processing_tip_include_accessories">Кеңес: қорапты немесе зарядтағышты суретке қос — зат қымбатырақ көрінеді.</string>
     <string name="ai_processing_tip_scale_reference">Кеңес: кадрға тиын сал — сатып алушылар өлшемді бірден түсінеді.</string>
@@ -212,13 +216,13 @@
 
     <!-- Permission Dialogs -->
     <string name="camera_rationale_title">Камераны пайдалануға рұқсат ете аласың ба?</string>
-    <string name="camera_rationale_message">OLX хабарландырулары үшін заттарыңның фотосын түсіру керек. Жалғастыру үшін рұқсат бер.</string>
+    <string name="camera_rationale_message">Камера OLX хабарландыруларына заттарыңды суретке түсіру үшін керек. Жалғастыру үшін рұқсат бер.</string>
     <string name="camera_settings_title">Параметрлерден камераны қос</string>
-    <string name="camera_settings_message_ios">Камера бұғатталған. Параметрлер → Құпиялылық → Камераға өт және SellSnap-ты қос.</string>
+    <string name="camera_settings_message_ios">Камера бұғатталған. «Параметрлерді ашу» түймесін басып, «Камера» дегенді қос.</string>
     <string name="camera_settings_message_android">Камера бұғатталған. Қолданба параметрлерін ашып, SellSnap үшін қос.</string>
     <string name="not_now">Кейінірек</string>
     <string name="open_settings">Параметрлерді ашу</string>
-    <string name="cancel">Болдырмау</string>
+    <string name="cancel">Бас тарту</string>
 
     <!-- Attributes -->
     <string name="attr_select_placeholder">Біреуін таңда…</string>
@@ -227,18 +231,18 @@
     <string name="error_attr_must_be_numeric">Тек сандар ғана</string>
     <string name="error_attr_below_minimum">Минимум: %1$s</string>
     <string name="error_attr_above_maximum">Максимум: %1$s</string>
-    <string name="error_attr_invalid_selection">Бұл нұсқа жұмыс істемейді</string>
+    <string name="error_attr_invalid_selection">Бұл нұсқа сәйкес келмейді</string>
     <string name="error_attr_multiple_values_not_allowed">Тек біреуін таңда</string>
 
     <!-- Preview Ad Screen -->
     <string name="publish_confirm_title">Жариялауға дайынсың ба?</string>
-    <string name="publish_confirm_subtitle">Хабарландырың 1–2 минут ішінде OLX-те пайда болады.</string>
+    <string name="publish_confirm_subtitle">Хабарландыруың 1–2 минут ішінде OLX-те пайда болады.</string>
     <string name="publish_confirm_yes">Иә, жариялау</string>
     <string name="publish_confirm_back">Күте тұр, өңдейін</string>
     <string name="publish_confirm_photo_removed">Фото жойылды</string>
-    <string name="publish_confirm_undo_remove_photo">Болдырмау</string>
-    <string name="preview_back_info_title">Бұл хабарландыруды жабу керек пе?</string>
-    <string name="preview_back_info_message">Жариялағанша ол өзгерістеріңмен бірге Жобаларда сақталады.</string>
+    <string name="publish_confirm_undo_remove_photo">Қайтару</string>
+    <string name="preview_back_info_title">Хабарландыруды жабамыз ба?</string>
+    <string name="preview_back_info_message">Жариялағанша ол өзгерістеріңмен бірге Қараламаларда сақталады.</string>
     <string name="preview_back_info_stay">Өңдеуді жалғастыру</string>
     <string name="preview_back_info_leave">Жабу</string>
     <string name="publishing">Жариялануда…</string>
@@ -250,33 +254,33 @@
     <string name="ad_your_price">Бағаң</string>
     <string name="ad_price_ai_estimated_range">AI ұсынысы: %1$s – %2$s</string>
     <string name="ad_category_label">Санат</string>
-    <string name="ad_location_label">Орын</string>
-    <string name="location_detecting">Орның анықталуда…</string>
-    <string name="location_not_available">Қалаңды таңдау үшін бас</string>
-    <string name="location_rationale_title">Орныңды білу керек</string>
-    <string name="location_rationale_message">Хабарландырың үшін жақын қаланы ұсыну мақсатында орныңа қысқаша қарауымыз керек.</string>
-    <string name="location_settings_title">Параметрлерден орынды қос</string>
-    <string name="location_settings_message_android">Орын бұғатталған. Қолданба параметрлерін ашып, SellSnap үшін қос.</string>
-    <string name="location_settings_message_ios">Орын бұғатталған. Параметрлерді ашу түймесін басып, Орын → Қолданба пайдаланылғанда дегенді таңда.</string>
-    <string name="location_services_off_title">Телефоныңда орын өшірулі</string>
-    <string name="location_services_off_message_android">Телефон параметрлерінде орынды қос немесе қалаңды іздеп тап.</string>
-    <string name="location_services_off_message_ios">Параметрлер → Құпиялылық және қауіпсіздік ішінде Орын қызметтерін қос немесе қалаңды іздеп тап.</string>
+    <string name="ad_location_label">Орналасқан жері</string>
+    <string name="location_detecting">Геолокацияң анықталуда…</string>
+    <string name="location_not_available">Қалаңды таңдау үшін түрт</string>
+    <string name="location_rationale_title">Геолокацияңа рұқсат керек</string>
+    <string name="location_rationale_message">Хабарландыруыңа ең жақын қаланы ұсыну үшін геолокацияңды білуіміз керек.</string>
+    <string name="location_settings_title">Параметрлерден геолокацияны қос</string>
+    <string name="location_settings_message_android">Геолокация бұғатталған. Қолданба параметрлерін ашып, SellSnap үшін қос.</string>
+    <string name="location_settings_message_ios">Геолокация бұғатталған. «Параметрлерді ашу» түймесін басып, «Геолокация» → «Қолданба пайдаланылғанда» дегенді таңда.</string>
+    <string name="location_services_off_title">Телефоныңда геолокация өшірулі</string>
+    <string name="location_services_off_message_android">Телефон параметрлерінде геолокацияны қос немесе қалаңды іздеп тап.</string>
+    <string name="location_services_off_message_ios">«Реттеулер» → «Құпиялылық және қауіпсіздік» ішінен «Геолокация сервистері» параметрін қос немесе қалаңды іздеп тап.</string>
     <string name="location_picker_title">Қайда сатасың?</string>
-    <string name="location_picker_use_current">Қазіргі орнымды пайдалану</string>
+    <string name="location_picker_use_current">Қазіргі геолокациямды пайдалану</string>
     <string name="location_picker_search_placeholder">Қала іздеу</string>
     <string name="location_picker_no_results">«%1$s» сұрауына сәйкес қала жоқ</string>
     <string name="location_picker_search_failed">Қазір іздей алмадық.</string>
-    <string name="location_picker_geocoder_unavailable">Бұл құрылғыда қала іздеу қолжетімсіз. Орнына ағымдағы орныңды пайдалан.</string>
+    <string name="location_picker_geocoder_unavailable">Бұл құрылғыда қала іздеу қолжетімсіз. Оның орнына қазіргі геолокацияңды пайдалан.</string>
     <string name="location_picker_district_title">Ауданды таңда: %1$s</string>
     <string name="got_it">Түсінікті</string>
 
     <!-- Error Messages -->
-    <string name="error_location_fetch_failed">Орыныңды таба алмадық.</string>
-    <string name="error_publish_missing_category_or_location">Жарияламас бұрын санат пен орынды қос.</string>
-    <string name="error_publish_missing_contact_name">OLX профиліңде аты жоқ. Кіріп, атыңды қос — қайталап көреміз.</string>
+    <string name="error_location_fetch_failed">Геолокацияңды анықтай алмадық.</string>
+    <string name="error_publish_missing_category_or_location">Жарияламас бұрын санат пен қаланы көрсет.</string>
+    <string name="error_publish_missing_contact_name">OLX профиліңде атың көрсетілмеген. Профильге кіріп, атыңды қос — сосын қайталап көреміз.</string>
     <string name="error_category_suggestion_failed">Санатты ұсына алмадық.</string>
     <string name="error_category_not_supported">Біз бұл санатты әлі қолдамаймыз (мысалы, жануарлар, жылжымайтын мүлік, көлік, жұмыс, жалдау). Басқа затты байқап көр.</string>
-    <string name="error_attributes_load_failed">Сипаттамаларды жүктеу мүмкін болмады.</string>
+    <string name="error_attributes_load_failed">Мәліметтерді жүктеу мүмкін болмады.</string>
     <string name="error_user_profile_fetch_failed">Профиліңді жүктеу мүмкін болмады.</string>
     <string name="error_olx_auth_prepare_failed">OLX-ке кіруді бастау мүмкін болмады.</string>
     <string name="error_olx_auth_complete_failed">OLX-ке кіруді аяқтау мүмкін болмады.</string>
@@ -286,12 +290,12 @@
     <string name="error_publish_failed">Жариялау сәтсіз аяқталды. Қайталап көр.</string>
     <string name="error_publish_rejected_by_olx">OLX хабарландыруды қабылдамады: %1$s</string>
     <string name="error_generate_ad_failed">Хабарландыруды жасау мүмкін болмады. Қайталап көресің бе?</string>
-    <string name="error_app_check_failed">Бұл орнатуды тексеру мүмкін болмады. Google Play services қызметін жаңарт немесе SellSnap-ты Google Play-ден орнатып, қайталап көр.</string>
+    <string name="error_app_check_failed">Орнатылған қолданбаны тексеру мүмкін болмады. Google Play қызметтерін жаңарт немесе SellSnap-ты Google Play-ден орнатып, қайталап көр.</string>
     <string name="error_photo_unreadable">Фотодағы затты тани алмадық. Қайта түсіріп көр.</string>
     <string name="error_photo_different_items">Бұл әртүрлі заттар сияқты. Сатылмайтындарын алып таста.</string>
     <string name="error_regenerate_description_failed">Сипаттаманы қайта жасау мүмкін болмады. Қайталап көресің бе?</string>
     <string name="dictate_pill">Дауыспен жазу</string>
-    <string name="dictate_pill_listening">Тыңдап тұр… тоқтату үшін бас</string>
+    <string name="dictate_pill_listening">Тыңдап тұр… тоқтату үшін түрт</string>
     <string name="error_dictation_permission">Дауыспен жазу үшін микрофонға рұқсат бер.</string>
     <string name="error_dictation_failed">Түсінбедім. Қайталап көресің бе?</string>
     <string name="polish_sheet_placeholder">мыс. қысқарақ жаз, тегін жеткізуді ата</string>
@@ -302,13 +306,13 @@
     <!-- SIR-219: the listing preview -->
     <string name="preview_ready_in">%1$s ішінде дайын</string>
     <string name="preview_problems_title">Жариялау алдында</string>
-    <string name="preview_ai_picks_title">AI таңдады · көз салып шық</string>
+    <string name="preview_ai_picks_title">AI таңдады · қарап шық</string>
     <string name="preview_ai_pick_mark">AI таңдауы</string>
     <string name="preview_field_updated">Жаңартылды</string>
     <string name="preview_on_olx_title">OLX-те</string>
     <string name="preview_ai_pill">AI</string>
-    <string name="preview_ai_pick_looks_right">Дұрыс көрінеді</string>
-    <string name="preview_fix_pick">Таңда</string>
+    <string name="preview_ai_pick_looks_right">Дұрыс</string>
+    <string name="preview_fix_pick">Таңдау</string>
     <string name="preview_copy_title">Тақырыпты көшіру</string>
     <string name="preview_copy_description">Сипаттаманы көшіру</string>
     <string name="preview_sheet_done">Дайын</string>
@@ -319,12 +323,13 @@
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Жарияланды! 🎉</string>
-    <string name="publish_success_subtitle">Хабарландырың OLX-те жарияланды. Алғашқы қараулар 10–15 минут ішінде келеді.</string>
-    <string name="publish_success_subtitle_new">Модерацияға жіберілді — тез тексерілгеннен кейін жарияланады.</string>
+    <string name="publish_success_title_sent">Жіберілді! 🎉</string>
+    <string name="publish_success_subtitle">Хабарландыруың OLX-те жарияланды. Алғашқы қаралымдар 10–15 минут ішінде пайда болады.</string>
+    <string name="publish_success_subtitle_new">Хабарландыруың тез тексерілгеннен кейін жарияланады.</string>
     <string name="publish_success_subtitle_limited">Хабарландыру дайын! Оны белсендіру үшін OLX пакеті қажет.</string>
     <string name="publish_success_listing_url_label">Хабарландыру сілтемесі</string>
     <string name="publish_success_status_label">Мәртебе</string>
-    <string name="publish_success_status_new">Қарастырылуда</string>
+    <string name="publish_success_status_new">Тексерілуде</string>
     <string name="publish_success_status_new_caption">Модерациядан кейін жарияланады</string>
     <string name="publish_success_status_limited">Шектеулі</string>
     <string name="publish_success_status_limited_caption">Белсендіру үшін OLX-тен пакет ал</string>
@@ -347,7 +352,7 @@
     <!-- Category Picker Sheet -->
     <string name="category_picker_search_placeholder">Санаттарды іздеу</string>
     <string name="category_picker_all">Барлығы</string>
-    <string name="category_picker_reset">Қалпына келтіру</string>
+    <string name="category_picker_reset">Тазарту</string>
     <string name="category_picker_select">Осыны таңдау</string>
     <string name="category_picker_select_with_name">Таңдау · %1$s</string>
     <string name="category_picker_selected_label">ТАҢДАЛДЫ</string>
@@ -362,66 +367,66 @@
     <string name="profile_active_account_details_title">Белсенді аккаунт деректері</string>
     <string name="profile_add_account_confirm_title">OLX аккаунтын қосу</string>
     <string name="profile_add_account_confirm_subtitle">%1$s сайтында аккаунт қосасың. Басқа аккаунттарың қосылған күйінде қалады — олардан шығудың қажеті жоқ.</string>
-    <string name="profile_add_account_confirm_note">Кіру OLX-тің өз бетінде орындалады — SellSnap құпия сөзіңді ешқашан көрмейді.</string>
+    <string name="profile_add_account_confirm_note">OLX-ке оның өз сайтында кіресің — SellSnap құпия сөзіңді ешқашан көрмейді.</string>
     <string name="profile_add_account_confirm_continue">OLX-ке өту</string>
     <string name="profile_add_account_confirm_cancel">Бас тарту</string>
-    <string name="profile_add_account_duplicate_message">Сен қазірдің өзінде %1$s ретінде қосылғансың. Басқа аккаунт қосу үшін алдымен одан OLX-те шығып, қайта көр.</string>
+    <string name="profile_add_account_duplicate_message">Бұл аккаунт бұрыннан қосылған: %1$s. Басқа аккаунт қосу үшін алдымен OLX-те осы аккаунттан шығып, қайталап көр.</string>
     <string name="profile_auth_failed_title">Аккаунтты қосу мүмкін болмады</string>
-    <string name="profile_auth_failed_message">OLX бірнеше рет сәтсіз әрекеттен кейін кіруді уақытша бөгейді — қайта көрер алдында OLX-тегі деректеріңді тексер.</string>
+    <string name="profile_auth_failed_message">OLX бірнеше сәтсіз әрекеттен кейін кіруді уақытша бұғаттайды — қайталап көрмес бұрын OLX-тегі деректеріңді тексер.</string>
     <string name="profile_auth_failed_retry_countdown">%1$d секундтан кейін қайталау</string>
     <string name="profile_auth_failed_retry">Қайталау</string>
     <string name="profile_auth_failed_dismiss">Қазір емес</string>
-    <string name="profile_auth_failed_recovery_title">OLX-тегі қолжетімділігіңді тексер</string>
-    <string name="profile_auth_failed_recovery_message">Бұл қатарынан екінші сәтсіз әрекет. Қайта кіруге тырысу OLX тарапынан уақытша бөгеу қаупін тудырады — қолжетімділігіңді OLX-тің өзінде қалпына келтір.</string>
-    <string name="profile_auth_failed_recovery_action">OLX-те қолжетімділікті қалпына келтіру</string>
+    <string name="profile_auth_failed_recovery_title">OLX-ке кіре алатыныңды тексер</string>
+    <string name="profile_auth_failed_recovery_message">Бұл қатарынан екінші сәтсіз әрекет. Тағы кіріп көрсең, OLX уақытша бұғаттауы мүмкін — аккаунтқа кіруді OLX-тің өз сайтында қалпына келтір.</string>
+    <string name="profile_auth_failed_recovery_action">OLX-ке кіруді қалпына келтіру</string>
     <string name="profile_disconnect_confirm_title">%1$s ажыратылсын ба?</string>
-    <string name="profile_disconnect_confirm_message">SellSnap бұл аккаунттың осы құрылғыдағы қолжетімділігін ұмытады. OLX-те бұрын жарияланған хабарландырулар өз күйінде қалады — бұл OLX аккаунтыңды жаппайды және жоймайды.</string>
+    <string name="profile_disconnect_confirm_message">SellSnap осы құрылғыда бұл аккаунтқа енді кіре алмайды. OLX-те жарияланған хабарландыруларың сол күйінде қалады. OLX аккаунтың жабылмайды және жойылмайды.</string>
     <string name="profile_disconnect_confirm_olx_link">OLX-тегі қосылған қолданбаларды басқару</string>
     <string name="profile_disconnect_confirm_action">Ажырату</string>
     <string name="profile_disconnect_confirm_cancel">Бас тарту</string>
-    <string name="profile_reconnect_account_action">%1$s-ті қайта қосу</string>
-    <string name="publish_target_account_label">Жарияланатын аккаунт</string>
-    <string name="publish_target_account_fallback_name">Сенің OLX аккаунтың</string>
+    <string name="profile_reconnect_account_action">Қайта қосу: %1$s</string>
+    <string name="publish_target_account_label">Жариялау аккаунты</string>
+    <string name="publish_target_account_fallback_name">OLX аккаунтың</string>
     <string name="publish_target_account_picker_title">Аккаунтты таңдау</string>
     <string name="publish_target_account_picker_subtitle">Жаңа хабарландырулар осында таңдаған аккаунтқа жарияланады.</string>
-    <string name="publish_success_target_account">%1$s аккаунтына жарияланды</string>
+    <string name="publish_success_target_account">Аккаунт: %1$s</string>
     <string name="error_publish_account_mismatch">Жариялау кезінде аккаунт өзгерді, сондықтан ешнәрсе жарияланбады. Қайталап көр.</string>
     <string name="error_publish_needs_reconnect">Жариялау алдында %1$s қайта қосылуы керек.</string>
-    <string name="action_reconnect_target_account">%1$s қайта қосу</string>
-    <string name="my_ads_header_subtitle_account">%1$s үшін хабарландырулар.</string>
-    <string name="my_ads_empty_description_account">%1$s үшін әзірге хабарландыру жоқ.</string>
-    <string name="my_ads_account_fallback_name">аккаунтың</string>
+    <string name="action_reconnect_target_account">Қайта қосу: %1$s</string>
+    <string name="my_ads_header_subtitle_account">Аккаунт: %1$s</string>
+    <string name="my_ads_empty_description_account">Аккаунт: %1$s</string>
+    <string name="my_ads_account_fallback_name">OLX аккаунтың</string>
     <string name="my_ads_reconnect_title">Бұл аккаунтты қайта қос</string>
-    <string name="my_ads_reconnect_description">Бұл аккаунттың OLX байланысы аяқталды. Хабарландыруларын көру үшін қайта қос.</string>
-    <string name="my_ads_load_failed_account">%1$s үшін хабарландыруларды жүктеу мүмкін болмады.</string>
+    <string name="my_ads_reconnect_description">Бұл аккаунттың OLX-пен байланысы үзілді. Жалғастыру үшін оны қайта қос.</string>
+    <string name="my_ads_load_failed_account">%1$s: хабарландыруларды жүктеу мүмкін болмады.</string>
 
     <!-- Ad lifecycle -->
     <string name="advert_actions_open_on_olx">OLX-те қарау</string>
     <string name="advert_action_edit">Хабарландыруды өңдеу</string>
     <string name="advert_action_extend">Тағы бір мерзімге ұзарту</string>
     <string name="advert_action_deactivate">Тоқтата тұру</string>
-    <string name="advert_action_reactivate">Қайта қосу</string>
+    <string name="advert_action_reactivate">Қайта жариялау</string>
     <string name="advert_action_delete">OLX-тен жою</string>
-    <string name="advert_action_in_progress">Жұмыс жасалуда…</string>
+    <string name="advert_action_in_progress">Сәл күте тұр…</string>
 
     <!-- Ad lifecycle — states with nothing to act on. Each says what OLX is doing, not what the app can't do. -->
     <string name="advert_state_needs_payment">OLX бұл хабарландыруды сатып алушыларға көрсетпес бұрын төлемді күтіп тұр. Төлемді OLX-те жасай аласың.</string>
     <string name="advert_state_needs_confirmation">OLX бұл хабарландыруды сатып алушылар көрместен бұрын растауыңды сұрайды. Растау үшін оны OLX-те аш.</string>
-    <string name="advert_state_rejected">OLX бұл хабарландыруды қабылдамады және себебін хатпен жазды.</string>
+    <string name="advert_state_rejected">OLX бұл хабарландыруды қабылдамады және себебін email арқылы жіберді.</string>
     <string name="advert_state_unknown">SellSnap бұл хабарландырумен не болып жатқанын анықтай алмайды. Тексеру үшін оны OLX-те аш.</string>
 
     <!-- Ad lifecycle — confirmations. Every one says what happens on OLX. -->
-    <string name="advert_confirm_deactivate_message">Сатып алушылар оны бұдан былай көрмейді. Кез келген уақытта қайта қоса аласың.</string>
+    <string name="advert_confirm_deactivate_message">Сатып алушылар оны бұдан былай көрмейді. Кез келген уақытта қайта жариялай аласың.</string>
     <string name="advert_confirm_delete_title">Хабарландыруды OLX-тен жоямыз ба?</string>
     <string name="advert_confirm_delete_message">OLX-тен мүлдем жоғалады — суреттер, мәтін, бәрі. Бұл кері қайтарылмайды.</string>
     <string name="advert_confirm_delete_message_active">Ол әлі белсенді, сондықтан алдымен тоқтатылады, содан кейін мүлдем жоғалады. Бұл кері қайтарылмайды.</string>
     <string name="advert_confirm_delete_action">Мүлдем жою</string>
     <string name="advert_confirm_extend_title">Хабарландыруды ұзартайық па?</string>
-    <string name="advert_confirm_extend_message">Хабарландыруың мерзімі бітпей тұрып, қосымша уақыт алады.</string>
+    <string name="advert_confirm_extend_message">Хабарландыруыңның мерзімі ұзарады.</string>
     <string name="advert_confirm_extend_action">Ұзарту</string>
-    <string name="advert_confirm_reactivate_title">Хабарландыруды қайта қосайық па?</string>
+    <string name="advert_confirm_reactivate_title">Хабарландыруды қайта жариялаймыз ба?</string>
     <string name="advert_confirm_reactivate_message">Сатып алушылар оны қайта көреді, дәл сол қалпында.</string>
-    <string name="advert_confirm_reactivate_action">Қайта қосу</string>
+    <string name="advert_confirm_reactivate_action">Қайта жариялау</string>
     <string name="advert_confirm_cancel">Бас тарту</string>
 
     <!-- Ad lifecycle — did it sell? OLX requires this answer before it will take a listing down. -->
@@ -432,20 +437,20 @@
     <string name="advert_sold_price_title">Қанша ақшаға сатылды?</string>
     <string name="advert_sold_price_message">Мұны тек өзің көресің. Бұл SellSnap-қа келесі затыңа бағаны дәлірек ұсынуға көмектеседі.</string>
     <string name="advert_sold_price_label">Сатылған бағасы</string>
-    <string name="advert_sold_price_confirm">Сақтап, тоқтата тұр</string>
+    <string name="advert_sold_price_confirm">Сақтап, тоқтата тұру</string>
     <string name="advert_sold_price_skip">Өткізіп жіберу</string>
 
     <!-- Ad lifecycle — results -->
     <string name="advert_action_done_deactivate">OLX-те тоқтатылды.</string>
-    <string name="advert_action_done_reactivate">OLX-те қайта қосылды.</string>
+    <string name="advert_action_done_reactivate">OLX-те қайта жарияланды.</string>
     <string name="advert_action_done_delete">OLX-тен жойылды.</string>
     <string name="advert_action_done_extend">OLX-те ұзартылды.</string>
     <string name="advert_action_done_edit">Өзгерістерің OLX-ке жіберілді.</string>
-    <string name="advert_action_done_edit_moderated">OLX-ке жіберілді. Ол қайта қосылмас бұрын өзгерісті тексеріп жатыр.</string>
+    <string name="advert_action_done_edit_moderated">OLX-ке жіберілді. Өзгеріс тексеріліп жатыр, содан кейін хабарландыру қайта жарияланады.</string>
     <string name="advert_action_failed">OLX бұл сұранысты қабылдамады: %1$s</string>
-    <string name="advert_action_needs_reconnect">Бұл хабарландыруды өзгерту алдында %1$s OLX-те қайта қосылуы керек.</string>
+    <string name="advert_action_needs_reconnect">Бұл хабарландыруды өзгерту үшін алдымен %1$s қайта қосылуы керек.</string>
     <string name="advert_action_failed_generic">OLX-пен байланысып, мұны істей алмадық. Сәл кейін қайталап көр.</string>
-    <string name="advert_delete_partial">Тоқтатылды, бірақ жойылмады. Қайта жоюға тырыс.</string>
+    <string name="advert_delete_partial">Тоқтатылды, бірақ жойылмады. Жоюды қайталап көр.</string>
 
     <!-- Ad lifecycle — expiry -->
     <string name="advert_expiry_expired">Мерзімі өтті — сатып алушылар оны көрмейді</string>
@@ -463,14 +468,14 @@
 
     <!-- Ad lifecycle — statistics -->
     <string name="advert_stats_title">Қалай жүріп жатыр</string>
-    <string name="advert_stats_views">Қараулар</string>
-    <string name="advert_stats_phone_views">Телефонды ашулар</string>
-    <string name="advert_stats_observing">Бақылаушылар</string>
+    <string name="advert_stats_views">Қаралым</string>
+    <string name="advert_stats_phone_views">Нөмірді көргендер</string>
+    <string name="advert_stats_observing">Сақтағандар</string>
     <string name="advert_stats_empty">Жаңа ғана жарияланды — бағалау үшін әлі ерте.</string>
     <string name="advert_stats_failed">OLX-тен сандарды жүктей алмадық.</string>
     <string name="advert_stats_hint_low_views">Оны аз адам табады. Тақырып, санат немесе баға сатып алушылардың іздеуіне сай келмей тұрған сияқты.</string>
-    <string name="advert_stats_hint_no_calls">Қараулар жеткілікті, бірақ ешкім сұрамайды. Әдетте суреттер немесе баға адамдарды тоқтатады.</string>
-    <string name="advert_stats_hint_close">Адамдар қызығып, бақылап жатыр. Баға жақын тұр — сәл түсіру немесе сабыр ету жеткілікті болады.</string>
+    <string name="advert_stats_hint_no_calls">Қаралым жеткілікті, бірақ ешкім сұрамайды. Әдетте бұған фотолар немесе баға себеп болады.</string>
+    <string name="advert_stats_hint_close">Адамдар қызығып жатыр. Баға дұрысқа жақын — сәл түсірсең немесе біраз күтсең, сатылып қалар.</string>
 
     <!-- Ad lifecycle — edit -->
     <string name="advert_edit_title">Хабарландыруды өңдеу</string>
@@ -485,15 +490,15 @@
     <string name="messages_buyer_label">Сатып алушы</string>
     <string name="messages_empty_title">Хабарламалар әзірге жоқ</string>
     <string name="messages_empty_description">Хабарландыруларың туралы әлі ешкім жазған жоқ. Сатып алушылардың хабарламалары осы жерде шығады.</string>
-    <string name="messages_connect_title">Хабарламаларды көру үшін OLX қос</string>
+    <string name="messages_connect_title">Хабарламаларды көру үшін OLX-ті қос</string>
     <string name="messages_connect_description">OLX-тегі хабарландыруларың бойынша сатып алушылардың хабарламалары аккаунтты қосқаннан кейін осы жерде көрінеді.</string>
     <string name="messages_load_failed">Хабарламаларды жүктей алмадық.</string>
     <string name="messages_listing_fallback">Сенің хабарландыруың</string>
     <string name="messages_listing_deleted">Жойылған хабарландыру</string>
     <string name="messages_thread_started">Басталды: %1$s</string>
     <string name="messages_mark_as_read">Оқылды деп белгілеу</string>
-    <string name="messages_select_conversation">Мұнда оқу үшін әңгімені таңда</string>
-    <string name="time_just_now">дәл қазір</string>
+    <string name="messages_select_conversation">Осында оқу үшін чатты таңда</string>
+    <string name="time_just_now">жаңа ғана</string>
     <plurals name="time_minutes_ago">
         <item quantity="one">%1$d мин бұрын</item>
         <item quantity="other">%1$d мин бұрын</item>
@@ -507,13 +512,13 @@
         <item quantity="one">%1$d күн бұрын</item>
         <item quantity="other">%1$d күн бұрын</item>
     </plurals>
-    <string name="conversation_load_failed">Бұл әңгімені жүктей алмадық.</string>
+    <string name="conversation_load_failed">Бұл чатты жүктей алмадық.</string>
     <string name="conversation_reply_on_olx">OLX-те жауап беру</string>
     <string name="conversation_reply_hint">Жауап жаз</string>
     <string name="conversation_send">Жіберу</string>
     <string name="conversation_message_sending">Жіберілуде…</string>
     <string name="conversation_message_not_sent">Жіберілмеді</string>
-    <string name="conversation_suggest_replies">Жауап ұсын</string>
-    <string name="conversation_suggestions_dismiss">Ұсыныстарды жасыр</string>
-    <string name="conversation_scam_warning">Алаяқтық болуы мүмкін. OLX сатылымды сілтеме немесе мессенджердегі бот арқылы растауды ешқашан сұрамайды. Карта деректерін бөліспе.</string>
+    <string name="conversation_suggest_replies">Жауап ұсыну</string>
+    <string name="conversation_suggestions_dismiss">Ұсыныстарды жасыру</string>
+    <string name="conversation_scam_warning">Алаяқтық болуы мүмкін. OLX сатылымды сілтеме немесе мессенджердегі бот арқылы растауды ешқашан сұрамайды. Карта деректерін ешкімге айтпа.</string>
 </resources>

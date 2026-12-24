@@ -23,7 +23,11 @@
     <string name="generate_ad_guest_connect_hint">You're browsing as a guest — connect OLX anytime from Profile to publish in one tap.</string>
     <string name="generate_ad_reconnect_hint">Your OLX login has expired. You can still create listings — reconnect to publish them.</string>
     <string name="continue_with_olx">Continue with OLX</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
     <string name="terms_privacy_prefix">By continuing, you're cool with our </string>
+    <string name="terms_privacy_terms_link">Terms of Service</string>
+    <string name="terms_privacy_and">and</string>
+    <string name="terms_privacy_policy_link">Privacy Policy</string>
     <string name="terms_of_service">Terms of Service</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="keyboard_done_action">Done</string>
@@ -216,7 +220,7 @@
     <string name="camera_rationale_title">Mind if we use the camera?</string>
     <string name="camera_rationale_message">We use it to snap your items for OLX listings. Allow access to keep going.</string>
     <string name="camera_settings_title">Turn on the camera in settings</string>
-    <string name="camera_settings_message_ios">Camera's blocked. Head to Settings → Privacy → Camera and switch SellSnap on.</string>
+    <string name="camera_settings_message_ios">Camera's blocked. Head to Settings → Privacy &amp; Security → Camera and switch SellSnap on.</string>
     <string name="camera_settings_message_android">Camera's blocked. Open app settings and turn it on for SellSnap.</string>
     <string name="not_now">Not now</string>
     <string name="open_settings">Open settings</string>
@@ -321,6 +325,7 @@
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">You're live! 🎉</string>
+    <string name="publish_success_title_sent">Sent to OLX! 🎉</string>
     <string name="publish_success_subtitle">Your listing is up on OLX. First views should roll in within 10–15 minutes.</string>
     <string name="publish_success_subtitle_new">Off to moderation — your listing goes live after a quick review.</string>
     <string name="publish_success_subtitle_limited">Listing's ready! You'll need an OLX package to activate it.</string>
@@ -329,7 +334,7 @@
     <string name="publish_success_status_new">Under review</string>
     <string name="publish_success_status_new_caption">Goes live after moderation</string>
     <string name="publish_success_status_limited">Limited</string>
-    <string name="publish_success_status_limited_caption">Grab a packet on OLX to activate it</string>
+    <string name="publish_success_status_limited_caption">Grab a package on OLX to activate it</string>
     <string name="publish_success_status_unknown">Pending</string>
     <string name="publish_success_status_unknown_caption">Check it out on OLX</string>
     <string name="publish_success_total_time_label">Total time</string>
@@ -394,7 +399,7 @@
     <string name="my_ads_empty_description_account">No listings for %1$s yet.</string>
     <string name="my_ads_account_fallback_name">your account</string>
     <string name="my_ads_reconnect_title">Reconnect this account</string>
-    <string name="my_ads_reconnect_description">This account's OLX connection expired. Reconnect to see its listings.</string>
+    <string name="my_ads_reconnect_description">This account's OLX connection expired. Reconnect to see its listings and messages.</string>
     <string name="my_ads_load_failed_account">Couldn't load ads for %1$s.</string>
 
     <!-- Ad lifecycle -->

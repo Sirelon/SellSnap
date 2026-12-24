@@ -1,37 +1,41 @@
 <resources>
     <!-- OLX Country Picker -->
     <string name="olx_country_picker_title">Избери държавата си</string>
-    <string name="olx_country_picker_subtitle">Ще те свържем с правилния регионален маркетплейс на OLX</string>
+    <string name="olx_country_picker_subtitle">Ще те свържем с OLX за твоята държава</string>
     <string name="olx_country_picker_select_prompt">Избери държава</string>
     <string name="olx_country_picker_continue">Продължи</string>
 
     <!-- OnBoarding & Authentication -->
-    <string name="welcome_to_sellsnap">Хей, добре дошъл в SellSnap 👋</string>
-    <string name="welcome_subtitle">Снимка вътре, обява навън — AI пише вместо теб.</string>
+    <string name="welcome_to_sellsnap">Здравей! Това е SellSnap 👋</string>
+    <string name="welcome_subtitle">От снимка до готова обява — AI пише вместо теб.</string>
     <string name="why_connect_olx">Защо да свържеш OLX акаунта си?</string>
     <string name="benefit_publish">Публикувай директно в OLX — без копиране</string>
     <string name="benefit_sync">Обявите ти се синхронизират сами</string>
     <string name="benefit_manage">Всички обяви на едно място</string>
     <string name="continue_as_guest">Пробвай без акаунт</string>
-    <string name="guest_description">Можеш да създадеш обявата и да копираш текста — просто ще трябва да го поставиш в OLX сам.</string>
-    <string name="olx_login_closed_title">Да продължиш без OLX?</string>
-    <string name="guest_connect_olx_cta">Свържи OLX и публикувай с един допир</string>
+    <string name="guest_description">Можеш да създадеш обявата и да копираш текста — остава само да го поставиш в OLX.</string>
+    <string name="olx_login_closed_title">Да продължим без OLX?</string>
+    <string name="guest_connect_olx_cta">Свържи OLX и публикувай с едно докосване</string>
     <string name="guest_open_olx">Отвори OLX</string>
-    <string name="guest_connect_prompt_title">Публикувай с един допир</string>
-    <string name="guest_connect_prompt_body">Копира 3 обяви. Свържи акаунта си в OLX и SellSnap може да ги публикува вместо теб.</string>
+    <string name="guest_connect_prompt_title">Публикувай с едно докосване</string>
+    <string name="guest_connect_prompt_body">Вече копира 3 обяви. Свържи OLX акаунта си и SellSnap може да ги публикува вместо теб.</string>
     <string name="guest_connect_prompt_connect">Свържи OLX</string>
-    <string name="generate_ad_guest_connect_hint">Сега си в гостови режим — свържи OLX по всяко време в Профила, за да публикуваш с един допир.</string>
-    <string name="generate_ad_reconnect_hint">Входът ти в OLX е изтекъл. Все още можеш да създаваш обяви — свържи отново, за да ги публикуваш.</string>
+    <string name="generate_ad_guest_connect_hint">Разглеждаш като гост — свържи OLX по всяко време от Профила, за да публикуваш с едно докосване.</string>
+    <string name="generate_ad_reconnect_hint">Сесията ти в OLX е изтекла. Пак можеш да създаваш обяви — свържи OLX отново, за да ги публикуваш.</string>
     <string name="continue_with_olx">Продължи с OLX</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
     <string name="terms_privacy_prefix">С продължаването приемаш нашите </string>
+    <string name="terms_privacy_terms_link">Условия за ползване</string>
+    <string name="terms_privacy_and">и</string>
+    <string name="terms_privacy_policy_link">Политика за поверителност</string>
     <string name="terms_of_service">Условия за ползване</string>
     <string name="privacy_policy">Политика за поверителност</string>
     <string name="keyboard_done_action">Готово</string>
     <string name="or_divider">или</string>
 
     <!-- Analytics Consent -->
-    <string name="consent_title">Да помогнеш за подобряването на SellSnap?</string>
-    <string name="consent_message">Сподели анонимна аналитика за използване и доклади за срив, за да можем да отстраняваме грешки и да правим SellSnap по-добър. По подразбиране е изключено и никога не включва твоите снимки или съдържанието на обявите — можеш да го промениш по всяко време в Профила.</string>
+    <string name="consent_title">Ще помогнеш ли да подобрим SellSnap?</string>
+    <string name="consent_message">Споделяй анонимни данни за използването и сривовете, за да отстраняваме грешки и да правим SellSnap по-добър. По подразбиране споделянето е изключено и никога не включва снимките или съдържанието на обявите ти — можеш да промениш това по всяко време в Профила.</string>
     <string name="consent_allow">Разреши</string>
     <string name="consent_decline">Не сега</string>
 
@@ -40,12 +44,12 @@
     <string name="onboarding_step1_subtitle">Насочи, снимай, готово. Каквото искаш да продадеш — ние поемаме оттук.</string>
     <string name="onboarding_step2_title">AI пише вместо теб ✍️</string>
     <string name="onboarding_step2_subtitle">Заглавие, описание и честна цена — готови преди кафето да изстине.</string>
-    <string name="onboarding_step3_title">Публикувай с един допир 🚀</string>
-    <string name="onboarding_step3_subtitle">Един допир и обявата ти е в OLX. Купувачите вече виждат нещата ти.</string>
+    <string name="onboarding_step3_title">Публикувай с едно докосване 🚀</string>
+    <string name="onboarding_step3_subtitle">Едно докосване и обявата ти е в OLX. Купувачите вече виждат нещата ти.</string>
 
     <!-- Generate Ad Screen -->
     <string name="turn_stuff_into_olx_listings">Имаш какво да продадеш? Снимай го. Ние го публикуваме.</string>
-    <string name="snap_photo_ad_desc">Снимай. AI се грижи за думите.</string>
+    <string name="snap_photo_ad_desc">Снимай. AI се грижи за текста.</string>
     <string name="sellsnap_title">SellSnap</string>
     <string name="tips_for_better_photos">Съвети за снимки 📷</string>
     <string name="tip_lighting">Добра светлина = по-добри резултати</string>
@@ -58,7 +62,7 @@
     <string name="validation_error_title_too_short">Заглавието трябва да е поне 10 знака</string>
     <string name="validation_error_desc_too_short">Описанието трябва да е поне 40 знака</string>
     <string name="validation_error_no_category">Избери категория</string>
-    <string name="validation_error_no_location">Добави местоположение</string>
+    <string name="validation_error_no_location">Избери местоположение</string>
     <string name="min_characters">Поне %1$d знака, моля</string>
     <string name="character_count_range">%1$d/%2$d</string>
     <string name="images_carousel_counter">%1$d/%2$d</string>
@@ -87,28 +91,28 @@
     <string name="settings_notifications_title">Известия</string>
     <string name="settings_notifications_on">Включени</string>
     <string name="settings_notifications_off">Изключени. Докосни, за да включиш.</string>
-    <string name="profile_guest_title">Гостови профил</string>
+    <string name="profile_guest_title">Профил на гост</string>
     <string name="profile_guest_description">Свържи OLX, за да публикуваш от SellSnap — данните за акаунта ти ще се появят тук.</string>
     <string name="profile_olx_account">OLX акаунт</string>
     <string name="profile_country_title">Държава</string>
-    <string name="profile_country_subtitle">Обявите се пишат и се оценяват за този пазар на OLX.</string>
-    <string name="profile_location_title">Местоположение за продажба</string>
-    <string name="profile_location_subtitle">Ще го използваме като местоположение по подразбиране за следващите ти обяви.</string>
+    <string name="profile_country_subtitle">Пишем обявите и предлагаме цени за този пазар на OLX.</string>
+    <string name="profile_location_title">Къде продаваш</string>
+    <string name="profile_location_subtitle">Ще използваме това място по подразбиране за следващите ти обяви.</string>
     <string name="profile_theme_title">Тема</string>
     <string name="profile_theme_subtitle">Избери как изглежда SellSnap на това устройство.</string>
     <string name="profile_theme_system">Системна</string>
     <string name="profile_theme_light">Светла</string>
     <string name="profile_theme_dark">Тъмна</string>
-    <string name="profile_logout">Изключи</string>
+    <string name="profile_logout">Премахни</string>
     <string name="profile_delete_account_data">Изтрий данните на SellSnap акаунта</string>
     <string name="profile_delete_account_data_title">Изтриване на данните на SellSnap акаунта?</string>
-    <string name="profile_delete_account_data_message">Това премахва запазената OLX връзка, локалния кеш на профила, гостовата сесия, местоположението за продажба, избраната държава и черновите снимки от това устройство. Не изтрива твоя OLX акаунт.</string>
+    <string name="profile_delete_account_data_message">Това премахва от устройството запазената връзка с OLX, локалния кеш на профила, сесията ти като гост, избраната държава, снимките от черновите и мястото, от което продаваш. Не изтрива твоя OLX акаунт.</string>
     <string name="profile_delete_account_data_confirm">Изтрий данните</string>
     <string name="profile_delete_account_data_cancel">Отказ</string>
     <string name="profile_privacy_data_title">Поверителност и данни</string>
-    <string name="profile_analytics_consent_title">Сподели аналитика за използване</string>
+    <string name="profile_analytics_consent_title">Споделяне на данни за използването</string>
     <string name="profile_analytics_consent_subtitle">Анонимни данни за използване, които ни помагат да подобряваме SellSnap. Можеш да го промениш по всяко време.</string>
-    <string name="profile_contact_data_request">Свържи се с нас относно твоите данни</string>
+    <string name="profile_contact_data_request">Свържи се с нас относно данните си</string>
     <string name="profile_not_provided">Не е зададено</string>
     <string name="profile_value_yes">Да</string>
     <string name="profile_value_no">Не</string>
@@ -121,19 +125,19 @@
     <string name="whats_new_view_all">Виж всички актуализации</string>
     <string name="whats_new_installed_badge">Инсталирана</string>
     <string name="whats_new_empty_title">Все още няма нищо</string>
-    <string name="whats_new_empty_description">Провери по-късно за бележки по изданието.</string>
+    <string name="whats_new_empty_description">Провери пак по-късно — тук ще видиш какво е новото.</string>
 
     <!-- Announcements -->
     <string name="announcement_ok">ОК</string>
     <string name="announcement_close">Затвори</string>
     <string name="announcement_open_store">Отвори магазина</string>
-    <string name="announcement_open_link">Отвори връзката</string>
+    <string name="announcement_open_link">Отвори линка</string>
 
     <!-- Notifications -->
     <string name="notifications_prompt_title">Получавай важното от SellSnap</string>
-    <string name="notifications_prompt_message">Ще ти пишем само когато наистина има значение, например когато има обновление за инсталиране.</string>
+    <string name="notifications_prompt_message">Ще ти пишем само когато наистина има значение, например когато има актуализация за инсталиране.</string>
     <string name="notifications_prompt_enable">Включи известията</string>
-    <string name="notification_channel_updates">Обновления от SellSnap</string>
+    <string name="notification_channel_updates">Актуализации от SellSnap</string>
 
     <!-- My OLX Ads -->
     <string name="nav_my_ads">Моите обяви</string>
@@ -149,9 +153,9 @@
     <string name="label_value_format">%1$s: %2$s</string>
     <string name="my_ads_untitled">OLX обява без заглавие</string>
     <string name="my_ads_price_not_set">Цената не е зададена</string>
-    <string name="my_ads_load_failed">Не можах да заредя OLX обявите.</string>
+    <string name="my_ads_load_failed">Не успяхме да заредим OLX обявите.</string>
     <string name="my_ads_status_active">Активна</string>
-    <string name="my_ads_status_under_review">При проверка</string>
+    <string name="my_ads_status_under_review">Проверява се</string>
     <string name="my_ads_status_needs_payment">Очаква плащане</string>
     <string name="my_ads_status_needs_confirmation">Очаква потвърждение</string>
     <string name="my_ads_status_rejected">Отхвърлена</string>
@@ -175,7 +179,7 @@
     <string name="generic_error_retry">Нещо се обърка. Опитай отново.</string>
     <string name="ai_hint_label">Дай подсказка на AI (по желание)</string>
     <string name="ai_hint_placeholder">напр. Nike Air Max 90, номер 42, носени 2 месеца</string>
-    <string name="get_started">Да тръгваме</string>
+    <string name="get_started">Да започваме</string>
     <string name="next">Напред</string>
 
     <!-- Drafts -->
@@ -189,19 +193,19 @@
     <!-- AI Processing -->
     <string name="ai_creating_ad_title">Готвим обявата ти</string>
     <string name="ai_analyzing_photo">Разглеждаме снимките ти и пишем перфектното заглавие, описание и цена…</string>
-    <string name="ai_step_uploading_photos">Качване на снимки</string>
+    <string name="ai_step_uploading_photos">Качваме снимките</string>
     <string name="ai_step_analyzing_image">Разглеждаме снимките ти</string>
-    <string name="ai_step_preparing_guest_ad">Събираме всичко заедно</string>
+    <string name="ai_step_preparing_guest_ad">Подреждаме всичко</string>
     <string name="ai_step_generating_title">Измисляме заглавие</string>
     <string name="ai_step_writing_description">Пишем описанието</string>
     <string name="ai_step_calculating_price">Намираме честна цена</string>
-    <string name="ai_processing_status_in_progress">Работим по това…</string>
+    <string name="ai_processing_status_in_progress">Още малко…</string>
     <string name="ai_processing_status_done">Готово ✓</string>
     <string name="ai_processing_tip_connect_olx_faster">Съвет: свържи OLX и следващата ти обява излита 5× по-бързо.</string>
-    <string name="ai_processing_tip_good_lighting">Съвет: добрата светлина = по-чисти AI резултати.</string>
-    <string name="ai_processing_tip_capture_details">Съвет: близки снимки на детайли и износване ни помагат да пишем по-добро описание.</string>
-    <string name="ai_processing_tip_keep_background_clean">Съвет: чист фон прави предмета ти да изпъква.</string>
-    <string name="ai_processing_tip_first_photo_matters">Съвет: първата снимка е 80% от продажбата — направи я най-добрата 📸</string>
+    <string name="ai_processing_tip_good_lighting">Съвет: при добра светлина AI се справя по-добре.</string>
+    <string name="ai_processing_tip_capture_details">Съвет: снимай отблизо детайлите и следите от употреба — така описанието става по-добро.</string>
+    <string name="ai_processing_tip_keep_background_clean">Съвет: на чист фон предметът ти изпъква.</string>
+    <string name="ai_processing_tip_first_photo_matters">Съвет: първата снимка е 80% от продажбата — нека е най-добрата 📸</string>
     <string name="ai_processing_tip_reply_fast">Съвет: отговори в рамките на час и купувачът е твой.</string>
     <string name="ai_processing_tip_honesty_sells">Съвет: покажи драскотините — купувачите ценят честността.</string>
     <string name="ai_processing_tip_evening_post">Съвет: публикувай вечерта — тогава купувачите разглеждат OLX.</string>
@@ -214,7 +218,7 @@
     <string name="camera_rationale_title">Можем ли да използваме камерата?</string>
     <string name="camera_rationale_message">Използваме я, за да снимаме предметите ти за OLX обяви. Разреши достъп, за да продължим.</string>
     <string name="camera_settings_title">Включи камерата в настройките</string>
-    <string name="camera_settings_message_ios">Камерата е блокирана. Отиди в Настройки → Поверителност → Камера и включи SellSnap.</string>
+    <string name="camera_settings_message_ios">Камерата е блокирана. Отиди в Настройки → Поверителност и сигурност → Камера и включи SellSnap.</string>
     <string name="camera_settings_message_android">Камерата е блокирана. Отвори настройките на приложението и я включи за SellSnap.</string>
     <string name="not_now">Не сега</string>
     <string name="open_settings">Отвори настройките</string>
@@ -227,15 +231,15 @@
     <string name="error_attr_must_be_numeric">Само цифри тук</string>
     <string name="error_attr_below_minimum">Минимумът е %1$s</string>
     <string name="error_attr_above_maximum">Максимумът е %1$s</string>
-    <string name="error_attr_invalid_selection">Тази опция не работи</string>
-    <string name="error_attr_multiple_values_not_allowed">Само един, моля</string>
+    <string name="error_attr_invalid_selection">Тази опция не е подходяща</string>
+    <string name="error_attr_multiple_values_not_allowed">Избери само една опция</string>
 
     <!-- Preview Ad Screen -->
-    <string name="publish_confirm_title">Готов ли си да публикуваш?</string>
+    <string name="publish_confirm_title">Да публикуваме ли обявата?</string>
     <string name="publish_confirm_subtitle">Обявата ти ще се появи в OLX в рамките на 1–2 минути.</string>
     <string name="publish_confirm_yes">Да, публикувай</string>
     <string name="publish_confirm_back">Чакай, ще редактирам</string>
-    <string name="publish_confirm_photo_removed">Снимка премахната</string>
+    <string name="publish_confirm_photo_removed">Снимката е премахната</string>
     <string name="publish_confirm_undo_remove_photo">Отмяна</string>
     <string name="preview_back_info_title">Да затворим тази обява?</string>
     <string name="preview_back_info_message">Остава в Чернови с твоите промени, докато не я публикуваш.</string>
@@ -257,10 +261,10 @@
     <string name="location_rationale_message">За да предложим най-близкия град за обявата ти, трябва да видим местоположението ти.</string>
     <string name="location_settings_title">Включи местоположението в настройките</string>
     <string name="location_settings_message_android">Местоположението е блокирано. Отвори настройките на приложението и го включи за SellSnap.</string>
-    <string name="location_settings_message_ios">Местоположението е блокирано. Докосни Отвори настройките, после Местоположение → Докато приложението се използва.</string>
+    <string name="location_settings_message_ios">Местоположението е блокирано. Докосни „Отвори настройките“, после „Местоположение“ → „Докато приложението се използва“.</string>
     <string name="location_services_off_title">Местоположението е изключено на телефона ти</string>
     <string name="location_services_off_message_android">Включи местоположението в настройките на телефона или потърси града си.</string>
-    <string name="location_services_off_message_ios">Включи Услуги за местоположение в Настройки → Поверителност и сигурност или потърси града си.</string>
+    <string name="location_services_off_message_ios">Включи „Услуги за местоположение“ в Настройки → Поверителност и сигурност или потърси града си.</string>
     <string name="location_picker_title">Къде продаваш?</string>
     <string name="location_picker_use_current">Използвай текущото ми местоположение</string>
     <string name="location_picker_search_placeholder">Потърси град</string>
@@ -271,31 +275,31 @@
     <string name="got_it">Разбрах</string>
 
     <!-- Error Messages -->
-    <string name="error_location_fetch_failed">Не можах да намеря местоположението ти.</string>
+    <string name="error_location_fetch_failed">Не успяхме да намерим местоположението ти.</string>
     <string name="error_publish_missing_category_or_location">Почти готово — добави категория и местоположение преди публикуване.</string>
     <string name="error_publish_missing_contact_name">В OLX профила ти липсва име. Влез там, добави го и ще опитаме отново.</string>
-    <string name="error_category_suggestion_failed">Не можах да предложа категория.</string>
-    <string name="error_category_not_supported">Все още не поддържаме тази категория (напр. животни, имоти, превозни средства, работа, наеми). Опитай с друг артикул.</string>
-    <string name="error_attributes_load_failed">Не можах да заредя детайлите.</string>
-    <string name="error_user_profile_fetch_failed">Не можах да заредя профила ти.</string>
-    <string name="error_olx_auth_prepare_failed">Не можах да стартирам влизането в OLX.</string>
-    <string name="error_olx_auth_complete_failed">Не можах да завърша влизането в OLX.</string>
-    <string name="error_selected_files_process_failed">Не можах да заредя тези снимки.</string>
+    <string name="error_category_suggestion_failed">Не успяхме да предложим категория.</string>
+    <string name="error_category_not_supported">Все още не поддържаме тази категория (напр. животни, имоти, превозни средства, работа, отдаване под наем). Опитай с друг предмет.</string>
+    <string name="error_attributes_load_failed">Не успяхме да заредим детайлите.</string>
+    <string name="error_user_profile_fetch_failed">Не успяхме да заредим профила ти.</string>
+    <string name="error_olx_auth_prepare_failed">Не успяхме да започнем влизането в OLX.</string>
+    <string name="error_olx_auth_complete_failed">Не успяхме да завършим влизането в OLX.</string>
+    <string name="error_selected_files_process_failed">Не успяхме да заредим тези снимки.</string>
     <string name="photos_limit_kept_message">Запазихме първите %1$d снимки — това е максимумът за тази стъпка.</string>
-    <string name="error_upload_file_failed">Не можах да кача една от снимките.</string>
+    <string name="error_upload_file_failed">Не успяхме да качим една от снимките.</string>
     <string name="error_publish_failed">Публикуването не се получи. Опитай пак.</string>
     <string name="error_publish_rejected_by_olx">OLX не прие обявата: %1$s</string>
-    <string name="error_generate_ad_failed">Не можах да генерирам обявата. Опитай отново?</string>
-    <string name="error_app_check_failed">Не успяхме да проверим тази инсталация. Обнови Google Play Services или инсталирай SellSnap от Google Play и опитай отново.</string>
-    <string name="error_photo_unreadable">Не можах да разпозная артикула на снимките. Опитай пак.</string>
-    <string name="error_photo_different_items">Това изглежда като различни артикули. Премахни тези, които не продаваш.</string>
-    <string name="error_regenerate_description_failed">Описанието не можа да се генерира отново. Опитай пак?</string>
+    <string name="error_generate_ad_failed">Не успяхме да генерираме обявата. Опитай отново.</string>
+    <string name="error_app_check_failed">Не успяхме да проверим тази инсталация. Актуализирай услугите за Google Play или инсталирай SellSnap от Google Play и опитай отново.</string>
+    <string name="error_photo_unreadable">Не успяхме да разпознаем предмета на снимките. Снимай го отново.</string>
+    <string name="error_photo_different_items">Изглежда, че на снимките има различни предмети. Премахни снимките на тези, които не продаваш.</string>
+    <string name="error_regenerate_description_failed">Не успяхме да генерираме описанието отново. Опитай пак.</string>
     <string name="dictate_pill">Диктувай</string>
-    <string name="dictate_pill_listening">Слушам… докосни за стоп</string>
+    <string name="dictate_pill_listening">Слушаме… докосни за стоп</string>
     <string name="error_dictation_permission">Разреши достъп до микрофона, за да диктуваш.</string>
-    <string name="error_dictation_failed">Не те чух. Опитай пак?</string>
+    <string name="error_dictation_failed">Не те чухме. Опитай пак.</string>
     <string name="polish_sheet_placeholder">напр. направи го по-кратко, спомени безплатна доставка</string>
-    <string name="error_polish_failed">Описанието не можа да се подобри. Опитай пак?</string>
+    <string name="error_polish_failed">Не успяхме да подобрим описанието. Опитай пак.</string>
     <string name="publish_updating_listing">Обновяване на обявата…</string>
     <string name="vote_up_label">Полезно</string>
     <string name="vote_down_label">Безполезно</string>
@@ -319,13 +323,14 @@
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Публикувано! 🎉</string>
-    <string name="publish_success_subtitle">Обявата ти е в OLX. Първите разглеждания трябва да дойдат в рамките на 10–15 минути.</string>
-    <string name="publish_success_subtitle_new">Отиде на модерация — обявата ти ще се публикува след бърза проверка.</string>
+    <string name="publish_success_title_sent">Изпратено! 🎉</string>
+    <string name="publish_success_subtitle">Обявата ти е в OLX. Първите прегледи трябва да дойдат до 10–15 минути.</string>
+    <string name="publish_success_subtitle_new">Обявата ти минава бърза проверка и после ще се появи в OLX.</string>
     <string name="publish_success_subtitle_limited">Обявата е готова! Ще ти трябва OLX пакет, за да я активираш.</string>
-    <string name="publish_success_listing_url_label">Връзка към обявата</string>
+    <string name="publish_success_listing_url_label">Линк към обявата</string>
     <string name="publish_success_status_label">Статус</string>
-    <string name="publish_success_status_new">При проверка</string>
-    <string name="publish_success_status_new_caption">Публикува се след модерация</string>
+    <string name="publish_success_status_new">Проверява се</string>
+    <string name="publish_success_status_new_caption">Публикува се след проверка</string>
     <string name="publish_success_status_limited">Ограничена</string>
     <string name="publish_success_status_limited_caption">Вземи пакет от OLX, за да я активираш</string>
     <string name="publish_success_status_unknown">Изчакване</string>
@@ -354,46 +359,46 @@
     <string name="category_picker_select_label">ИЗБЕРИ</string>
     <string name="profile_accounts_section_title">Акаунти</string>
     <string name="profile_account_active_badge">АКТИВЕН</string>
-    <string name="account_needs_reconnect_badge">Изисква повторно свързване</string>
+    <string name="account_needs_reconnect_badge">Изтекла връзка</string>
     <string name="account_business_badge">Бизнес</string>
     <string name="profile_account_set_active">Направи активен</string>
     <string name="profile_account_add_button">Добави OLX акаунт</string>
-    <string name="profile_account_cap_reached_message">Достигна максимума от 3 акаунта за този OLX сайт. Изключи един, за да добавиш друг.</string>
+    <string name="profile_account_cap_reached_message">Достигна максимума от 3 акаунта за този OLX сайт. Премахни един, за да добавиш друг.</string>
     <string name="profile_active_account_details_title">Данни за активния акаунт</string>
     <string name="profile_add_account_confirm_title">Добавяне на OLX акаунт</string>
     <string name="profile_add_account_confirm_subtitle">Ще добавиш акаунт на %1$s. Другите ти акаунти остават свързани — не е нужно да излизаш от тях.</string>
     <string name="profile_add_account_confirm_note">Влизането става на страницата на OLX — SellSnap никога не вижда паролата ти.</string>
     <string name="profile_add_account_confirm_continue">Продължи към OLX</string>
     <string name="profile_add_account_confirm_cancel">Отказ</string>
-    <string name="profile_add_account_duplicate_message">Вече си свързан като %1$s. За да добавиш друг акаунт, излез от него в OLX и опитай отново.</string>
-    <string name="profile_auth_failed_title">Свързването не бе успешно</string>
-    <string name="profile_auth_failed_message">OLX временно блокира входове след няколко неуспешни опита — провери данните си в OLX, преди да опиташ отново.</string>
+    <string name="profile_add_account_duplicate_message">Този акаунт вече е свързан: %1$s. За да добавиш друг, първо излез от този в OLX и опитай отново.</string>
+    <string name="profile_auth_failed_title">Не успяхме да свържем акаунта</string>
+    <string name="profile_auth_failed_message">OLX временно блокира влизането след няколко неуспешни опита — провери данните си в OLX, преди да опиташ отново.</string>
     <string name="profile_auth_failed_retry_countdown">Опитай отново след %1$d сек</string>
     <string name="profile_auth_failed_retry">Опитай отново</string>
     <string name="profile_auth_failed_dismiss">Не сега</string>
     <string name="profile_auth_failed_recovery_title">Провери достъпа си в OLX</string>
     <string name="profile_auth_failed_recovery_message">Това са два последователни неуспешни опита. Нов опит носи риск от временно блокиране от OLX — възстанови достъпа си в самия OLX.</string>
-    <string name="profile_auth_failed_recovery_action">Възстановяване на достъп в OLX</string>
-    <string name="profile_disconnect_confirm_title">Изключване на %1$s?</string>
-    <string name="profile_disconnect_confirm_message">SellSnap забравя достъпа на този акаунт от това устройство. Обявите, публикувани вече в OLX, остават активни — това не закрива и не изтрива твоя OLX акаунт.</string>
+    <string name="profile_auth_failed_recovery_action">Възстанови достъпа си в OLX</string>
+    <string name="profile_disconnect_confirm_title">Да премахнем ли %1$s от SellSnap?</string>
+    <string name="profile_disconnect_confirm_message">SellSnap вече няма да има достъп до този акаунт от това устройство. Публикуваните обяви остават в OLX, а самият ти OLX акаунт не се закрива и не се изтрива.</string>
     <string name="profile_disconnect_confirm_olx_link">Управление на свързаните приложения в OLX</string>
-    <string name="profile_disconnect_confirm_action">Изключи</string>
+    <string name="profile_disconnect_confirm_action">Премахни</string>
     <string name="profile_disconnect_confirm_cancel">Отказ</string>
     <string name="profile_reconnect_account_action">Свържи отново %1$s</string>
-    <string name="publish_target_account_label">Публикувай в</string>
-    <string name="publish_target_account_fallback_name">Твоят акаунт в OLX</string>
+    <string name="publish_target_account_label">Акаунт</string>
+    <string name="publish_target_account_fallback_name">OLX акаунт</string>
     <string name="publish_target_account_picker_title">Избери акаунт</string>
     <string name="publish_target_account_picker_subtitle">Новите обяви ще се публикуват в акаунта, който избереш тук.</string>
-    <string name="publish_success_target_account">Публикувано в %1$s</string>
+    <string name="publish_success_target_account">Публикувано от %1$s</string>
     <string name="error_publish_account_mismatch">По време на публикуването акаунтът се смени, затова нищо не се публикува. Опитай пак.</string>
-    <string name="error_publish_needs_reconnect">%1$s трябва да се свърже отново, преди да можеш да публикуваш.</string>
+    <string name="error_publish_needs_reconnect">Свържи отново %1$s, за да публикуваш.</string>
     <string name="action_reconnect_target_account">Свържи отново %1$s</string>
-    <string name="my_ads_header_subtitle_account">Обяви за %1$s.</string>
-    <string name="my_ads_empty_description_account">Все още няма обяви за %1$s.</string>
-    <string name="my_ads_account_fallback_name">твоя акаунт</string>
+    <string name="my_ads_header_subtitle_account">Обяви на %1$s.</string>
+    <string name="my_ads_empty_description_account">Все още няма обяви на %1$s.</string>
+    <string name="my_ads_account_fallback_name">OLX акаунт</string>
     <string name="my_ads_reconnect_title">Свържи отново този акаунт</string>
-    <string name="my_ads_reconnect_description">OLX връзката на този акаунт изтече. Свържи се отново, за да видиш обявите му.</string>
-    <string name="my_ads_load_failed_account">Не можах да заредя обявите за %1$s.</string>
+    <string name="my_ads_reconnect_description">OLX връзката на този акаунт изтече. Свържи го отново, за да продължиш.</string>
+    <string name="my_ads_load_failed_account">Не успяхме да заредим обявите на %1$s.</string>
 
     <!-- Ad lifecycle -->
     <string name="advert_actions_open_on_olx">Виж в OLX</string>
@@ -402,7 +407,7 @@
     <string name="advert_action_deactivate">Деактивирай</string>
     <string name="advert_action_reactivate">Активирай отново</string>
     <string name="advert_action_delete">Изтрий от OLX</string>
-    <string name="advert_action_in_progress">Работим по това…</string>
+    <string name="advert_action_in_progress">Още малко…</string>
 
     <!-- Ad lifecycle — states with nothing to act on. Each says what OLX is doing, not what the app can't do. -->
     <string name="advert_state_needs_payment">OLX чака плащане, преди да покаже тази обява на купувачите. Можеш да платиш в OLX.</string>
@@ -441,9 +446,9 @@
     <string name="advert_action_done_delete">Изтрита от OLX.</string>
     <string name="advert_action_done_extend">Удължена в OLX.</string>
     <string name="advert_action_done_edit">Промените са изпратени в OLX.</string>
-    <string name="advert_action_done_edit_moderated">Изпратено в OLX. Преглеждат промяната, преди обявата да се върне активна.</string>
+    <string name="advert_action_done_edit_moderated">Изпратено в OLX. Обявата ще е отново активна, след като проверят промяната.</string>
     <string name="advert_action_failed">OLX отказа заявката: %1$s</string>
-    <string name="advert_action_needs_reconnect">%1$s трябва да се свърже отново с OLX, преди да можеш да промениш тази обява.</string>
+    <string name="advert_action_needs_reconnect">Свържи отново %1$s с OLX, за да промениш тази обява.</string>
     <string name="advert_action_failed_generic">Не успяхме да се свържем с OLX за това. Опитай пак след малко.</string>
     <string name="advert_delete_partial">Деактивирана е, но не изтрита. Опитай да я изтриеш отново.</string>
 
@@ -459,18 +464,18 @@
         <item quantity="one">%1$d непрочетено съобщение</item>
         <item quantity="other">%1$d непрочетени съобщения</item>
     </plurals>
-    <string name="advert_extend_unavailable">Можеш да удължиш това само в OLX, не оттук.</string>
+    <string name="advert_extend_unavailable">Можеш да удължиш обявата само в OLX, не оттук.</string>
 
     <!-- Ad lifecycle — statistics -->
     <string name="advert_stats_title">Как върви</string>
     <string name="advert_stats_views">Прегледи</string>
-    <string name="advert_stats_phone_views">Прегледи на телефона</string>
+    <string name="advert_stats_phone_views">Видели телефона</string>
     <string name="advert_stats_observing">Наблюдаващи</string>
     <string name="advert_stats_empty">Току-що публикувана — още е рано да се каже.</string>
     <string name="advert_stats_failed">Не успяхме да заредим данните от OLX.</string>
     <string name="advert_stats_hint_low_views">Малко хора я намират. Заглавието, категорията или цената вероятно не пасват на това, което търсят купувачите.</string>
     <string name="advert_stats_hint_no_calls">Има доста прегледи, но никой не пита. Обикновено снимките или цената отблъскват хората.</string>
-    <string name="advert_stats_hint_close">Хората проявяват интерес и наблюдават. Цената е близо — леко намаление или малко търпение би свършило работа.</string>
+    <string name="advert_stats_hint_close">Хората проявяват интерес и следят обявата. Цената е почти точна — леко намаление или малко търпение ще свърши работа.</string>
 
     <!-- Ad lifecycle — edit -->
     <string name="advert_edit_title">Редактирай обявата</string>
@@ -490,7 +495,7 @@
     <string name="messages_load_failed">Не успяхме да заредим съобщенията.</string>
     <string name="messages_listing_fallback">Твоята обява</string>
     <string name="messages_listing_deleted">Изтрита обява</string>
-    <string name="messages_thread_started">Започнат %1$s</string>
+    <string name="messages_thread_started">Започна %1$s</string>
     <string name="messages_mark_as_read">Маркирай като прочетено</string>
     <string name="messages_select_conversation">Избери разговор, за да го прочетеш тук</string>
     <string name="time_just_now">току-що</string>
@@ -515,5 +520,5 @@
     <string name="conversation_message_not_sent">Не е изпратено</string>
     <string name="conversation_suggest_replies">Предложи отговори</string>
     <string name="conversation_suggestions_dismiss">Скрий предложенията</string>
-    <string name="conversation_scam_warning">Възможна измама. OLX никога не те моли да потвърдиш продажба през линк или месинджър бот. Не споделяй данните на картата си.</string>
+    <string name="conversation_scam_warning">Възможна измама. OLX никога не иска да потвърдиш продажба през линк или бот в чат приложение. Не споделяй данните на картата си.</string>
 </resources>

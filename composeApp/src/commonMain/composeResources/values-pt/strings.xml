@@ -1,7 +1,7 @@
 <resources>
     <!-- OLX Country Picker -->
     <string name="olx_country_picker_title">Escolha o seu país</string>
-    <string name="olx_country_picker_subtitle">Vamos ligá-lo ao mercado regional certo do OLX</string>
+    <string name="olx_country_picker_subtitle">Vamos usar o OLX do seu país</string>
     <string name="olx_country_picker_select_prompt">Selecione um país</string>
     <string name="olx_country_picker_continue">Continuar</string>
 
@@ -15,23 +15,27 @@
     <string name="continue_as_guest">Experimentar sem conta</string>
     <string name="guest_description">Pode criar o anúncio e copiar o texto — só precisará de o colar no OLX manualmente.</string>
     <string name="olx_login_closed_title">Continuar sem OLX?</string>
-    <string name="guest_connect_olx_cta">Ligar o OLX para publicar num toque</string>
+    <string name="guest_connect_olx_cta">Ligar a conta OLX para publicar num toque</string>
     <string name="guest_open_olx">Abrir o OLX</string>
     <string name="guest_connect_prompt_title">Publique num toque</string>
     <string name="guest_connect_prompt_body">Copiou 3 anúncios. Ligue a sua conta OLX e o SellSnap pode publicá-los por si.</string>
-    <string name="guest_connect_prompt_connect">Ligar o OLX</string>
-    <string name="generate_ad_guest_connect_hint">Está agora no modo convidado — ligue o OLX a qualquer momento em Perfil para publicar num toque.</string>
-    <string name="generate_ad_reconnect_hint">O seu início de sessão no OLX expirou. Pode continuar a criar anúncios — reconecte para os publicar.</string>
+    <string name="guest_connect_prompt_connect">Ligar conta OLX</string>
+    <string name="generate_ad_guest_connect_hint">Está agora no modo convidado — ligue a sua conta OLX a qualquer momento em Perfil para publicar num toque.</string>
+    <string name="generate_ad_reconnect_hint">A sua sessão no OLX expirou. Pode continuar a criar anúncios — ligue novamente a conta para os publicar.</string>
     <string name="continue_with_olx">Continuar com o OLX</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
     <string name="terms_privacy_prefix">Ao continuar, aceita os nossos </string>
+    <string name="terms_privacy_terms_link">Termos de Serviço</string>
+    <string name="terms_privacy_and">e a</string>
+    <string name="terms_privacy_policy_link">Política de Privacidade</string>
     <string name="terms_of_service">Termos de Serviço</string>
     <string name="privacy_policy">Política de Privacidade</string>
     <string name="keyboard_done_action">Concluído</string>
     <string name="or_divider">ou</string>
 
     <!-- Analytics Consent -->
-    <string name="consent_title">Ajudar a melhorar o SellSnap?</string>
-    <string name="consent_message">Partilhe dados analíticos de utilização anónimos e relatórios de falhas para nos ajudar a corrigir erros e melhorar o SellSnap. Está desativado por predefinição e nunca inclui as suas fotos ou o conteúdo dos anúncios — pode alterar isto a qualquer momento em Perfil.</string>
+    <string name="consent_title">Quer ajudar a melhorar o SellSnap?</string>
+    <string name="consent_message">Partilhe dados analíticos de utilização anónimos e relatórios de falhas para nos ajudar a corrigir erros e melhorar o SellSnap. A partilha está desativada por predefinição e nunca inclui as suas fotos nem o conteúdo dos anúncios — pode alterar isto a qualquer momento em Perfil.</string>
     <string name="consent_allow">Permitir</string>
     <string name="consent_decline">Agora não</string>
 
@@ -45,7 +49,7 @@
 
     <!-- Generate Ad Screen -->
     <string name="turn_stuff_into_olx_listings">Tem coisas para vender? Fotografe. Nós tratamos do anúncio.</string>
-    <string name="snap_photo_ad_desc">Tire uma foto. A IA trata das palavras.</string>
+    <string name="snap_photo_ad_desc">Tire uma foto. A IA trata do texto.</string>
     <string name="sellsnap_title">SellSnap</string>
     <string name="tips_for_better_photos">Dicas de fotografia 📷</string>
     <string name="tip_lighting">Boa luz = melhores resultados</string>
@@ -80,7 +84,7 @@
     <string name="profile_field_status">Estado</string>
     <string name="profile_field_phone">Telefone</string>
     <string name="profile_field_business">Empresa</string>
-    <string name="profile_field_created_at">Criado em</string>
+    <string name="profile_field_created_at">Conta criada em</string>
     <string name="profile_field_last_login_at">Último acesso</string>
     <string name="profile_screen_title">Perfil</string>
     <string name="settings_screen_title">Definições</string>
@@ -88,10 +92,10 @@
     <string name="settings_notifications_on">Ativadas</string>
     <string name="settings_notifications_off">Desativadas. Toque para ativar.</string>
     <string name="profile_guest_title">Perfil de convidado</string>
-    <string name="profile_guest_description">Ligue o OLX para publicar a partir do SellSnap — os detalhes da sua conta também aparecerão aqui.</string>
+    <string name="profile_guest_description">Ligue a sua conta OLX para publicar a partir do SellSnap — os detalhes da conta também aparecerão aqui.</string>
     <string name="profile_olx_account">Conta OLX</string>
     <string name="profile_country_title">País</string>
-    <string name="profile_country_subtitle">Os anúncios são escritos e avaliados para este mercado OLX.</string>
+    <string name="profile_country_subtitle">O texto e o preço dos anúncios são adaptados a este mercado OLX.</string>
     <string name="profile_location_title">Localização de venda</string>
     <string name="profile_location_subtitle">Usaremos esta como localização predefinida para os seus próximos anúncios.</string>
     <string name="profile_theme_title">Tema</string>
@@ -102,7 +106,7 @@
     <string name="profile_logout">Desligar</string>
     <string name="profile_delete_account_data">Eliminar dados da conta SellSnap</string>
     <string name="profile_delete_account_data_title">Eliminar dados da conta SellSnap?</string>
-    <string name="profile_delete_account_data_message">Isto remove a ligação OLX guardada, a cache do perfil local, a sessão de convidado, a localização de venda, o país selecionado e as fotos do rascunho deste dispositivo. Não elimina a sua conta OLX.</string>
+    <string name="profile_delete_account_data_message">Isto remove deste dispositivo a ligação OLX guardada, a cache local do perfil, a sessão de convidado, a localização de venda, o país selecionado e as fotos dos rascunhos. Não elimina a sua conta OLX.</string>
     <string name="profile_delete_account_data_confirm">Eliminar dados</string>
     <string name="profile_delete_account_data_cancel">Cancelar</string>
     <string name="profile_privacy_data_title">Privacidade e dados</string>
@@ -117,7 +121,7 @@
     <string name="settings_version_history">Histórico de versões</string>
     <string name="whats_new_screen_title">Novidades</string>
     <string name="whats_new_dialog_title">Novidades na versão %1$s</string>
-    <string name="whats_new_got_it">Entendi</string>
+    <string name="whats_new_got_it">Percebi</string>
     <string name="whats_new_view_all">Ver todas as atualizações</string>
     <string name="whats_new_installed_badge">Instalada</string>
     <string name="whats_new_empty_title">Ainda não há nada aqui</string>
@@ -127,7 +131,7 @@
     <string name="announcement_ok">OK</string>
     <string name="announcement_close">Fechar</string>
     <string name="announcement_open_store">Abrir a loja</string>
-    <string name="announcement_open_link">Abrir a ligação</string>
+    <string name="announcement_open_link">Abrir o link</string>
 
     <!-- Notifications -->
     <string name="notifications_prompt_title">Receba avisos importantes do SellSnap</string>
@@ -136,15 +140,15 @@
     <string name="notification_channel_updates">Atualizações do SellSnap</string>
 
     <!-- My OLX Ads -->
-    <string name="nav_my_ads">Os meus anúncios</string>
+    <string name="nav_my_ads">Anúncios</string>
     <string name="my_ads_screen_title">Os meus anúncios OLX</string>
     <string name="my_ads_screen_subtitle">Os seus anúncios OLX, todos num só lugar.</string>
     <string name="my_ads_empty_title">Ainda sem anúncios OLX</string>
     <string name="my_ads_empty_description">Crie o seu primeiro anúncio no SellSnap e aparecerá aqui após a publicação.</string>
     <string name="my_ads_create_listing">Novo anúncio</string>
-    <string name="my_ads_connect_title">Ligue o OLX para ver os seus anúncios</string>
+    <string name="my_ads_connect_title">Ligue a conta OLX para ver os seus anúncios</string>
     <string name="my_ads_connect_description">Os seus anúncios OLX publicados aparecerão aqui depois de ligar uma conta.</string>
-    <string name="my_ads_connect_action">Ligar o OLX</string>
+    <string name="my_ads_connect_action">Ligar conta OLX</string>
     <string name="my_ads_load_more">Carregar mais</string>
     <string name="label_value_format">%1$s: %2$s</string>
     <string name="my_ads_untitled">Anúncio OLX sem título</string>
@@ -195,14 +199,14 @@
     <string name="ai_step_generating_title">A criar um título</string>
     <string name="ai_step_writing_description">A escrever a descrição</string>
     <string name="ai_step_calculating_price">A encontrar um preço justo</string>
-    <string name="ai_processing_status_in_progress">A trabalhar nisso…</string>
+    <string name="ai_processing_status_in_progress">A tratar disso…</string>
     <string name="ai_processing_status_done">Concluído ✓</string>
-    <string name="ai_processing_tip_connect_olx_faster">Dica: ligue o OLX e o próximo anúncio sai 5× mais rápido.</string>
+    <string name="ai_processing_tip_connect_olx_faster">Dica: ligue a conta OLX e o próximo anúncio sai 5× mais rápido.</string>
     <string name="ai_processing_tip_good_lighting">Dica: boa luz = resultados de IA mais precisos.</string>
     <string name="ai_processing_tip_capture_details">Dica: primeiros planos de detalhes e desgaste ajudam-nos a escrever melhor.</string>
     <string name="ai_processing_tip_keep_background_clean">Dica: um fundo limpo destaca o seu artigo.</string>
     <string name="ai_processing_tip_first_photo_matters">Dica: a primeira foto vale 80% da venda — use a sua melhor 📸</string>
-    <string name="ai_processing_tip_reply_fast">Dica: responda numa hora e o comprador é seu.</string>
+    <string name="ai_processing_tip_reply_fast">Dica: responda em menos de uma hora e o comprador é seu.</string>
     <string name="ai_processing_tip_honesty_sells">Dica: mostre os arranhões — os compradores adoram honestidade.</string>
     <string name="ai_processing_tip_evening_post">Dica: publique à noite — é quando os compradores navegam no OLX.</string>
     <string name="ai_processing_tip_include_accessories">Dica: inclua a caixa ou o carregador na foto — o artigo parece mais valioso.</string>
@@ -214,7 +218,7 @@
     <string name="camera_rationale_title">Podemos usar a câmara?</string>
     <string name="camera_rationale_message">Usamo-la para fotografar os seus artigos para os anúncios OLX. Permita o acesso para continuar.</string>
     <string name="camera_settings_title">Ative a câmara nas definições</string>
-    <string name="camera_settings_message_ios">A câmara está bloqueada. Vá a Definições → Privacidade → Câmara e ative o SellSnap.</string>
+    <string name="camera_settings_message_ios">A câmara está bloqueada. Vá a Definições → Privacidade e segurança → Câmara e ative o SellSnap.</string>
     <string name="camera_settings_message_android">A câmara está bloqueada. Abra as definições da app e ative-a para o SellSnap.</string>
     <string name="not_now">Agora não</string>
     <string name="open_settings">Abrir definições</string>
@@ -257,34 +261,34 @@
     <string name="location_rationale_message">Para sugerir a cidade mais próxima para o seu anúncio, precisamos de aceder à sua localização.</string>
     <string name="location_settings_title">Ative a localização nas definições</string>
     <string name="location_settings_message_android">A localização está bloqueada. Abra as definições da app e ative-a para o SellSnap.</string>
-    <string name="location_settings_message_ios">A localização está bloqueada. Toque em Abrir definições e depois em Localização → Ao Usar a App.</string>
+    <string name="location_settings_message_ios">A localização está bloqueada. Toque em Abrir definições e depois em Localização → Ao usar a app.</string>
     <string name="location_services_off_title">A localização está desativada no seu telemóvel</string>
     <string name="location_services_off_message_android">Ative a localização nas definições do telemóvel ou pesquise a sua cidade.</string>
-    <string name="location_services_off_message_ios">Ative os Serviços de Localização em Definições → Privacidade e Segurança ou pesquise a sua cidade.</string>
+    <string name="location_services_off_message_ios">Ative os Serviços de localização em Definições → Privacidade e segurança ou pesquise a sua cidade.</string>
     <string name="location_picker_title">Onde está a vender?</string>
     <string name="location_picker_use_current">Usar a minha localização atual</string>
     <string name="location_picker_search_placeholder">Pesquisar uma cidade</string>
-    <string name="location_picker_no_results">Nenhuma cidade corresponde a “%1$s”</string>
+    <string name="location_picker_no_results">Nenhuma cidade corresponde a «%1$s»</string>
     <string name="location_picker_search_failed">Não foi possível pesquisar agora.</string>
     <string name="location_picker_geocoder_unavailable">A pesquisa de cidades não está disponível neste dispositivo. Use antes a sua localização atual.</string>
-    <string name="location_picker_district_title">Escolha a zona: %1$s</string>
-    <string name="got_it">Entendi</string>
+    <string name="location_picker_district_title">%1$s: escolha a zona</string>
+    <string name="got_it">Percebi</string>
 
     <!-- Error Messages -->
     <string name="error_location_fetch_failed">Não foi possível encontrar a sua localização.</string>
     <string name="error_publish_missing_category_or_location">Quase lá — adicione uma categoria e uma localização antes de publicar.</string>
-    <string name="error_publish_missing_contact_name">O seu perfil OLX não tem nome. Vá lá, adicione um e tentamos novamente.</string>
+    <string name="error_publish_missing_contact_name">O seu perfil OLX não tem nome. Adicione um no OLX e tentamos novamente.</string>
     <string name="error_category_suggestion_failed">Não foi possível sugerir uma categoria.</string>
-    <string name="error_category_not_supported">Ainda não damos suporte a esta categoria (por exemplo, animais, imóveis, veículos, empregos, aluguer). Tente outro artigo.</string>
+    <string name="error_category_not_supported">Esta categoria ainda não está disponível no SellSnap (por exemplo, animais, imóveis, veículos, empregos, aluguer). Tente outro artigo.</string>
     <string name="error_attributes_load_failed">Não foi possível carregar os detalhes.</string>
     <string name="error_user_profile_fetch_failed">Não foi possível carregar o seu perfil.</string>
-    <string name="error_olx_auth_prepare_failed">Não foi possível iniciar o início de sessão no OLX.</string>
+    <string name="error_olx_auth_prepare_failed">Não foi possível abrir o início de sessão do OLX.</string>
     <string name="error_olx_auth_complete_failed">Não foi possível concluir o início de sessão no OLX.</string>
     <string name="error_selected_files_process_failed">Não foi possível carregar essas fotos.</string>
     <string name="photos_limit_kept_message">Mantivemos as primeiras %1$d fotos — esse é o máximo para esta etapa.</string>
     <string name="error_upload_file_failed">Não foi possível carregar uma das fotos.</string>
     <string name="error_publish_failed">A publicação não foi concluída. Tente novamente.</string>
-    <string name="error_publish_rejected_by_olx">A OLX não aceitou o anúncio: %1$s</string>
+    <string name="error_publish_rejected_by_olx">O OLX não aceitou o anúncio: %1$s</string>
     <string name="error_generate_ad_failed">Não foi possível gerar o anúncio. Tentar novamente?</string>
     <string name="error_app_check_failed">Não foi possível verificar esta instalação. Atualize os serviços do Google Play ou instale o SellSnap a partir do Google Play e tente novamente.</string>
     <string name="error_photo_unreadable">Não conseguimos reconhecer o artigo nas suas fotos. Tente tirá-las de novo.</string>
@@ -298,11 +302,11 @@
     <string name="error_polish_failed">Não foi possível melhorar a descrição. Tentar de novo?</string>
     <string name="publish_updating_listing">A atualizar o anúncio…</string>
     <string name="vote_up_label">Útil</string>
-    <string name="vote_down_label">Não útil</string>
+    <string name="vote_down_label">Pouco útil</string>
     <!-- SIR-219: the listing preview -->
     <string name="preview_ready_in">Pronto em %1$s</string>
     <string name="preview_problems_title">Antes de publicar</string>
-    <string name="preview_ai_picks_title">Escolhido pela IA · vale a pena ver</string>
+    <string name="preview_ai_picks_title">Escolhido pela IA · convém confirmar</string>
     <string name="preview_ai_pick_mark">Escolha da IA</string>
     <string name="preview_field_updated">Atualizado</string>
     <string name="preview_on_olx_title">No OLX</string>
@@ -314,11 +318,12 @@
     <string name="preview_sheet_done">Concluído</string>
     <string name="polish_pill">Melhorar</string>
     <string name="improve_sheet_title">Melhorar o anúncio</string>
-    <string name="improve_sheet_polish">Aperfeiçoar anúncio</string>
+    <string name="improve_sheet_polish">Melhorar anúncio</string>
     <string name="improve_sheet_regenerate">Gerar de novo a partir das fotos</string>
 
     <!-- Publish Success Screen -->
-    <string name="publish_success_title">Está no ar! 🎉</string>
+    <string name="publish_success_title">Publicado! 🎉</string>
+    <string name="publish_success_title_sent">Enviado! 🎉</string>
     <string name="publish_success_subtitle">O seu anúncio está no OLX. As primeiras visualizações deverão chegar em 10 a 15 minutos.</string>
     <string name="publish_success_subtitle_new">A caminho da moderação — o seu anúncio ficará ativo após uma revisão rápida.</string>
     <string name="publish_success_subtitle_limited">Anúncio pronto! Precisará de um pacote OLX para o ativar.</string>
@@ -365,7 +370,7 @@
     <string name="profile_add_account_confirm_note">O início de sessão é feito na página do OLX — o SellSnap nunca vê a sua palavra-passe.</string>
     <string name="profile_add_account_confirm_continue">Continuar para o OLX</string>
     <string name="profile_add_account_confirm_cancel">Cancelar</string>
-    <string name="profile_add_account_duplicate_message">Já está ligado como %1$s. Para adicionar uma conta diferente, termine sessão nela no OLX e tente novamente.</string>
+    <string name="profile_add_account_duplicate_message">A conta «%1$s» já está ligada. Para adicionar outra, termine primeiro sessão nesta conta no OLX e tente novamente.</string>
     <string name="profile_auth_failed_title">Não foi possível ligar essa conta</string>
     <string name="profile_auth_failed_message">O OLX bloqueia temporariamente os inícios de sessão após várias tentativas falhadas — verifique os seus dados no OLX antes de tentar novamente.</string>
     <string name="profile_auth_failed_retry_countdown">Tente novamente em %1$ds</string>
@@ -374,26 +379,26 @@
     <string name="profile_auth_failed_recovery_title">Verifique o seu acesso no OLX</string>
     <string name="profile_auth_failed_recovery_message">Já são duas tentativas falhadas seguidas. Tentar novamente arrisca um bloqueio temporário do OLX — recupere o seu acesso diretamente no site do OLX.</string>
     <string name="profile_auth_failed_recovery_action">Recuperar acesso no OLX</string>
-    <string name="profile_disconnect_confirm_title">Desligar %1$s?</string>
+    <string name="profile_disconnect_confirm_title">Desligar a conta «%1$s»?</string>
     <string name="profile_disconnect_confirm_message">O SellSnap esquece o acesso desta conta neste dispositivo. Os anúncios já publicados no OLX continuam ativos — isto não encerra nem elimina a sua conta OLX.</string>
     <string name="profile_disconnect_confirm_olx_link">Gerir aplicações ligadas no OLX</string>
     <string name="profile_disconnect_confirm_action">Desligar</string>
     <string name="profile_disconnect_confirm_cancel">Cancelar</string>
-    <string name="profile_reconnect_account_action">Ligar novamente %1$s</string>
+    <string name="profile_reconnect_account_action">Ligar novamente a conta %1$s</string>
     <string name="publish_target_account_label">Publicar em</string>
-    <string name="publish_target_account_fallback_name">A sua conta OLX</string>
+    <string name="publish_target_account_fallback_name">OLX</string>
     <string name="publish_target_account_picker_title">Escolha a conta</string>
     <string name="publish_target_account_picker_subtitle">Os novos anúncios serão publicados na conta que escolher aqui.</string>
-    <string name="publish_success_target_account">Publicado em %1$s</string>
+    <string name="publish_success_target_account">Publicado na conta %1$s</string>
     <string name="error_publish_account_mismatch">A conta mudou durante a publicação, por isso nada foi publicado. Tente novamente.</string>
-    <string name="error_publish_needs_reconnect">%1$s precisa de ser reconectada antes de poder publicar.</string>
-    <string name="action_reconnect_target_account">Reconectar %1$s</string>
-    <string name="my_ads_header_subtitle_account">Anúncios para %1$s.</string>
-    <string name="my_ads_empty_description_account">Ainda sem anúncios para %1$s.</string>
-    <string name="my_ads_account_fallback_name">a sua conta</string>
-    <string name="my_ads_reconnect_title">Reconecte esta conta</string>
-    <string name="my_ads_reconnect_description">A ligação desta conta ao OLX expirou. Reconecte para ver os anúncios dela.</string>
-    <string name="my_ads_load_failed_account">Não foi possível carregar os anúncios de %1$s.</string>
+    <string name="error_publish_needs_reconnect">Ligue novamente a conta %1$s para poder publicar.</string>
+    <string name="action_reconnect_target_account">Ligar novamente a conta %1$s</string>
+    <string name="my_ads_header_subtitle_account">Anúncios da conta %1$s.</string>
+    <string name="my_ads_empty_description_account">Os anúncios da conta %1$s vão aparecer aqui.</string>
+    <string name="my_ads_account_fallback_name">OLX</string>
+    <string name="my_ads_reconnect_title">Ligue novamente esta conta</string>
+    <string name="my_ads_reconnect_description">A ligação desta conta ao OLX expirou. Ligue-a novamente para continuar.</string>
+    <string name="my_ads_load_failed_account">Não foi possível carregar os anúncios da conta %1$s.</string>
 
     <!-- Ad lifecycle -->
     <string name="advert_actions_open_on_olx">Ver no OLX</string>
@@ -402,19 +407,19 @@
     <string name="advert_action_deactivate">Retirar</string>
     <string name="advert_action_reactivate">Reativar</string>
     <string name="advert_action_delete">Eliminar do OLX</string>
-    <string name="advert_action_in_progress">A trabalhar nisso…</string>
+    <string name="advert_action_in_progress">A tratar disso…</string>
 
     <!-- Ad lifecycle — states with nothing to act on. Each says what OLX is doing, not what the app can't do. -->
     <string name="advert_state_needs_payment">O OLX está a aguardar o pagamento antes de mostrar este anúncio aos compradores. Pode pagar no OLX.</string>
     <string name="advert_state_needs_confirmation">O OLX precisa que confirme este anúncio antes de os compradores o poderem ver. Abra-o no OLX para confirmar.</string>
-    <string name="advert_state_rejected">O OLX recusou este anúncio e enviou um email a explicar porquê.</string>
+    <string name="advert_state_rejected">O OLX rejeitou este anúncio e enviou-lhe um email a explicar porquê.</string>
     <string name="advert_state_unknown">O SellSnap não consegue perceber o que se passa com este anúncio. Abra-o no OLX para verificar.</string>
 
     <!-- Ad lifecycle — confirmations. Every one says what happens on OLX. -->
     <string name="advert_confirm_deactivate_message">Os compradores deixam de o ver. Pode reativá-lo quando quiser.</string>
     <string name="advert_confirm_delete_title">Eliminar este anúncio do OLX?</string>
-    <string name="advert_confirm_delete_message">Desaparece do OLX para sempre — fotos, texto, tudo. Não pode ser desfeito.</string>
-    <string name="advert_confirm_delete_message_active">Ainda está ativo, por isso é retirado primeiro e depois desaparece para sempre. Não pode ser desfeito.</string>
+    <string name="advert_confirm_delete_message">Desaparece do OLX para sempre — fotos, texto, tudo. Não há como voltar atrás.</string>
+    <string name="advert_confirm_delete_message_active">Ainda está ativo, por isso é retirado primeiro e depois desaparece para sempre. Não há como voltar atrás.</string>
     <string name="advert_confirm_delete_action">Eliminar permanentemente</string>
     <string name="advert_confirm_extend_title">Prolongar este anúncio?</string>
     <string name="advert_confirm_extend_message">O seu anúncio ganha mais tempo antes de expirar.</string>
@@ -425,12 +430,12 @@
     <string name="advert_confirm_cancel">Cancelar</string>
 
     <!-- Ad lifecycle — did it sell? OLX requires this answer before it will take a listing down. -->
-    <string name="advert_sold_prompt_title">Vendeu?</string>
+    <string name="advert_sold_prompt_title">Vendeu o artigo?</string>
     <string name="advert_sold_prompt_message">O OLX pergunta isto antes de retirar um anúncio.</string>
-    <string name="advert_sold_prompt_yes">Sim, vendeu</string>
-    <string name="advert_sold_prompt_no">Não, não vendeu</string>
+    <string name="advert_sold_prompt_yes">Sim, vendi</string>
+    <string name="advert_sold_prompt_no">Não, não vendi</string>
     <string name="advert_sold_price_title">Por quanto vendeu?</string>
-    <string name="advert_sold_price_message">Só você vê isto. Ajuda o SellSnap a sugerir um preço melhor no próximo artigo.</string>
+    <string name="advert_sold_price_message">Só fica visível para si. Ajuda o SellSnap a sugerir um preço melhor no próximo artigo.</string>
     <string name="advert_sold_price_label">Preço de venda</string>
     <string name="advert_sold_price_confirm">Guardar e retirar</string>
     <string name="advert_sold_price_skip">Saltar</string>
@@ -441,9 +446,9 @@
     <string name="advert_action_done_delete">Eliminado do OLX.</string>
     <string name="advert_action_done_extend">Prolongado no OLX.</string>
     <string name="advert_action_done_edit">As suas alterações foram enviadas ao OLX.</string>
-    <string name="advert_action_done_edit_moderated">Enviado ao OLX. Estão a rever a alteração antes de voltar a ficar ativo.</string>
+    <string name="advert_action_done_edit_moderated">Enviado ao OLX. O anúncio volta a ficar ativo depois de a alteração ser revista.</string>
     <string name="advert_action_failed">O OLX recusou esse pedido: %1$s</string>
-    <string name="advert_action_needs_reconnect">%1$s precisa de ser reconectada ao OLX antes de poder alterar este anúncio.</string>
+    <string name="advert_action_needs_reconnect">Ligue novamente a conta %1$s para poder alterar este anúncio.</string>
     <string name="advert_action_failed_generic">Não foi possível contactar o OLX para isso. Tente novamente daqui a pouco.</string>
     <string name="advert_delete_partial">Está retirado, mas não eliminado. Tente eliminar novamente.</string>
 
@@ -459,18 +464,18 @@
         <item quantity="one">%1$d mensagem não lida</item>
         <item quantity="other">%1$d mensagens não lidas</item>
     </plurals>
-    <string name="advert_extend_unavailable">Só pode prolongar isto no OLX, não aqui.</string>
+    <string name="advert_extend_unavailable">Só pode prolongar este anúncio no OLX, não aqui.</string>
 
     <!-- Ad lifecycle — statistics -->
     <string name="advert_stats_title">Como está a correr</string>
     <string name="advert_stats_views">Visualizações</string>
     <string name="advert_stats_phone_views">Visualizações do telefone</string>
-    <string name="advert_stats_observing">Interessados</string>
+    <string name="advert_stats_observing">Favoritos</string>
     <string name="advert_stats_empty">Acabado de publicar — ainda é cedo para saber.</string>
     <string name="advert_stats_failed">Não foi possível carregar os números do OLX.</string>
     <string name="advert_stats_hint_low_views">Poucas pessoas o encontram. O título, a categoria ou o preço provavelmente não correspondem ao que os compradores procuram.</string>
     <string name="advert_stats_hint_no_calls">Há bastantes visualizações, mas ninguém pergunta. Normalmente são as fotos ou o preço que afastam as pessoas.</string>
-    <string name="advert_stats_hint_close">Há gente interessada e a acompanhar. O preço está perto — uma pequena descida, ou paciência, deve resolver.</string>
+    <string name="advert_stats_hint_close">Há gente interessada e a acompanhar. O preço está quase certo — uma pequena descida, ou paciência, deve resolver.</string>
 
     <!-- Ad lifecycle — edit -->
     <string name="advert_edit_title">Editar anúncio</string>
@@ -484,13 +489,13 @@
     <string name="messages_screen_title">Mensagens</string>
     <string name="messages_buyer_label">Comprador</string>
     <string name="messages_empty_title">Ainda sem mensagens</string>
-    <string name="messages_empty_description">Ninguém escreveu sobre os seus anúncios ainda. As mensagens dos compradores vão aparecer aqui.</string>
-    <string name="messages_connect_title">Ligue o OLX para ver as suas mensagens</string>
+    <string name="messages_empty_description">Ainda ninguém escreveu sobre os seus anúncios. As mensagens dos compradores vão aparecer aqui.</string>
+    <string name="messages_connect_title">Ligue a conta OLX para ver as suas mensagens</string>
     <string name="messages_connect_description">As mensagens dos compradores sobre os seus anúncios no OLX vão aparecer aqui depois de ligar uma conta.</string>
     <string name="messages_load_failed">Não foi possível carregar as mensagens.</string>
     <string name="messages_listing_fallback">O seu anúncio</string>
     <string name="messages_listing_deleted">Anúncio eliminado</string>
-    <string name="messages_thread_started">Iniciada %1$s</string>
+    <string name="messages_thread_started">Início: %1$s</string>
     <string name="messages_mark_as_read">Marcar como lida</string>
     <string name="messages_select_conversation">Escolha uma conversa para a ler aqui</string>
     <string name="time_just_now">agora mesmo</string>
