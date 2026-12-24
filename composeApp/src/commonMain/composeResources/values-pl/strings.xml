@@ -49,7 +49,7 @@
 
     <!-- Generate Ad Screen -->
     <string name="turn_stuff_into_olx_listings">Masz coś do sprzedania? Zrób zdjęcie. My przygotujemy ogłoszenie.</string>
-    <string name="snap_photo_ad_desc">Zrób zdjęcie. Tekst napisze AI.</string>
+    <string name="snap_photo_ad_desc">Wystarczy zdjęcie. Tekst napisze AI.</string>
     <string name="sellsnap_title">SellSnap</string>
     <string name="tips_for_better_photos">Wskazówki foto 📷</string>
     <string name="tip_lighting">Dobre światło = lepsze wyniki</string>
@@ -140,7 +140,7 @@
     <string name="notification_channel_updates">Aktualizacje od SellSnap</string>
 
     <!-- My OLX Ads -->
-    <string name="nav_my_ads">Moje ogłoszenia</string>
+    <string name="nav_my_ads">Ogłoszenia</string>
     <string name="my_ads_screen_title">Moje ogłoszenia OLX</string>
     <string name="my_ads_screen_subtitle">Twoje ogłoszenia OLX, wszystkie w jednym miejscu.</string>
     <string name="my_ads_empty_title">Brak ogłoszeń OLX</string>
@@ -255,7 +255,7 @@
     <string name="ad_price_ai_estimated_range">AI sugeruje: %1$s – %2$s</string>
     <string name="ad_category_label">Kategoria</string>
     <string name="ad_location_label">Lokalizacja</string>
-    <string name="location_detecting">Szukamy Cię…</string>
+    <string name="location_detecting">Ustalamy lokalizację…</string>
     <string name="location_not_available">Dotknij, aby wybrać swoje miasto</string>
     <string name="location_rationale_title">Potrzebujemy Twojej lokalizacji</string>
     <string name="location_rationale_message">Aby zaproponować najbliższe miasto dla Twojego ogłoszenia, potrzebujemy dostępu do lokalizacji.</string>
@@ -298,7 +298,7 @@
     <string name="dictate_pill_listening">Słucham… dotknij, by zatrzymać</string>
     <string name="error_dictation_permission">Zezwól na dostęp do mikrofonu, żeby dyktować.</string>
     <string name="error_dictation_failed">Nie udało się rozpoznać mowy. Spróbować jeszcze raz?</string>
-    <string name="polish_sheet_placeholder">np. skróć go, wspomnij o darmowej dostawie</string>
+    <string name="polish_sheet_placeholder">np. skróć opis, wspomnij o darmowej dostawie</string>
     <string name="error_polish_failed">Nie udało się dopracować opisu. Spróbować jeszcze raz?</string>
     <string name="publish_updating_listing">Aktualizowanie ogłoszenia…</string>
     <string name="vote_up_label">Pomocne</string>
@@ -358,7 +358,7 @@
     <string name="category_picker_select_label">WYBIERZ</string>
     <string name="profile_accounts_section_title">Konta</string>
     <string name="profile_account_active_badge">AKTYWNE</string>
-    <string name="account_needs_reconnect_badge">Wymaga ponownego połączenia</string>
+    <string name="account_needs_reconnect_badge">Połączenie wygasło</string>
     <string name="account_business_badge">Firmowe</string>
     <string name="profile_account_set_active">Ustaw jako aktywne</string>
     <string name="profile_account_add_button">Dodaj konto OLX</string>
@@ -387,7 +387,7 @@
     <string name="publish_target_account_label">Publikuj z konta</string>
     <string name="publish_target_account_fallback_name">Twoje konto OLX</string>
     <string name="publish_target_account_picker_title">Wybierz konto</string>
-    <string name="publish_target_account_picker_subtitle">Nowe ogłoszenia będą publikowane na koncie, które wybierzesz tutaj.</string>
+    <string name="publish_target_account_picker_subtitle">Nowe ogłoszenia będą publikowane z konta, które tu wybierzesz.</string>
     <string name="publish_success_target_account">Opublikowano z konta: %1$s</string>
     <string name="error_publish_account_mismatch">Podczas publikowania zmieniło się konto, więc nic nie zostało opublikowane. Spróbuj jeszcze raz.</string>
     <string name="error_publish_needs_reconnect">%1$s: połącz to konto ponownie, aby opublikować ogłoszenie.</string>
@@ -396,7 +396,7 @@
     <string name="my_ads_empty_description_account">Na razie brak ogłoszeń na koncie: %1$s.</string>
     <string name="my_ads_account_fallback_name">Twoje konto</string>
     <string name="my_ads_reconnect_title">Połącz ponownie to konto</string>
-    <string name="my_ads_reconnect_description">Połączenie tego konta z OLX wygasło. Połącz ponownie, aby zobaczyć jego ogłoszenia.</string>
+    <string name="my_ads_reconnect_description">Połączenie tego konta z OLX wygasło. Połącz je ponownie, aby dalej z niego korzystać.</string>
     <string name="my_ads_load_failed_account">Nie udało się załadować ogłoszeń z konta: %1$s.</string>
 
     <!-- Ad lifecycle -->
@@ -406,7 +406,7 @@
     <string name="advert_action_deactivate">Wstrzymaj</string>
     <string name="advert_action_reactivate">Wznów</string>
     <string name="advert_action_delete">Usuń z OLX</string>
-    <string name="advert_action_in_progress">Pracujemy nad tym…</string>
+    <string name="advert_action_in_progress">Chwileczkę…</string>
 
     <!-- Ad lifecycle — states with nothing to act on. Each says what OLX is doing, not what the app can't do. -->
     <string name="advert_state_needs_payment">OLX czeka na płatność, zanim pokaże to ogłoszenie kupującym. Możesz zapłacić na OLX.</string>

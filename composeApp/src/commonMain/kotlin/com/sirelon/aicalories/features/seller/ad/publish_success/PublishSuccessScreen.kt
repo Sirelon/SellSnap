@@ -64,6 +64,7 @@ import com.sirelon.sellsnap.generated.resources.Res
 import com.sirelon.sellsnap.generated.resources.ic_arrow_right
 import com.sirelon.sellsnap.generated.resources.ic_camera
 import com.sirelon.sellsnap.generated.resources.ic_circle_check_big
+import com.sirelon.sellsnap.generated.resources.my_ads_status_active
 import com.sirelon.sellsnap.generated.resources.publish_success_create_another
 import com.sirelon.sellsnap.generated.resources.publish_success_listing_url_label
 import com.sirelon.sellsnap.generated.resources.publish_success_status_label
@@ -193,7 +194,8 @@ private fun advertStatusText(status: AdvertStatus): Pair<String, String> = when 
             stringResource(Res.string.publish_success_status_new_caption)
     AdvertStatus.Limited -> stringResource(Res.string.publish_success_status_limited) to
             stringResource(Res.string.publish_success_status_limited_caption)
-    AdvertStatus.Active,
+    AdvertStatus.Active -> stringResource(Res.string.my_ads_status_active) to
+            stringResource(Res.string.publish_success_status_unknown_caption)
     AdvertStatus.RemovedByUser,
     AdvertStatus.Outdated,
     AdvertStatus.Unconfirmed,

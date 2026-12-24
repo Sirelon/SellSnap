@@ -16,7 +16,7 @@
     <string name="continue_as_guest">Спробувати без акаунта</string>
     <string name="guest_description">Ви зможете створити оголошення й скопіювати текст — а вставити на OLX доведеться вручну.</string>
     <string name="olx_login_closed_title">Продовжити без OLX?</string>
-    <string name="guest_connect_olx_cta">Підключити OLX і публікувати в один тап</string>
+    <string name="guest_connect_olx_cta">Підключіть OLX, щоб публікувати в один тап</string>
     <string name="guest_open_olx">Відкрити OLX</string>
     <string name="guest_connect_prompt_title">Публікація в один тап</string>
     <string name="guest_connect_prompt_body">Ви скопіювали 3 оголошення. Підключіть акаунт OLX, і SellSnap опублікує їх за вас.</string>
@@ -137,7 +137,7 @@
     <string name="notification_channel_updates">Оновлення від SellSnap</string>
 
     <!-- My OLX Ads -->
-    <string name="nav_my_ads">Мої оголошення</string>
+    <string name="nav_my_ads">Оголошення</string>
     <string name="my_ads_screen_title">Мої оголошення OLX</string>
     <string name="my_ads_screen_subtitle">Усі ваші OLX-оголошення — в одному місці.</string>
     <string name="my_ads_empty_title">Оголошень OLX ще немає</string>
@@ -273,7 +273,7 @@
     <string name="location_picker_search_placeholder">Знайти місто</string>
     <string name="location_picker_no_results">Немає міст за запитом «%1$s»</string>
     <string name="location_picker_search_failed">Зараз не вдалося виконати пошук.</string>
-    <string name="location_picker_geocoder_unavailable">Пошук міст недоступний на цьому пристрої. Скористайтеся поточним місцезнаходженням.</string>
+    <string name="location_picker_geocoder_unavailable">Пошук міст недоступний на цьому пристрої. Скористайтеся поточною геолокацією.</string>
     <string name="location_picker_district_title">%1$s: оберіть район</string>
     <string name="got_it">Зрозуміло</string>
 
@@ -361,11 +361,11 @@
     <string name="category_picker_select_label">ОБРАТИ</string>
     <string name="profile_accounts_section_title">Акаунти</string>
     <string name="profile_account_active_badge">АКТИВНИЙ</string>
-    <string name="account_needs_reconnect_badge">Підключіть знову</string>
+    <string name="account_needs_reconnect_badge">Потрібен вхід</string>
     <string name="account_business_badge">Бізнес</string>
     <string name="profile_account_set_active">Зробити активним</string>
     <string name="profile_account_add_button">Додати акаунт OLX</string>
-    <string name="profile_account_cap_reached_message">Ви підключили максимум 3 акаунти на цьому сайті OLX. Відключіть один, щоб додати інший.</string>
+    <string name="profile_account_cap_reached_message">Ви вже підключили 3 акаунти на цьому сайті OLX — це максимум. Відключіть один, щоб додати інший.</string>
     <string name="profile_active_account_details_title">Дані активного акаунта</string>
     <string name="profile_add_account_confirm_title">Додати акаунт OLX</string>
     <string name="profile_add_account_confirm_subtitle">Ви додасте акаунт на %1$s. Інші ваші акаунти залишаться підключеними — виходити з них не потрібно.</string>
@@ -396,10 +396,10 @@
     <string name="error_publish_needs_reconnect">Щоб опублікувати, спершу підключіть акаунт знову: %1$s.</string>
     <string name="action_reconnect_target_account">Підключити знову: %1$s</string>
     <string name="my_ads_header_subtitle_account">Акаунт: %1$s</string>
-    <string name="my_ads_empty_description_account">%1$s: оголошень ще немає.</string>
+    <string name="my_ads_empty_description_account">Тут з'являться оголошення акаунта «%1$s».</string>
     <string name="my_ads_account_fallback_name">Ваш акаунт</string>
     <string name="my_ads_reconnect_title">Підключіть цей акаунт знову</string>
-    <string name="my_ads_reconnect_description">Термін підключення цього акаунта до OLX минув. Підключіть його знову, щоб побачити оголошення.</string>
+    <string name="my_ads_reconnect_description">Термін підключення цього акаунта до OLX минув. Підключіть його знову, щоб бачити оголошення й повідомлення.</string>
     <string name="my_ads_load_failed_account">%1$s: не вдалося завантажити оголошення.</string>
 
     <!-- Ad lifecycle -->
@@ -409,7 +409,7 @@
     <string name="advert_action_deactivate">Зняти з публікації</string>
     <string name="advert_action_reactivate">Відновити публікацію</string>
     <string name="advert_action_delete">Видалити з OLX</string>
-    <string name="advert_action_in_progress">Працюємо…</string>
+    <string name="advert_action_in_progress">Хвилинку…</string>
 
     <!-- Ad lifecycle — states with nothing to act on. Each says what OLX is doing, not what the app can't do. -->
     <string name="advert_state_needs_payment">OLX очікує оплату, перш ніж показати це оголошення покупцям. Оплатити можна на OLX.</string>
@@ -420,8 +420,8 @@
     <!-- Ad lifecycle — confirmations. Every one says what happens on OLX. -->
     <string name="advert_confirm_deactivate_message">Покупці більше його не побачать. Відновити публікацію можна будь-коли.</string>
     <string name="advert_confirm_delete_title">Видалити це оголошення з OLX?</string>
-    <string name="advert_confirm_delete_message">Зникне з OLX назавжди — фото, текст, усе. Це неможливо скасувати.</string>
-    <string name="advert_confirm_delete_message_active">Воно ще активне, тож спершу ми знімемо його з публікації, а потім видалимо назавжди. Це неможливо скасувати.</string>
+    <string name="advert_confirm_delete_message">Зникне з OLX назавжди — фото, текст, усе. Повернути його не вийде.</string>
+    <string name="advert_confirm_delete_message_active">Воно ще активне, тож спершу ми знімемо його з публікації, а потім видалимо назавжди. Повернути його не вийде.</string>
     <string name="advert_confirm_delete_action">Видалити назавжди</string>
     <string name="advert_confirm_extend_title">Продовжити це оголошення?</string>
     <string name="advert_confirm_extend_message">Покупці бачитимуть ваше оголошення довше.</string>
@@ -470,7 +470,7 @@
         <item quantity="many">%1$d непрочитаних повідомлень</item>
         <item quantity="other">%1$d непрочитаного повідомлення</item>
     </plurals>
-    <string name="advert_extend_unavailable">Продовжити це можна лише на OLX, не звідси.</string>
+    <string name="advert_extend_unavailable">Продовжити це оголошення можна лише на OLX, не тут.</string>
 
     <!-- Ad lifecycle — statistics -->
     <string name="advert_stats_title">Як ідуть справи</string>
@@ -495,7 +495,7 @@
     <string name="messages_screen_title">Повідомлення</string>
     <string name="messages_buyer_label">Покупець</string>
     <string name="messages_empty_title">Повідомлень поки немає</string>
-    <string name="messages_empty_description">Про ваші оголошення ще ніхто не писав. Повідомлення від покупців з'являться тут.</string>
+    <string name="messages_empty_description">Покупці ще не писали вам щодо оголошень. Їхні повідомлення з'являться тут.</string>
     <string name="messages_connect_title">Підключіть OLX, щоб бачити повідомлення</string>
     <string name="messages_connect_description">Повідомлення від покупців щодо ваших оголошень на OLX з'являться тут після підключення акаунта.</string>
     <string name="messages_load_failed">Не вдалося завантажити повідомлення.</string>

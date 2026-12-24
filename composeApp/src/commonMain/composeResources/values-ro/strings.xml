@@ -21,7 +21,7 @@
     <string name="guest_connect_prompt_body">Ai copiat 3 anunțuri. Conectează-ți contul OLX și SellSnap le poate publica pentru tine.</string>
     <string name="guest_connect_prompt_connect">Conectează OLX</string>
     <string name="generate_ad_guest_connect_hint">Acum ești în modul oaspete — conectează OLX oricând din Profil, ca să publici dintr-o atingere.</string>
-    <string name="generate_ad_reconnect_hint">Autentificarea ta în OLX a expirat. Poți crea în continuare anunțuri — reconectează-te pentru a le publica.</string>
+    <string name="generate_ad_reconnect_hint">Autentificarea ta în OLX a expirat. Poți crea în continuare anunțuri — reconectează contul ca să le publici.</string>
     <string name="continue_with_olx">Continuă cu OLX</string>
     <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
     <string name="terms_privacy_prefix">Continuând, ești de acord cu </string>
@@ -62,7 +62,7 @@
     <string name="validation_error_title_too_short">Titlul trebuie să aibă cel puțin 10 caractere</string>
     <string name="validation_error_desc_too_short">Descrierea trebuie să aibă cel puțin 40 de caractere</string>
     <string name="validation_error_no_category">Alege o categorie</string>
-    <string name="validation_error_no_location">Adaugă o locație</string>
+    <string name="validation_error_no_location">Alege o locație</string>
     <string name="min_characters">Număr minim de caractere: %1$d</string>
     <string name="character_count_range">%1$d/%2$d</string>
     <string name="images_carousel_counter">%1$d/%2$d</string>
@@ -140,7 +140,7 @@
     <string name="notification_channel_updates">Actualizări de la SellSnap</string>
 
     <!-- My OLX Ads -->
-    <string name="nav_my_ads">Anunțurile mele</string>
+    <string name="nav_my_ads">Anunțuri</string>
     <string name="my_ads_screen_title">Anunțurile mele OLX</string>
     <string name="my_ads_screen_subtitle">Toate anunțurile tale OLX, într-un singur loc.</string>
     <string name="my_ads_empty_title">Încă nu ai anunțuri OLX</string>
@@ -271,7 +271,7 @@
     <string name="location_picker_no_results">Niciun oraș nu se potrivește cu „%1$s”</string>
     <string name="location_picker_search_failed">Nu putem căuta acum.</string>
     <string name="location_picker_geocoder_unavailable">Căutarea orașelor nu este disponibilă pe acest dispozitiv. Folosește în schimb locația ta curentă.</string>
-    <string name="location_picker_district_title">Alege zona: %1$s</string>
+    <string name="location_picker_district_title">Alege zona din %1$s</string>
     <string name="got_it">Am înțeles</string>
 
     <!-- Error Messages -->
@@ -307,7 +307,7 @@
     <string name="preview_ready_in">Gata în %1$s</string>
     <string name="preview_problems_title">Înainte să publici</string>
     <string name="preview_ai_picks_title">Alese de AI · merită o privire</string>
-    <string name="preview_ai_pick_mark">Ales de AI</string>
+    <string name="preview_ai_pick_mark">Alegerea AI</string>
     <string name="preview_field_updated">Actualizat</string>
     <string name="preview_on_olx_title">Pe OLX</string>
     <string name="preview_ai_pill">AI</string>
@@ -324,12 +324,12 @@
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Publicat! 🎉</string>
     <string name="publish_success_subtitle">Anunțul tău este pe OLX. Primele vizualizări ar trebui să apară în 10–15 minute.</string>
-    <string name="publish_success_subtitle_new">Trimis la moderare — anunțul tău va fi publicat după o verificare rapidă.</string>
+    <string name="publish_success_subtitle_new">Trimis la moderare — cumpărătorii vor vedea anunțul tău după o verificare rapidă.</string>
     <string name="publish_success_subtitle_limited">Anunțul e gata! Vei avea nevoie de un pachet OLX pentru a-l activa.</string>
     <string name="publish_success_listing_url_label">Link anunț</string>
     <string name="publish_success_status_label">Status</string>
     <string name="publish_success_status_new">În verificare</string>
-    <string name="publish_success_status_new_caption">Va fi publicat după moderare</string>
+    <string name="publish_success_status_new_caption">Vizibil după moderare</string>
     <string name="publish_success_status_limited">Limitat</string>
     <string name="publish_success_status_limited_caption">Ia un pachet pe OLX pentru a-l activa</string>
     <string name="publish_success_status_unknown">În așteptare</string>
@@ -372,32 +372,32 @@
     <string name="profile_add_account_duplicate_message">Ai conectat deja %1$s. Ca să adaugi alt cont, deconectează-te mai întâi din acesta pe OLX, apoi încearcă din nou.</string>
     <string name="profile_auth_failed_title">Nu s-a putut conecta acel cont</string>
     <string name="profile_auth_failed_message">OLX blochează temporar autentificările după încercări repetate nereușite — verifică-ți datele pe OLX înainte să încerci din nou.</string>
-    <string name="profile_auth_failed_retry_countdown">Încearcă din nou în %1$ds</string>
+    <string name="profile_auth_failed_retry_countdown">Încearcă din nou peste %1$ds</string>
     <string name="profile_auth_failed_retry">Încearcă din nou</string>
     <string name="profile_auth_failed_dismiss">Nu acum</string>
     <string name="profile_auth_failed_recovery_title">Verifică-ți accesul pe OLX</string>
     <string name="profile_auth_failed_recovery_message">Sunt două încercări nereușite la rând. O nouă încercare riscă o blocare temporară din partea OLX — recuperează-ți accesul direct pe site-ul OLX.</string>
     <string name="profile_auth_failed_recovery_action">Recuperează accesul pe OLX</string>
     <string name="profile_disconnect_confirm_title">Deconectezi %1$s?</string>
-    <string name="profile_disconnect_confirm_message">SellSnap renunță la accesul acestui cont pe acest dispozitiv. Anunțurile deja publicate pe OLX rămân active — asta nu îți închide și nu îți șterge contul OLX.</string>
+    <string name="profile_disconnect_confirm_message">SellSnap nu va mai avea acces la acest cont de pe acest dispozitiv. Anunțurile deja publicate pe OLX rămân active — asta nu îți închide și nu îți șterge contul OLX.</string>
     <string name="profile_disconnect_confirm_olx_link">Gestionează aplicațiile conectate pe OLX</string>
     <string name="profile_disconnect_confirm_action">Deconectează</string>
     <string name="profile_disconnect_confirm_cancel">Anulează</string>
     <string name="profile_reconnect_account_action">Reconectează %1$s</string>
     <string name="publish_target_account_label">Publică pe contul</string>
-    <string name="publish_target_account_fallback_name">Contul tău OLX</string>
+    <string name="publish_target_account_fallback_name">OLX</string>
     <string name="publish_target_account_picker_title">Alege contul</string>
     <string name="publish_target_account_picker_subtitle">Anunțurile noi se vor publica pe contul pe care îl alegi aici.</string>
     <string name="publish_success_target_account">Cont: %1$s</string>
     <string name="error_publish_account_mismatch">Contul s-a schimbat în timpul publicării, așa că nimic nu a fost publicat. Mai încearcă o dată.</string>
     <string name="error_publish_needs_reconnect">Trebuie să reconectezi %1$s înainte să publici.</string>
     <string name="action_reconnect_target_account">Reconectează %1$s</string>
-    <string name="my_ads_header_subtitle_account">Anunțuri pentru %1$s.</string>
-    <string name="my_ads_empty_description_account">Încă nu există anunțuri pentru %1$s.</string>
-    <string name="my_ads_account_fallback_name">contul tău</string>
+    <string name="my_ads_header_subtitle_account">Cont: %1$s</string>
+    <string name="my_ads_empty_description_account">Cont: %1$s</string>
+    <string name="my_ads_account_fallback_name">OLX</string>
     <string name="my_ads_reconnect_title">Reconectează acest cont</string>
-    <string name="my_ads_reconnect_description">Conexiunea acestui cont cu OLX a expirat. Reconectează-te pentru a-i vedea anunțurile.</string>
-    <string name="my_ads_load_failed_account">Nu s-au putut încărca anunțurile pentru %1$s.</string>
+    <string name="my_ads_reconnect_description">Conexiunea acestui cont cu OLX a expirat. Reconectează-l ca să-i vezi anunțurile și mesajele.</string>
+    <string name="my_ads_load_failed_account">Nu s-au putut încărca anunțurile (%1$s).</string>
 
     <!-- Ad lifecycle -->
     <string name="advert_actions_open_on_olx">Vezi pe OLX</string>
@@ -406,7 +406,7 @@
     <string name="advert_action_deactivate">Retrage</string>
     <string name="advert_action_reactivate">Reactivează</string>
     <string name="advert_action_delete">Șterge de pe OLX</string>
-    <string name="advert_action_in_progress">Lucrăm la asta…</string>
+    <string name="advert_action_in_progress">Un moment…</string>
 
     <!-- Ad lifecycle — states with nothing to act on. Each says what OLX is doing, not what the app can't do. -->
     <string name="advert_state_needs_payment">OLX așteaptă plata înainte să arate acest anunț cumpărătorilor. Poți plăti pe OLX.</string>
@@ -415,10 +415,10 @@
     <string name="advert_state_unknown">SellSnap nu poate stabili ce se întâmplă cu acest anunț. Deschide-l pe OLX ca să verifici.</string>
 
     <!-- Ad lifecycle — confirmations. Every one says what happens on OLX. -->
-    <string name="advert_confirm_deactivate_message">Cumpărătorii nu-l mai văd. Îl poți reactiva oricând vrei.</string>
+    <string name="advert_confirm_deactivate_message">Cumpărătorii nu îl vor mai vedea. Îl poți reactiva oricând.</string>
     <string name="advert_confirm_delete_title">Ștergi acest anunț de pe OLX?</string>
-    <string name="advert_confirm_delete_message">Dispare de pe OLX definitiv — fotografii, text, tot. Nu se poate anula.</string>
-    <string name="advert_confirm_delete_message_active">Este încă activ, așa că mai întâi e retras, apoi dispare definitiv. Nu se poate anula.</string>
+    <string name="advert_confirm_delete_message">Dispare de pe OLX definitiv — fotografii, text, tot. Nu îl mai poți recupera.</string>
+    <string name="advert_confirm_delete_message_active">Este încă activ, așa că mai întâi e retras, apoi dispare definitiv. Nu îl mai poți recupera.</string>
     <string name="advert_confirm_delete_action">Șterge definitiv</string>
     <string name="advert_confirm_extend_title">Prelungești acest anunț?</string>
     <string name="advert_confirm_extend_message">Anunțul tău primește mai mult timp înainte să expire.</string>
@@ -447,7 +447,7 @@
     <string name="advert_action_done_edit">Modificările tale au fost trimise la OLX.</string>
     <string name="advert_action_done_edit_moderated">Trimis la OLX. Modificarea este în verificare, apoi anunțul redevine activ.</string>
     <string name="advert_action_failed">OLX a refuzat cererea: %1$s</string>
-    <string name="advert_action_needs_reconnect">Trebuie să reconectezi %1$s pe OLX înainte să modifici acest anunț.</string>
+    <string name="advert_action_needs_reconnect">Trebuie să reconectezi %1$s înainte să modifici acest anunț.</string>
     <string name="advert_action_failed_generic">Nu am putut contacta OLX pentru asta. Mai încearcă peste puțin timp.</string>
     <string name="advert_delete_partial">E retras, dar nu șters. Încearcă să-l ștergi din nou.</string>
 
@@ -496,7 +496,7 @@
     <string name="messages_load_failed">Nu am putut încărca mesajele.</string>
     <string name="messages_listing_fallback">Anunțul tău</string>
     <string name="messages_listing_deleted">Anunț șters</string>
-    <string name="messages_thread_started">Începută %1$s</string>
+    <string name="messages_thread_started">Primul mesaj: %1$s</string>
     <string name="messages_mark_as_read">Marchează ca citit</string>
     <string name="messages_select_conversation">Alege o conversație ca s-o citești aici</string>
     <string name="time_just_now">chiar acum</string>

@@ -35,7 +35,7 @@
 
     <!-- Analytics Consent -->
     <string name="consent_title">Ще помогнеш ли да подобрим SellSnap?</string>
-    <string name="consent_message">Споделяй анонимни данни за използването и сривовете, за да отстраняваме грешки и да правим SellSnap по-добър. По подразбиране е изключено и никога не включва снимките или съдържанието на обявите ти — можеш да го промениш по всяко време в Профила.</string>
+    <string name="consent_message">Споделяй анонимни данни за използването и сривовете, за да отстраняваме грешки и да правим SellSnap по-добър. По подразбиране споделянето е изключено и никога не включва снимките или съдържанието на обявите ти — можеш да промениш това по всяко време в Профила.</string>
     <string name="consent_allow">Разреши</string>
     <string name="consent_decline">Не сега</string>
 
@@ -62,7 +62,7 @@
     <string name="validation_error_title_too_short">Заглавието трябва да е поне 10 знака</string>
     <string name="validation_error_desc_too_short">Описанието трябва да е поне 40 знака</string>
     <string name="validation_error_no_category">Избери категория</string>
-    <string name="validation_error_no_location">Добави местоположение</string>
+    <string name="validation_error_no_location">Избери местоположение</string>
     <string name="min_characters">Поне %1$d знака, моля</string>
     <string name="character_count_range">%1$d/%2$d</string>
     <string name="images_carousel_counter">%1$d/%2$d</string>
@@ -96,8 +96,8 @@
     <string name="profile_olx_account">OLX акаунт</string>
     <string name="profile_country_title">Държава</string>
     <string name="profile_country_subtitle">Пишем обявите и предлагаме цени за този пазар на OLX.</string>
-    <string name="profile_location_title">Откъде продаваш</string>
-    <string name="profile_location_subtitle">Ще го използваме като местоположение по подразбиране за следващите ти обяви.</string>
+    <string name="profile_location_title">Къде продаваш</string>
+    <string name="profile_location_subtitle">Ще използваме това място по подразбиране за следващите ти обяви.</string>
     <string name="profile_theme_title">Тема</string>
     <string name="profile_theme_subtitle">Избери как изглежда SellSnap на това устройство.</string>
     <string name="profile_theme_system">Системна</string>
@@ -193,7 +193,7 @@
     <!-- AI Processing -->
     <string name="ai_creating_ad_title">Готвим обявата ти</string>
     <string name="ai_analyzing_photo">Разглеждаме снимките ти и пишем перфектното заглавие, описание и цена…</string>
-    <string name="ai_step_uploading_photos">Качване на снимки</string>
+    <string name="ai_step_uploading_photos">Качваме снимките</string>
     <string name="ai_step_analyzing_image">Разглеждаме снимките ти</string>
     <string name="ai_step_preparing_guest_ad">Подреждаме всичко</string>
     <string name="ai_step_generating_title">Измисляме заглавие</string>
@@ -295,7 +295,7 @@
     <string name="error_photo_different_items">Изглежда, че на снимките има различни предмети. Премахни снимките на тези, които не продаваш.</string>
     <string name="error_regenerate_description_failed">Не успяхме да генерираме описанието отново. Опитай пак.</string>
     <string name="dictate_pill">Диктувай</string>
-    <string name="dictate_pill_listening">Слушам… докосни за стоп</string>
+    <string name="dictate_pill_listening">Слушаме… докосни за стоп</string>
     <string name="error_dictation_permission">Разреши достъп до микрофона, за да диктуваш.</string>
     <string name="error_dictation_failed">Не те чухме. Опитай пак.</string>
     <string name="polish_sheet_placeholder">напр. направи го по-кратко, спомени безплатна доставка</string>
@@ -324,7 +324,7 @@
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Публикувано! 🎉</string>
     <string name="publish_success_subtitle">Обявата ти е в OLX. Първите прегледи трябва да дойдат до 10–15 минути.</string>
-    <string name="publish_success_subtitle_new">Обявата ти е на бърза проверка и се публикува след нея.</string>
+    <string name="publish_success_subtitle_new">Обявата ти минава бърза проверка и после ще се появи в OLX.</string>
     <string name="publish_success_subtitle_limited">Обявата е готова! Ще ти трябва OLX пакет, за да я активираш.</string>
     <string name="publish_success_listing_url_label">Линк към обявата</string>
     <string name="publish_success_status_label">Статус</string>
@@ -358,7 +358,7 @@
     <string name="category_picker_select_label">ИЗБЕРИ</string>
     <string name="profile_accounts_section_title">Акаунти</string>
     <string name="profile_account_active_badge">АКТИВЕН</string>
-    <string name="account_needs_reconnect_badge">Свържи отново</string>
+    <string name="account_needs_reconnect_badge">Изтекла връзка</string>
     <string name="account_business_badge">Бизнес</string>
     <string name="profile_account_set_active">Направи активен</string>
     <string name="profile_account_add_button">Добави OLX акаунт</string>
@@ -377,26 +377,26 @@
     <string name="profile_auth_failed_dismiss">Не сега</string>
     <string name="profile_auth_failed_recovery_title">Провери достъпа си в OLX</string>
     <string name="profile_auth_failed_recovery_message">Това са два последователни неуспешни опита. Нов опит носи риск от временно блокиране от OLX — възстанови достъпа си в самия OLX.</string>
-    <string name="profile_auth_failed_recovery_action">Възстановяване на достъп в OLX</string>
+    <string name="profile_auth_failed_recovery_action">Възстанови достъпа си в OLX</string>
     <string name="profile_disconnect_confirm_title">Да премахнем ли %1$s от SellSnap?</string>
     <string name="profile_disconnect_confirm_message">SellSnap вече няма да има достъп до този акаунт от това устройство. Публикуваните обяви остават в OLX, а самият ти OLX акаунт не се закрива и не се изтрива.</string>
     <string name="profile_disconnect_confirm_olx_link">Управление на свързаните приложения в OLX</string>
     <string name="profile_disconnect_confirm_action">Премахни</string>
     <string name="profile_disconnect_confirm_cancel">Отказ</string>
     <string name="profile_reconnect_account_action">Свържи отново %1$s</string>
-    <string name="publish_target_account_label">Публикувай в</string>
+    <string name="publish_target_account_label">Акаунт</string>
     <string name="publish_target_account_fallback_name">OLX акаунт</string>
     <string name="publish_target_account_picker_title">Избери акаунт</string>
     <string name="publish_target_account_picker_subtitle">Новите обяви ще се публикуват в акаунта, който избереш тук.</string>
-    <string name="publish_success_target_account">Публикувано в %1$s</string>
+    <string name="publish_success_target_account">Публикувано от %1$s</string>
     <string name="error_publish_account_mismatch">По време на публикуването акаунтът се смени, затова нищо не се публикува. Опитай пак.</string>
     <string name="error_publish_needs_reconnect">Свържи отново %1$s, за да публикуваш.</string>
     <string name="action_reconnect_target_account">Свържи отново %1$s</string>
     <string name="my_ads_header_subtitle_account">Обяви на %1$s.</string>
     <string name="my_ads_empty_description_account">Все още няма обяви на %1$s.</string>
-    <string name="my_ads_account_fallback_name">твоя акаунт</string>
+    <string name="my_ads_account_fallback_name">OLX акаунт</string>
     <string name="my_ads_reconnect_title">Свържи отново този акаунт</string>
-    <string name="my_ads_reconnect_description">OLX връзката на този акаунт изтече. Свържи се отново, за да видиш обявите му.</string>
+    <string name="my_ads_reconnect_description">OLX връзката на този акаунт изтече. Свържи го отново, за да продължиш.</string>
     <string name="my_ads_load_failed_account">Не успяхме да заредим обявите на %1$s.</string>
 
     <!-- Ad lifecycle -->
@@ -494,7 +494,7 @@
     <string name="messages_load_failed">Не успяхме да заредим съобщенията.</string>
     <string name="messages_listing_fallback">Твоята обява</string>
     <string name="messages_listing_deleted">Изтрита обява</string>
-    <string name="messages_thread_started">Започнат %1$s</string>
+    <string name="messages_thread_started">Започна %1$s</string>
     <string name="messages_mark_as_read">Маркирай като прочетено</string>
     <string name="messages_select_conversation">Избери разговор, за да го прочетеш тук</string>
     <string name="time_just_now">току-що</string>

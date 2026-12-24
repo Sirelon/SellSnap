@@ -105,7 +105,7 @@
     <string name="profile_theme_dark">Қараңғы</string>
     <string name="profile_logout">Ажырату</string>
     <string name="profile_delete_account_data">SellSnap аккаунт деректерін жою</string>
-    <string name="profile_delete_account_data_title">SellSnap аккаунт деректерін жою керек пе?</string>
+    <string name="profile_delete_account_data_title">SellSnap аккаунт деректерін жоямыз ба?</string>
     <string name="profile_delete_account_data_message">Бұл осы құрылғыдан сақталған OLX байланысын, жергілікті профиль кэшін, қонақ сессиясын, сату орнын, таңдалған елді және қараламалардағы фотоларды жояды. OLX аккаунтың жойылмайды.</string>
     <string name="profile_delete_account_data_confirm">Деректерді жою</string>
     <string name="profile_delete_account_data_cancel">Бас тарту</string>
@@ -216,9 +216,9 @@
 
     <!-- Permission Dialogs -->
     <string name="camera_rationale_title">Камераны пайдалануға рұқсат ете аласың ба?</string>
-    <string name="camera_rationale_message">OLX хабарландырулары үшін заттарыңның фотосын түсіру керек. Жалғастыру үшін рұқсат бер.</string>
+    <string name="camera_rationale_message">Камера OLX хабарландыруларына заттарыңды суретке түсіру үшін керек. Жалғастыру үшін рұқсат бер.</string>
     <string name="camera_settings_title">Параметрлерден камераны қос</string>
-    <string name="camera_settings_message_ios">Камера бұғатталған. «Реттеулер» → «Құпиялылық және қауіпсіздік» → «Камера» бөліміне өтіп, SellSnap-ты қос.</string>
+    <string name="camera_settings_message_ios">Камера бұғатталған. «Параметрлерді ашу» түймесін басып, «Камера» дегенді қос.</string>
     <string name="camera_settings_message_android">Камера бұғатталған. Қолданба параметрлерін ашып, SellSnap үшін қос.</string>
     <string name="not_now">Кейінірек</string>
     <string name="open_settings">Параметрлерді ашу</string>
@@ -241,7 +241,7 @@
     <string name="publish_confirm_back">Күте тұр, өңдейін</string>
     <string name="publish_confirm_photo_removed">Фото жойылды</string>
     <string name="publish_confirm_undo_remove_photo">Қайтару</string>
-    <string name="preview_back_info_title">Бұл хабарландыруды жабу керек пе?</string>
+    <string name="preview_back_info_title">Хабарландыруды жабамыз ба?</string>
     <string name="preview_back_info_message">Жариялағанша ол өзгерістеріңмен бірге Қараламаларда сақталады.</string>
     <string name="preview_back_info_stay">Өңдеуді жалғастыру</string>
     <string name="preview_back_info_leave">Жабу</string>
@@ -366,10 +366,10 @@
     <string name="profile_active_account_details_title">Белсенді аккаунт деректері</string>
     <string name="profile_add_account_confirm_title">OLX аккаунтын қосу</string>
     <string name="profile_add_account_confirm_subtitle">%1$s сайтында аккаунт қосасың. Басқа аккаунттарың қосылған күйінде қалады — олардан шығудың қажеті жоқ.</string>
-    <string name="profile_add_account_confirm_note">Кіру OLX-тің өз бетінде орындалады — SellSnap құпия сөзіңді ешқашан көрмейді.</string>
+    <string name="profile_add_account_confirm_note">OLX-ке оның өз сайтында кіресің — SellSnap құпия сөзіңді ешқашан көрмейді.</string>
     <string name="profile_add_account_confirm_continue">OLX-ке өту</string>
     <string name="profile_add_account_confirm_cancel">Бас тарту</string>
-    <string name="profile_add_account_duplicate_message">Сен қазірдің өзінде %1$s ретінде қосылғансың. Басқа аккаунт қосу үшін алдымен OLX-те осы аккаунттан шығып, қайталап көр.</string>
+    <string name="profile_add_account_duplicate_message">Бұл аккаунт бұрыннан қосылған: %1$s. Басқа аккаунт қосу үшін алдымен OLX-те осы аккаунттан шығып, қайталап көр.</string>
     <string name="profile_auth_failed_title">Аккаунтты қосу мүмкін болмады</string>
     <string name="profile_auth_failed_message">OLX бірнеше сәтсіз әрекеттен кейін кіруді уақытша бұғаттайды — қайталап көрмес бұрын OLX-тегі деректеріңді тексер.</string>
     <string name="profile_auth_failed_retry_countdown">%1$d секундтан кейін қайталау</string>
@@ -385,18 +385,18 @@
     <string name="profile_disconnect_confirm_cancel">Бас тарту</string>
     <string name="profile_reconnect_account_action">Қайта қосу: %1$s</string>
     <string name="publish_target_account_label">Жариялау аккаунты</string>
-    <string name="publish_target_account_fallback_name">Сенің OLX аккаунтың</string>
+    <string name="publish_target_account_fallback_name">OLX аккаунтың</string>
     <string name="publish_target_account_picker_title">Аккаунтты таңдау</string>
     <string name="publish_target_account_picker_subtitle">Жаңа хабарландырулар осында таңдаған аккаунтқа жарияланады.</string>
     <string name="publish_success_target_account">Аккаунт: %1$s</string>
     <string name="error_publish_account_mismatch">Жариялау кезінде аккаунт өзгерді, сондықтан ешнәрсе жарияланбады. Қайталап көр.</string>
     <string name="error_publish_needs_reconnect">Жариялау алдында %1$s қайта қосылуы керек.</string>
     <string name="action_reconnect_target_account">Қайта қосу: %1$s</string>
-    <string name="my_ads_header_subtitle_account">Хабарландырулар: %1$s</string>
-    <string name="my_ads_empty_description_account">%1$s: әзірге хабарландыру жоқ.</string>
+    <string name="my_ads_header_subtitle_account">Аккаунт: %1$s</string>
+    <string name="my_ads_empty_description_account">Аккаунт: %1$s</string>
     <string name="my_ads_account_fallback_name">OLX аккаунтың</string>
     <string name="my_ads_reconnect_title">Бұл аккаунтты қайта қос</string>
-    <string name="my_ads_reconnect_description">Бұл аккаунттың OLX байланысы аяқталды. Хабарландыруларын көру үшін қайта қос.</string>
+    <string name="my_ads_reconnect_description">Бұл аккаунттың OLX-пен байланысы үзілді. Жалғастыру үшін оны қайта қос.</string>
     <string name="my_ads_load_failed_account">%1$s: хабарландыруларды жүктеу мүмкін болмады.</string>
 
     <!-- Ad lifecycle -->
@@ -406,7 +406,7 @@
     <string name="advert_action_deactivate">Тоқтата тұру</string>
     <string name="advert_action_reactivate">Қайта жариялау</string>
     <string name="advert_action_delete">OLX-тен жою</string>
-    <string name="advert_action_in_progress">Орындалуда…</string>
+    <string name="advert_action_in_progress">Сәл күте тұр…</string>
 
     <!-- Ad lifecycle — states with nothing to act on. Each says what OLX is doing, not what the app can't do. -->
     <string name="advert_state_needs_payment">OLX бұл хабарландыруды сатып алушыларға көрсетпес бұрын төлемді күтіп тұр. Төлемді OLX-те жасай аласың.</string>
@@ -474,7 +474,7 @@
     <string name="advert_stats_failed">OLX-тен сандарды жүктей алмадық.</string>
     <string name="advert_stats_hint_low_views">Оны аз адам табады. Тақырып, санат немесе баға сатып алушылардың іздеуіне сай келмей тұрған сияқты.</string>
     <string name="advert_stats_hint_no_calls">Қаралым жеткілікті, бірақ ешкім сұрамайды. Әдетте бұған фотолар немесе баға себеп болады.</string>
-    <string name="advert_stats_hint_close">Адамдар қызығып, сақтап қойып жатыр. Баға дұрысқа жақын — сәл түсірсең немесе біраз күтсең, жетіп қалар.</string>
+    <string name="advert_stats_hint_close">Адамдар қызығып жатыр. Баға дұрысқа жақын — сәл түсірсең немесе біраз күтсең, сатылып қалар.</string>
 
     <!-- Ad lifecycle — edit -->
     <string name="advert_edit_title">Хабарландыруды өңдеу</string>
@@ -497,7 +497,7 @@
     <string name="messages_thread_started">Басталды: %1$s</string>
     <string name="messages_mark_as_read">Оқылды деп белгілеу</string>
     <string name="messages_select_conversation">Осында оқу үшін чатты таңда</string>
-    <string name="time_just_now">дәл қазір</string>
+    <string name="time_just_now">жаңа ғана</string>
     <plurals name="time_minutes_ago">
         <item quantity="one">%1$d мин бұрын</item>
         <item quantity="other">%1$d мин бұрын</item>

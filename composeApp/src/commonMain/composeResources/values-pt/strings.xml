@@ -1,7 +1,7 @@
 <resources>
     <!-- OLX Country Picker -->
     <string name="olx_country_picker_title">Escolha o seu país</string>
-    <string name="olx_country_picker_subtitle">Vamos levá-lo ao site OLX do seu país</string>
+    <string name="olx_country_picker_subtitle">Vamos usar o OLX do seu país</string>
     <string name="olx_country_picker_select_prompt">Selecione um país</string>
     <string name="olx_country_picker_continue">Continuar</string>
 
@@ -34,8 +34,8 @@
     <string name="or_divider">ou</string>
 
     <!-- Analytics Consent -->
-    <string name="consent_title">Ajudar a melhorar o SellSnap?</string>
-    <string name="consent_message">Partilhe dados analíticos de utilização anónimos e relatórios de falhas para nos ajudar a corrigir erros e melhorar o SellSnap. Está desativado por predefinição e nunca inclui as suas fotos ou o conteúdo dos anúncios — pode alterar isto a qualquer momento em Perfil.</string>
+    <string name="consent_title">Quer ajudar a melhorar o SellSnap?</string>
+    <string name="consent_message">Partilhe dados analíticos de utilização anónimos e relatórios de falhas para nos ajudar a corrigir erros e melhorar o SellSnap. A partilha está desativada por predefinição e nunca inclui as suas fotos nem o conteúdo dos anúncios — pode alterar isto a qualquer momento em Perfil.</string>
     <string name="consent_allow">Permitir</string>
     <string name="consent_decline">Agora não</string>
 
@@ -84,7 +84,7 @@
     <string name="profile_field_status">Estado</string>
     <string name="profile_field_phone">Telefone</string>
     <string name="profile_field_business">Empresa</string>
-    <string name="profile_field_created_at">Criado em</string>
+    <string name="profile_field_created_at">Conta criada em</string>
     <string name="profile_field_last_login_at">Último acesso</string>
     <string name="profile_screen_title">Perfil</string>
     <string name="settings_screen_title">Definições</string>
@@ -140,7 +140,7 @@
     <string name="notification_channel_updates">Atualizações do SellSnap</string>
 
     <!-- My OLX Ads -->
-    <string name="nav_my_ads">Os meus anúncios</string>
+    <string name="nav_my_ads">Anúncios</string>
     <string name="my_ads_screen_title">Os meus anúncios OLX</string>
     <string name="my_ads_screen_subtitle">Os seus anúncios OLX, todos num só lugar.</string>
     <string name="my_ads_empty_title">Ainda sem anúncios OLX</string>
@@ -318,7 +318,7 @@
     <string name="preview_sheet_done">Concluído</string>
     <string name="polish_pill">Melhorar</string>
     <string name="improve_sheet_title">Melhorar o anúncio</string>
-    <string name="improve_sheet_polish">Aperfeiçoar anúncio</string>
+    <string name="improve_sheet_polish">Melhorar anúncio</string>
     <string name="improve_sheet_regenerate">Gerar de novo a partir das fotos</string>
 
     <!-- Publish Success Screen -->
@@ -393,10 +393,10 @@
     <string name="error_publish_needs_reconnect">Ligue novamente a conta %1$s para poder publicar.</string>
     <string name="action_reconnect_target_account">Ligar novamente a conta %1$s</string>
     <string name="my_ads_header_subtitle_account">Anúncios da conta %1$s.</string>
-    <string name="my_ads_empty_description_account">Ainda sem anúncios na conta %1$s.</string>
+    <string name="my_ads_empty_description_account">Os anúncios da conta %1$s vão aparecer aqui.</string>
     <string name="my_ads_account_fallback_name">OLX</string>
     <string name="my_ads_reconnect_title">Ligue novamente esta conta</string>
-    <string name="my_ads_reconnect_description">A ligação desta conta ao OLX expirou. Ligue-a novamente para ver os anúncios.</string>
+    <string name="my_ads_reconnect_description">A ligação desta conta ao OLX expirou. Ligue-a novamente para continuar.</string>
     <string name="my_ads_load_failed_account">Não foi possível carregar os anúncios da conta %1$s.</string>
 
     <!-- Ad lifecycle -->
@@ -417,8 +417,8 @@
     <!-- Ad lifecycle — confirmations. Every one says what happens on OLX. -->
     <string name="advert_confirm_deactivate_message">Os compradores deixam de o ver. Pode reativá-lo quando quiser.</string>
     <string name="advert_confirm_delete_title">Eliminar este anúncio do OLX?</string>
-    <string name="advert_confirm_delete_message">Desaparece do OLX para sempre — fotos, texto, tudo. Não pode ser desfeito.</string>
-    <string name="advert_confirm_delete_message_active">Ainda está ativo, por isso é retirado primeiro e depois desaparece para sempre. Não pode ser desfeito.</string>
+    <string name="advert_confirm_delete_message">Desaparece do OLX para sempre — fotos, texto, tudo. Não há como voltar atrás.</string>
+    <string name="advert_confirm_delete_message_active">Ainda está ativo, por isso é retirado primeiro e depois desaparece para sempre. Não há como voltar atrás.</string>
     <string name="advert_confirm_delete_action">Eliminar permanentemente</string>
     <string name="advert_confirm_extend_title">Prolongar este anúncio?</string>
     <string name="advert_confirm_extend_message">O seu anúncio ganha mais tempo antes de expirar.</string>
@@ -429,10 +429,10 @@
     <string name="advert_confirm_cancel">Cancelar</string>
 
     <!-- Ad lifecycle — did it sell? OLX requires this answer before it will take a listing down. -->
-    <string name="advert_sold_prompt_title">Vendeu?</string>
+    <string name="advert_sold_prompt_title">Vendeu o artigo?</string>
     <string name="advert_sold_prompt_message">O OLX pergunta isto antes de retirar um anúncio.</string>
-    <string name="advert_sold_prompt_yes">Sim, vendeu</string>
-    <string name="advert_sold_prompt_no">Não, não vendeu</string>
+    <string name="advert_sold_prompt_yes">Sim, vendi</string>
+    <string name="advert_sold_prompt_no">Não, não vendi</string>
     <string name="advert_sold_price_title">Por quanto vendeu?</string>
     <string name="advert_sold_price_message">Só fica visível para si. Ajuda o SellSnap a sugerir um preço melhor no próximo artigo.</string>
     <string name="advert_sold_price_label">Preço de venda</string>
@@ -445,9 +445,9 @@
     <string name="advert_action_done_delete">Eliminado do OLX.</string>
     <string name="advert_action_done_extend">Prolongado no OLX.</string>
     <string name="advert_action_done_edit">As suas alterações foram enviadas ao OLX.</string>
-    <string name="advert_action_done_edit_moderated">Enviado ao OLX. Estão a rever a alteração antes de voltar a ficar ativo.</string>
+    <string name="advert_action_done_edit_moderated">Enviado ao OLX. O anúncio volta a ficar ativo depois de a alteração ser revista.</string>
     <string name="advert_action_failed">O OLX recusou esse pedido: %1$s</string>
-    <string name="advert_action_needs_reconnect">Ligue novamente a conta %1$s ao OLX para poder alterar este anúncio.</string>
+    <string name="advert_action_needs_reconnect">Ligue novamente a conta %1$s para poder alterar este anúncio.</string>
     <string name="advert_action_failed_generic">Não foi possível contactar o OLX para isso. Tente novamente daqui a pouco.</string>
     <string name="advert_delete_partial">Está retirado, mas não eliminado. Tente eliminar novamente.</string>
 
@@ -463,7 +463,7 @@
         <item quantity="one">%1$d mensagem não lida</item>
         <item quantity="other">%1$d mensagens não lidas</item>
     </plurals>
-    <string name="advert_extend_unavailable">Só pode prolongar isto no OLX, não aqui.</string>
+    <string name="advert_extend_unavailable">Só pode prolongar este anúncio no OLX, não aqui.</string>
 
     <!-- Ad lifecycle — statistics -->
     <string name="advert_stats_title">Como está a correr</string>
@@ -494,7 +494,7 @@
     <string name="messages_load_failed">Não foi possível carregar as mensagens.</string>
     <string name="messages_listing_fallback">O seu anúncio</string>
     <string name="messages_listing_deleted">Anúncio eliminado</string>
-    <string name="messages_thread_started">Iniciada %1$s</string>
+    <string name="messages_thread_started">Início: %1$s</string>
     <string name="messages_mark_as_read">Marcar como lida</string>
     <string name="messages_select_conversation">Escolha uma conversa para a ler aqui</string>
     <string name="time_just_now">agora mesmo</string>
