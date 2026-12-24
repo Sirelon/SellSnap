@@ -6,7 +6,7 @@
       "scene": "listing_ready",
       "theme": "light",
       "copy": "hero",
-      "why": "The finished listing: real photos, the AI-written title, 'Done in 14 seconds' banner and the Publish on OLX button. 'Sell faster with AI / Photo in, listing out' is exactly this state."
+      "why": "The finished listing: real photos, the AI-written title, 'Ready in 14 seconds' on the photo and the Publish on OLX button. 'Sell faster with AI / Snap it. We'll list it.' is exactly this state."
     },
     {
       "id": "new-listing",
@@ -20,7 +20,7 @@
       "scene": "ai_writing",
       "theme": "light",
       "copy": "ai_writes",
-      "why": "The AI progress screen ticking off title, description and price on its own; the real run takes ~14 s ('Done in 14 seconds' on the next screen), so 'in seconds' is true."
+      "why": "The AI progress screen ticking off title, description and price on its own; the real run takes ~14 s ('Ready in 14 seconds' on the next screen), so 'in seconds' is true."
     },
     {
       "id": "review",
@@ -64,7 +64,7 @@
       "scene": "listing_ready",
       "theme": "light",
       "copy": "hero",
-      "why": "Tablet two-pane preview: the photos on the left, the AI-written title, description and price on the right with 'Done in 14 seconds' and Publish on OLX: 'Sell faster with AI / Photo in, listing out'."
+      "why": "Tablet two-pane preview: the photos on the left, the AI-written title, description and price on the right with 'Ready in 14 seconds' and Publish on OLX: 'Sell faster with AI / Snap it. We'll list it.'."
     },
     {
       "id": "new-listing",
@@ -78,7 +78,7 @@
       "scene": "ai_writing",
       "theme": "light",
       "copy": "ai_writes",
-      "why": "The AI progress screen ticking off title, description and price on its own; the real run takes ~14 s ('Done in 14 seconds' on the next screen), so 'in seconds' is true."
+      "why": "The AI progress screen ticking off title, description and price on its own; the real run takes ~14 s ('Ready in 14 seconds' on the next screen), so 'in seconds' is true."
     },
     {
       "id": "my-ads",
@@ -108,7 +108,7 @@
       "scene": "listing_ready",
       "theme": "light",
       "copy": "hero",
-      "why": "The finished listing: real photos, the AI-written title, 'Done in 14 seconds' banner and the Publish on OLX button. 'Sell faster with AI / Photo in, listing out' is exactly this state.",
+      "why": "The finished listing: real photos, the AI-written title, 'Ready in 14 seconds' on the photo and the Publish on OLX button. 'Sell faster with AI / Snap it. We'll list it.' is exactly this state.",
       "display": "inner"
     },
     {
@@ -124,7 +124,7 @@
       "scene": "ai_writing",
       "theme": "light",
       "copy": "ai_writes",
-      "why": "The AI progress screen ticking off title, description and price on its own; the real run takes ~14 s ('Done in 14 seconds' on the next screen), so 'in seconds' is true.",
+      "why": "The AI progress screen ticking off title, description and price on its own; the real run takes ~14 s ('Ready in 14 seconds' on the next screen), so 'in seconds' is true.",
       "display": "inner"
     },
     {

@@ -36,7 +36,7 @@
   "en": {
     "hero": {
       "headline": "Sell faster\nwith AI",
-      "sub": "Photo in, listing out"
+      "sub": "Snap it. We'll list it."
     },
     "new_listing": {
       "headline": "New listing\nin a minute",
@@ -70,7 +70,7 @@
   "pl": {
     "hero": {
       "headline": "Sprzedawaj\nszybciej z AI",
-      "sub": "Zdjęcie na wejściu, ogłoszenie na wyjściu"
+      "sub": "Sfotografuj. My się tym zajmiemy."
     },
     "new_listing": {
       "headline": "Nowe ogłoszenie\nw minutę",
@@ -104,7 +104,7 @@
   "ro": {
     "hero": {
       "headline": "Vinde mai repede\ncu AI",
-      "sub": "Foto la intrare, anunț la ieșire"
+      "sub": "Fotografiază. Noi facem anunțul."
     },
     "new_listing": {
       "headline": "Anunț nou\nîntr-un minut",
@@ -138,7 +138,7 @@
   "bg": {
     "hero": {
       "headline": "Продавайте\nпо-бързо с AI",
-      "sub": "Снимка на входа, обява на изхода"
+      "sub": "Снимайте го. Ние го публикуваме."
     },
     "new_listing": {
       "headline": "Нова обява\nза минута",
@@ -172,7 +172,7 @@
   "pt": {
     "hero": {
       "headline": "Venda mais rápido\ncom IA",
-      "sub": "Foto na entrada, anúncio na saída"
+      "sub": "Fotografe. Nós tratamos do anúncio."
     },
     "new_listing": {
       "headline": "Novo anúncio\nnum minuto",
