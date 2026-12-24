@@ -1398,6 +1398,8 @@ class PreviewAdViewModel internal constructor(
             setState {
                 it.copy(
                     aiFilledAttributes = filled,
+                    // The seller confirmed the other item's values, not these.
+                    confirmedAiPicks = emptySet(),
                     categoryLabel = categoryLabel,
                     selectedCategory = category,
                     attributeItems = attributes.map { attribute ->
