@@ -25,6 +25,7 @@
     <string name="continue_with_olx">Continue with OLX</string>
     <string name="terms_privacy_prefix">By continuing, you're cool with our </string>
     <string name="terms_of_service">Terms of Service</string>
+    <string name="terms_privacy_and">and</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="keyboard_done_action">Done</string>
     <string name="or_divider">or</string>
@@ -216,7 +217,7 @@
     <string name="camera_rationale_title">Mind if we use the camera?</string>
     <string name="camera_rationale_message">We use it to snap your items for OLX listings. Allow access to keep going.</string>
     <string name="camera_settings_title">Turn on the camera in settings</string>
-    <string name="camera_settings_message_ios">Camera's blocked. Head to Settings → Privacy → Camera and switch SellSnap on.</string>
+    <string name="camera_settings_message_ios">Camera's blocked. Head to Settings → Privacy &amp; Security → Camera and switch SellSnap on.</string>
     <string name="camera_settings_message_android">Camera's blocked. Open app settings and turn it on for SellSnap.</string>
     <string name="not_now">Not now</string>
     <string name="open_settings">Open settings</string>
@@ -329,7 +330,7 @@
     <string name="publish_success_status_new">Under review</string>
     <string name="publish_success_status_new_caption">Goes live after moderation</string>
     <string name="publish_success_status_limited">Limited</string>
-    <string name="publish_success_status_limited_caption">Grab a packet on OLX to activate it</string>
+    <string name="publish_success_status_limited_caption">Grab a package on OLX to activate it</string>
     <string name="publish_success_status_unknown">Pending</string>
     <string name="publish_success_status_unknown_caption">Check it out on OLX</string>
     <string name="publish_success_total_time_label">Total time</string>

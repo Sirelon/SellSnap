@@ -7,45 +7,46 @@
 
     <!-- OnBoarding & Authentication -->
     <string name="welcome_to_sellsnap">Bună, bine ai venit în SellSnap 👋</string>
-    <string name="welcome_subtitle">Fotografie intrată, anunț ieșit — AI face tastarea.</string>
+    <string name="welcome_subtitle">Faci o poză, primești un anunț — AI scrie tot.</string>
     <string name="why_connect_olx">De ce să conectezi contul OLX?</string>
-    <string name="benefit_publish">Publică direct pe OLX — fără copiat-lipit</string>
+    <string name="benefit_publish">Publică direct pe OLX — fără copy-paste</string>
     <string name="benefit_sync">Anunțurile tale rămân sincronizate, automat</string>
     <string name="benefit_manage">Toate anunțurile într-un singur loc</string>
     <string name="continue_as_guest">Încearcă fără cont</string>
-    <string name="guest_description">Poți crea anunțul și copia textul — va trebui doar să îl lipești singur în OLX.</string>
+    <string name="guest_description">Poți crea anunțul și copia textul — va trebui doar să îl lipești chiar tu pe OLX.</string>
     <string name="olx_login_closed_title">Continui fără OLX?</string>
-    <string name="guest_connect_olx_cta">Conectează OLX pentru a posta dintr-o atingere</string>
+    <string name="guest_connect_olx_cta">Conectează OLX ca să publici dintr-o atingere</string>
     <string name="guest_open_olx">Deschide OLX</string>
-    <string name="guest_connect_prompt_title">Postează dintr-o atingere</string>
-    <string name="guest_connect_prompt_body">Ai copiat 3 anunțuri. Conectează-ți contul OLX și SellSnap le poate posta pentru tine.</string>
+    <string name="guest_connect_prompt_title">Publică dintr-o atingere</string>
+    <string name="guest_connect_prompt_body">Ai copiat 3 anunțuri. Conectează-ți contul OLX și SellSnap le poate publica pentru tine.</string>
     <string name="guest_connect_prompt_connect">Conectează OLX</string>
     <string name="generate_ad_guest_connect_hint">Acum ești în modul oaspete — conectează OLX oricând din Profil, ca să publici dintr-o atingere.</string>
     <string name="generate_ad_reconnect_hint">Autentificarea ta în OLX a expirat. Poți crea în continuare anunțuri — reconectează-te pentru a le publica.</string>
     <string name="continue_with_olx">Continuă cu OLX</string>
     <string name="terms_privacy_prefix">Continuând, ești de acord cu </string>
     <string name="terms_of_service">Termenii de serviciu</string>
+    <string name="terms_privacy_and">și</string>
     <string name="privacy_policy">Politica de confidențialitate</string>
     <string name="keyboard_done_action">Gata</string>
     <string name="or_divider">sau</string>
 
     <!-- Analytics Consent -->
     <string name="consent_title">Ne ajuți să îmbunătățim SellSnap?</string>
-    <string name="consent_message">Distribuie date analitice anonime de utilizare și rapoarte de erori ca să putem remedia probleme și să facem SellSnap mai bun. Este dezactivat implicit și nu include niciodată fotografiile tale sau conținutul anunțurilor — poți schimba oricând din Profil.</string>
+    <string name="consent_message">Trimite-ne date anonime de utilizare și rapoarte de erori, ca să putem rezolva problemele și să facem SellSnap mai bun. Opțiunea este dezactivată implicit și nu include niciodată fotografiile tale sau conținutul anunțurilor — o poți schimba oricând din Profil.</string>
     <string name="consent_allow">Permite</string>
     <string name="consent_decline">Nu acum</string>
 
     <!-- Onboarding Screen Steps -->
     <string name="onboarding_step1_title">Fotografiază 📸</string>
-    <string name="onboarding_step1_subtitle">Îndreaptă, fotografiază, gata. Orice vrei să vinzi — ne ocupăm noi de restul.</string>
+    <string name="onboarding_step1_subtitle">Îndreaptă camera, fotografiază, gata. Orice vrei să vinzi — ne ocupăm noi de restul.</string>
     <string name="onboarding_step2_title">AI scrie pentru tine ✍️</string>
     <string name="onboarding_step2_subtitle">Un titlu, o descriere și un preț corect — gata înainte să se răcească cafeaua.</string>
     <string name="onboarding_step3_title">Publică dintr-o atingere 🚀</string>
-    <string name="onboarding_step3_subtitle">O atingere și anunțul tău e pe OLX. Cumpărătorii, cunoașteți lucrurile.</string>
+    <string name="onboarding_step3_subtitle">O atingere și anunțul tău e pe OLX, în fața cumpărătorilor.</string>
 
     <!-- Generate Ad Screen -->
     <string name="turn_stuff_into_olx_listings">Ai ceva de vândut? Fotografiază. Noi facem anunțul.</string>
-    <string name="snap_photo_ad_desc">Fă o fotografie. AI se ocupă de cuvinte.</string>
+    <string name="snap_photo_ad_desc">Fă o fotografie. AI se ocupă de text.</string>
     <string name="sellsnap_title">SellSnap</string>
     <string name="tips_for_better_photos">Sfaturi foto 📷</string>
     <string name="tip_lighting">Lumină bună = rezultate mai bune</string>
@@ -59,7 +60,7 @@
     <string name="validation_error_desc_too_short">Descrierea trebuie să aibă cel puțin 40 de caractere</string>
     <string name="validation_error_no_category">Alege o categorie</string>
     <string name="validation_error_no_location">Adaugă o locație</string>
-    <string name="min_characters">Cel puțin %1$d caractere, te rugăm</string>
+    <string name="min_characters">Număr minim de caractere: %1$d</string>
     <string name="character_count_range">%1$d/%2$d</string>
     <string name="images_carousel_counter">%1$d/%2$d</string>
     <string name="change_button">Modifică</string>
@@ -69,7 +70,7 @@
     <!-- Photos Section -->
     <string name="add_photo_cd">Adaugă fotografie</string>
     <string name="add_photo_label">Adaugă</string>
-    <string name="remove_photo_cd">Elimină fotografie</string>
+    <string name="remove_photo_cd">Elimină fotografia</string>
     <string name="source_camera">Cameră</string>
     <string name="source_gallery">Galerie</string>
 
@@ -79,7 +80,7 @@
     <string name="profile_field_email">Email</string>
     <string name="profile_field_status">Status</string>
     <string name="profile_field_phone">Telefon</string>
-    <string name="profile_field_business">Business</string>
+    <string name="profile_field_business">Firmă</string>
     <string name="profile_field_created_at">Creat la</string>
     <string name="profile_field_last_login_at">Ultima autentificare</string>
     <string name="profile_screen_title">Profil</string>
@@ -91,7 +92,7 @@
     <string name="profile_guest_description">Conectează OLX pentru a publica din SellSnap — detaliile contului tău vor apărea și ele aici.</string>
     <string name="profile_olx_account">Cont OLX</string>
     <string name="profile_country_title">Țară</string>
-    <string name="profile_country_subtitle">Anunțurile sunt scrise și evaluate pentru această piață OLX.</string>
+    <string name="profile_country_subtitle">Scriem anunțurile și sugerăm prețuri pentru această piață OLX.</string>
     <string name="profile_location_title">Locație de vânzare</string>
     <string name="profile_location_subtitle">O vom folosi ca locație implicită pentru următoarele anunțuri.</string>
     <string name="profile_theme_title">Temă</string>
@@ -102,12 +103,12 @@
     <string name="profile_logout">Deconectează</string>
     <string name="profile_delete_account_data">Șterge datele contului SellSnap</string>
     <string name="profile_delete_account_data_title">Ștergi datele contului SellSnap?</string>
-    <string name="profile_delete_account_data_message">Aceasta elimină conexiunea OLX salvată, memoria cache locală a profilului, sesiunea de oaspete, locația de vânzare, țara selectată și fotografiile din ciornă de pe acest dispozitiv. Nu șterge contul tău OLX.</string>
+    <string name="profile_delete_account_data_message">De pe acest dispozitiv se șterg conexiunea OLX salvată, datele de profil păstrate local, sesiunea de oaspete, locația de vânzare, țara selectată și fotografiile din ciorne. Contul tău OLX nu se șterge.</string>
     <string name="profile_delete_account_data_confirm">Șterge datele</string>
     <string name="profile_delete_account_data_cancel">Anulează</string>
     <string name="profile_privacy_data_title">Confidențialitate și date</string>
-    <string name="profile_analytics_consent_title">Distribuie date analitice de utilizare</string>
-    <string name="profile_analytics_consent_subtitle">Date anonime de utilizare care ne ajută să îmbunătățim SellSnap. Poți schimba oricând.</string>
+    <string name="profile_analytics_consent_title">Trimite date de utilizare</string>
+    <string name="profile_analytics_consent_subtitle">Date anonime de utilizare care ne ajută să îmbunătățim SellSnap. Poți schimba opțiunea oricând.</string>
     <string name="profile_contact_data_request">Contactează-ne despre datele tale</string>
     <string name="profile_not_provided">Nesetat</string>
     <string name="profile_value_yes">Da</string>
@@ -120,7 +121,7 @@
     <string name="whats_new_got_it">Am înțeles</string>
     <string name="whats_new_view_all">Vezi toate actualizările</string>
     <string name="whats_new_installed_badge">Instalată</string>
-    <string name="whats_new_empty_title">Nimic aici încă</string>
+    <string name="whats_new_empty_title">Încă nu e nimic aici</string>
     <string name="whats_new_empty_description">Revino mai târziu pentru notele de lansare.</string>
 
     <!-- Announcements -->
@@ -139,7 +140,7 @@
     <string name="nav_my_ads">Anunțurile mele</string>
     <string name="my_ads_screen_title">Anunțurile mele OLX</string>
     <string name="my_ads_screen_subtitle">Toate anunțurile tale OLX, într-un singur loc.</string>
-    <string name="my_ads_empty_title">Niciun anunț OLX încă</string>
+    <string name="my_ads_empty_title">Încă nu ai anunțuri OLX</string>
     <string name="my_ads_empty_description">Creează primul anunț în SellSnap și va apărea aici după publicare.</string>
     <string name="my_ads_create_listing">Anunț nou</string>
     <string name="my_ads_connect_title">Conectează OLX pentru a-ți vedea anunțurile</string>
@@ -151,7 +152,7 @@
     <string name="my_ads_price_not_set">Prețul nu este setat</string>
     <string name="my_ads_load_failed">Nu s-au putut încărca anunțurile OLX.</string>
     <string name="my_ads_status_active">Activ</string>
-    <string name="my_ads_status_under_review">În curs de revizuire</string>
+    <string name="my_ads_status_under_review">În verificare</string>
     <string name="my_ads_status_needs_payment">De plătit</string>
     <string name="my_ads_status_needs_confirmation">De confirmat</string>
     <string name="my_ads_status_rejected">Respins</string>
@@ -173,16 +174,16 @@
     <string name="new_listing">Anunț nou</string>
     <string name="new_listing_subtitle">Adaugă 1–8 fotografii. Noi ne ocupăm de restul.</string>
     <string name="generic_error_retry">Ceva nu a funcționat. Încearcă din nou.</string>
-    <string name="ai_hint_label">Oferă AI un indiciu (opțional)</string>
+    <string name="ai_hint_label">Dă-i AI-ului un indiciu (opțional)</string>
     <string name="ai_hint_placeholder">ex. Nike Air Max 90, mărimea 42, purtați 2 luni</string>
-    <string name="get_started">Să mergem</string>
+    <string name="get_started">Să începem</string>
     <string name="next">Următorul</string>
 
     <!-- Drafts -->
     <string name="drafts_title">Ciorne</string>
     <string name="drafts_copy_hint">Atinge „Titlu”, „Descriere” sau „Preț” ca să copiezi.</string>
     <string name="drafts_see_all">Vezi toate</string>
-    <string name="drafts_empty">Nicio ciornă încă.</string>
+    <string name="drafts_empty">Încă nu ai ciorne.</string>
     <string name="drafts_remove_cd">Șterge ciorna</string>
     <string name="drafts_removed">Ciornă ștearsă</string>
 
@@ -199,22 +200,22 @@
     <string name="ai_processing_status_done">Gata ✓</string>
     <string name="ai_processing_tip_connect_olx_faster">Sfat pro: conectează OLX și următorul anunț va fi gata de 5× mai repede.</string>
     <string name="ai_processing_tip_good_lighting">Sfat pro: lumina bună = rezultate AI mai clare.</string>
-    <string name="ai_processing_tip_capture_details">Sfat pro: detaliile în prim-plan și uzura ne ajută să scriem un text mai bun.</string>
+    <string name="ai_processing_tip_capture_details">Sfat pro: fotografiile de aproape cu detaliile și semnele de uzură ne ajută să scriem un text mai bun.</string>
     <string name="ai_processing_tip_keep_background_clean">Sfat pro: un fundal curat face produsul să iasă în evidență.</string>
-    <string name="ai_processing_tip_first_photo_matters">Sfat pro: prima fotografie reprezintă 80% din vânzare — fă-o pe cea mai bună 📸</string>
+    <string name="ai_processing_tip_first_photo_matters">Sfat pro: prima fotografie reprezintă 80% din vânzare — alege-o pe cea mai bună 📸</string>
     <string name="ai_processing_tip_reply_fast">Sfat pro: răspunde în decurs de o oră și cumpărătorul e al tău.</string>
     <string name="ai_processing_tip_honesty_sells">Sfat pro: arată zgârieturile — cumpărătorii apreciază sinceritatea.</string>
     <string name="ai_processing_tip_evening_post">Sfat pro: publică seara — atunci cumpărătorii răsfoiesc OLX.</string>
     <string name="ai_processing_tip_include_accessories">Sfat pro: pune cutia sau încărcătorul în cadru — produsul pare mai valoros.</string>
     <string name="ai_processing_tip_scale_reference">Sfat pro: pune o monedă în cadru — cumpărătorii înțeleg imediat dimensiunea.</string>
-    <string name="ai_processing_tip_wipe_item">Sfat pro: șterge produsul înainte de fotografiere — praful apare de două ori mai mare pe cameră.</string>
+    <string name="ai_processing_tip_wipe_item">Sfat pro: curăță produsul înainte să-l fotografiezi — în fotografie, praful se vede de două ori mai tare.</string>
     <string name="ai_processing_tip_daylight">Sfat pro: fotografiază lângă o fereastră — lumina naturală bate orice lampă 💡</string>
 
     <!-- Permission Dialogs -->
     <string name="camera_rationale_title">Putem folosi camera?</string>
     <string name="camera_rationale_message">O folosim pentru a fotografia produsele tale pentru anunțurile OLX. Permite accesul pentru a continua.</string>
     <string name="camera_settings_title">Activează camera în setări</string>
-    <string name="camera_settings_message_ios">Camera este blocată. Mergi la Setări → Confidențialitate → Cameră și activează SellSnap.</string>
+    <string name="camera_settings_message_ios">Camera este blocată. Mergi la Configurări → Intimitate și securitate → Cameră și activează SellSnap.</string>
     <string name="camera_settings_message_android">Camera este blocată. Deschide setările aplicației și activează-o pentru SellSnap.</string>
     <string name="not_now">Nu acum</string>
     <string name="open_settings">Deschide setările</string>
@@ -223,11 +224,11 @@
     <!-- Attributes -->
     <string name="attr_select_placeholder">Alege una…</string>
     <string name="confirm">Confirmă</string>
-    <string name="error_attr_required">Avem nevoie de acesta</string>
+    <string name="error_attr_required">Completează acest câmp</string>
     <string name="error_attr_must_be_numeric">Doar cifre aici</string>
     <string name="error_attr_below_minimum">Minimul este %1$s</string>
     <string name="error_attr_above_maximum">Maximul este %1$s</string>
-    <string name="error_attr_invalid_selection">Acea opțiune nu funcționează</string>
+    <string name="error_attr_invalid_selection">Această opțiune nu este valabilă</string>
     <string name="error_attr_multiple_values_not_allowed">Doar una, te rugăm</string>
 
     <!-- Preview Ad Screen -->
@@ -257,10 +258,10 @@
     <string name="location_rationale_message">Pentru a sugera cel mai apropiat oraș pentru anunțul tău, avem nevoie să îți accesăm locația.</string>
     <string name="location_settings_title">Activează locația în setări</string>
     <string name="location_settings_message_android">Locația este blocată. Deschide setările aplicației și activează-o pentru SellSnap.</string>
-    <string name="location_settings_message_ios">Locația este blocată. Atinge Deschide setările, apoi Locație → În timpul utilizării aplicației.</string>
+    <string name="location_settings_message_ios">Locația este blocată. Atinge „Deschide setările”, apoi Localizare → În timpul utilizării aplicației.</string>
     <string name="location_services_off_title">Locația este dezactivată pe telefonul tău</string>
     <string name="location_services_off_message_android">Activează locația în setările telefonului sau caută-ți orașul.</string>
-    <string name="location_services_off_message_ios">Activează Servicii de localizare în Setări → Confidențialitate și securitate sau caută-ți orașul.</string>
+    <string name="location_services_off_message_ios">Activează Servicii de localizare în Configurări → Intimitate și securitate sau caută-ți orașul.</string>
     <string name="location_picker_title">Unde vinzi?</string>
     <string name="location_picker_use_current">Folosește locația mea curentă</string>
     <string name="location_picker_search_placeholder">Caută un oraș</string>
@@ -275,7 +276,7 @@
     <string name="error_publish_missing_category_or_location">Aproape gata — adaugă o categorie și o locație înainte de publicare.</string>
     <string name="error_publish_missing_contact_name">Profilul tău OLX nu are un nume. Intră acolo, adaugă unul și vom reîncerca.</string>
     <string name="error_category_suggestion_failed">Nu am putut sugera o categorie.</string>
-    <string name="error_category_not_supported">Nu susținem încă această categorie (de ex. animale, imobiliare, vehicule, locuri de muncă, chirii). Încearcă cu alt articol.</string>
+    <string name="error_category_not_supported">Această categorie nu este disponibilă încă (de ex. animale, imobiliare, vehicule, locuri de muncă, chirii). Încearcă cu alt produs.</string>
     <string name="error_attributes_load_failed">Nu s-au putut încărca detaliile.</string>
     <string name="error_user_profile_fetch_failed">Nu s-a putut încărca profilul tău.</string>
     <string name="error_olx_auth_prepare_failed">Nu s-a putut iniția autentificarea OLX.</string>
@@ -287,8 +288,8 @@
     <string name="error_publish_rejected_by_olx">OLX nu a acceptat anunțul: %1$s</string>
     <string name="error_generate_ad_failed">Nu s-a putut genera anunțul. Încerci din nou?</string>
     <string name="error_app_check_failed">Nu am putut verifica această instalare. Actualizează serviciile Google Play sau instalează SellSnap din Google Play, apoi încearcă din nou.</string>
-    <string name="error_photo_unreadable">Nu am putut recunoaște articolul din fotografiile tale. Încearcă să le refaci.</string>
-    <string name="error_photo_different_items">Par a fi articole diferite. Elimină-le pe cele pe care nu le vinzi.</string>
+    <string name="error_photo_unreadable">Nu am putut recunoaște produsul din fotografiile tale. Încearcă să le refaci.</string>
+    <string name="error_photo_different_items">Par a fi produse diferite. Elimină-le pe cele pe care nu le vinzi.</string>
     <string name="error_regenerate_description_failed">Nu s-a putut regenera descrierea. Încerci din nou?</string>
     <string name="dictate_pill">Dictează</string>
     <string name="dictate_pill_listening">Ascult… atinge pentru stop</string>
@@ -320,11 +321,11 @@
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Publicat! 🎉</string>
     <string name="publish_success_subtitle">Anunțul tău este pe OLX. Primele vizualizări ar trebui să apară în 10–15 minute.</string>
-    <string name="publish_success_subtitle_new">Trimis la moderare — anunțul tău va fi publicat după o revizuire rapidă.</string>
+    <string name="publish_success_subtitle_new">Trimis la moderare — anunțul tău va fi publicat după o verificare rapidă.</string>
     <string name="publish_success_subtitle_limited">Anunțul e gata! Vei avea nevoie de un pachet OLX pentru a-l activa.</string>
     <string name="publish_success_listing_url_label">Link anunț</string>
     <string name="publish_success_status_label">Status</string>
-    <string name="publish_success_status_new">În curs de revizuire</string>
+    <string name="publish_success_status_new">În verificare</string>
     <string name="publish_success_status_new_caption">Va fi publicat după moderare</string>
     <string name="publish_success_status_limited">Limitat</string>
     <string name="publish_success_status_limited_caption">Ia un pachet pe OLX pentru a-l activa</string>
@@ -339,10 +340,10 @@
     <string name="time_duration_seconds">%1$d %2$s</string>
     <string name="time_duration_minutes">%1$d %2$s</string>
     <string name="time_duration_minutes_seconds">%1$d %2$s și %3$d %4$s</string>
-    <string name="time_unit_second_one">secundă</string>
-    <string name="time_unit_second_other">secunde</string>
-    <string name="time_unit_minute_one">minut</string>
-    <string name="time_unit_minute_other">minute</string>
+    <string name="time_unit_second_one">sec.</string>
+    <string name="time_unit_second_other">sec.</string>
+    <string name="time_unit_minute_one">min</string>
+    <string name="time_unit_minute_other">min</string>
 
     <!-- Category Picker Sheet -->
     <string name="category_picker_search_placeholder">Caută categorii</string>
@@ -355,7 +356,7 @@
     <string name="profile_accounts_section_title">Conturi</string>
     <string name="profile_account_active_badge">ACTIV</string>
     <string name="account_needs_reconnect_badge">Necesită reconectare</string>
-    <string name="account_business_badge">Business</string>
+    <string name="account_business_badge">Firmă</string>
     <string name="profile_account_set_active">Setează ca activ</string>
     <string name="profile_account_add_button">Adaugă cont OLX</string>
     <string name="profile_account_cap_reached_message">Ai atins limita de 3 conturi conectate pe acest site OLX. Deconectează unul pentru a adăuga altul.</string>
@@ -365,7 +366,7 @@
     <string name="profile_add_account_confirm_note">Autentificarea are loc pe pagina OLX — SellSnap nu vede niciodată parola ta.</string>
     <string name="profile_add_account_confirm_continue">Continuă cu OLX</string>
     <string name="profile_add_account_confirm_cancel">Anulează</string>
-    <string name="profile_add_account_duplicate_message">Ești deja conectat ca %1$s. Pentru a adăuga un alt cont, deconectează-te din el pe OLX și încearcă din nou.</string>
+    <string name="profile_add_account_duplicate_message">Ai conectat deja %1$s. Ca să adaugi alt cont, deconectează-te mai întâi din acesta pe OLX, apoi încearcă din nou.</string>
     <string name="profile_auth_failed_title">Nu s-a putut conecta acel cont</string>
     <string name="profile_auth_failed_message">OLX blochează temporar autentificările după încercări repetate nereușite — verifică-ți datele pe OLX înainte să încerci din nou.</string>
     <string name="profile_auth_failed_retry_countdown">Încearcă din nou în %1$ds</string>
@@ -380,16 +381,16 @@
     <string name="profile_disconnect_confirm_action">Deconectează</string>
     <string name="profile_disconnect_confirm_cancel">Anulează</string>
     <string name="profile_reconnect_account_action">Reconectează %1$s</string>
-    <string name="publish_target_account_label">Publică pe</string>
+    <string name="publish_target_account_label">Publică pe contul</string>
     <string name="publish_target_account_fallback_name">Contul tău OLX</string>
     <string name="publish_target_account_picker_title">Alege contul</string>
     <string name="publish_target_account_picker_subtitle">Anunțurile noi se vor publica pe contul pe care îl alegi aici.</string>
-    <string name="publish_success_target_account">Publicat pe %1$s</string>
+    <string name="publish_success_target_account">Cont: %1$s</string>
     <string name="error_publish_account_mismatch">Contul s-a schimbat în timpul publicării, așa că nimic nu a fost publicat. Mai încearcă o dată.</string>
-    <string name="error_publish_needs_reconnect">%1$s trebuie reconectat înainte de a putea publica.</string>
+    <string name="error_publish_needs_reconnect">Trebuie să reconectezi %1$s înainte să publici.</string>
     <string name="action_reconnect_target_account">Reconectează %1$s</string>
     <string name="my_ads_header_subtitle_account">Anunțuri pentru %1$s.</string>
-    <string name="my_ads_empty_description_account">Niciun anunț pentru %1$s încă.</string>
+    <string name="my_ads_empty_description_account">Încă nu există anunțuri pentru %1$s.</string>
     <string name="my_ads_account_fallback_name">contul tău</string>
     <string name="my_ads_reconnect_title">Reconectează acest cont</string>
     <string name="my_ads_reconnect_description">Conexiunea acestui cont cu OLX a expirat. Reconectează-te pentru a-i vedea anunțurile.</string>
@@ -406,7 +407,7 @@
 
     <!-- Ad lifecycle — states with nothing to act on. Each says what OLX is doing, not what the app can't do. -->
     <string name="advert_state_needs_payment">OLX așteaptă plata înainte să arate acest anunț cumpărătorilor. Poți plăti pe OLX.</string>
-    <string name="advert_state_needs_confirmation">OLX are nevoie să confirmi acest anunț înainte ca cumpărătorii să îl poată vedea. Deschide-l pe OLX ca să confirmi.</string>
+    <string name="advert_state_needs_confirmation">Trebuie să confirmi acest anunț pentru a fi văzut de cumpărători. Deschide-l pe OLX ca să confirmi.</string>
     <string name="advert_state_rejected">OLX a respins acest anunț și ți-a trimis un email cu motivul.</string>
     <string name="advert_state_unknown">SellSnap nu poate stabili ce se întâmplă cu acest anunț. Deschide-l pe OLX ca să verifici.</string>
 
@@ -430,7 +431,7 @@
     <string name="advert_sold_prompt_yes">Da, s-a vândut</string>
     <string name="advert_sold_prompt_no">Nu, nu s-a vândut</string>
     <string name="advert_sold_price_title">Cu cât s-a vândut?</string>
-    <string name="advert_sold_price_message">Doar tu vezi asta. Îl ajută pe SellSnap să stabilească un preț mai bun pentru următorul obiect.</string>
+    <string name="advert_sold_price_message">Doar tu vezi asta. Ajută SellSnap să estimeze mai bine prețul următorului produs.</string>
     <string name="advert_sold_price_label">Preț de vânzare</string>
     <string name="advert_sold_price_confirm">Salvează și retrage</string>
     <string name="advert_sold_price_skip">Sari peste</string>
@@ -441,9 +442,9 @@
     <string name="advert_action_done_delete">Șters de pe OLX.</string>
     <string name="advert_action_done_extend">Prelungit pe OLX.</string>
     <string name="advert_action_done_edit">Modificările tale au fost trimise la OLX.</string>
-    <string name="advert_action_done_edit_moderated">Trimis la OLX. Verifică modificarea înainte să redevină activ.</string>
+    <string name="advert_action_done_edit_moderated">Trimis la OLX. Modificarea este în verificare, apoi anunțul redevine activ.</string>
     <string name="advert_action_failed">OLX a refuzat cererea: %1$s</string>
-    <string name="advert_action_needs_reconnect">%1$s trebuie reconectat pe OLX înainte de a putea modifica acest anunț.</string>
+    <string name="advert_action_needs_reconnect">Trebuie să reconectezi %1$s pe OLX înainte să modifici acest anunț.</string>
     <string name="advert_action_failed_generic">Nu am putut contacta OLX pentru asta. Mai încearcă peste puțin timp.</string>
     <string name="advert_delete_partial">E retras, dar nu șters. Încearcă să-l ștergi din nou.</string>
 
@@ -461,18 +462,18 @@
         <item quantity="few">%1$d mesaje necitite</item>
         <item quantity="other">%1$d de mesaje necitite</item>
     </plurals>
-    <string name="advert_extend_unavailable">Poți prelungi asta doar pe OLX, nu de aici.</string>
+    <string name="advert_extend_unavailable">Poți prelungi anunțul doar pe OLX, nu de aici.</string>
 
     <!-- Ad lifecycle — statistics -->
     <string name="advert_stats_title">Cum merge</string>
     <string name="advert_stats_views">Vizualizări</string>
-    <string name="advert_stats_phone_views">Vizualizări telefon</string>
-    <string name="advert_stats_observing">Urmăritori</string>
+    <string name="advert_stats_phone_views">Afișări telefon</string>
+    <string name="advert_stats_observing">La favorite</string>
     <string name="advert_stats_empty">Abia publicat — e prea devreme să știm.</string>
     <string name="advert_stats_failed">Nu am putut încărca datele de pe OLX.</string>
     <string name="advert_stats_hint_low_views">Puțini îl găsesc. Titlul, categoria sau prețul probabil nu se potrivesc cu ce caută cumpărătorii.</string>
-    <string name="advert_stats_hint_no_calls">Sunt destule vizualizări, dar nimeni nu întreabă. De obicei fotografiile sau prețul îi descurajează.</string>
-    <string name="advert_stats_hint_close">Lumea e interesată și urmărește anunțul. Prețul e aproape — o mică reducere, sau puțină răbdare, ar trebui să rezolve.</string>
+    <string name="advert_stats_hint_no_calls">Sunt destule vizualizări, dar nimeni nu întreabă. De obicei, fotografiile sau prețul îi descurajează pe cumpărători.</string>
+    <string name="advert_stats_hint_close">Lumea e interesată și urmărește anunțul. Prețul e aproape de cel potrivit — o mică reducere sau puțină răbdare ar trebui să fie de ajuns.</string>
 
     <!-- Ad lifecycle — edit -->
     <string name="advert_edit_title">Editează anunțul</string>
@@ -492,7 +493,7 @@
     <string name="messages_load_failed">Nu am putut încărca mesajele.</string>
     <string name="messages_listing_fallback">Anunțul tău</string>
     <string name="messages_listing_deleted">Anunț șters</string>
-    <string name="messages_thread_started">Început %1$s</string>
+    <string name="messages_thread_started">Începută %1$s</string>
     <string name="messages_mark_as_read">Marchează ca citit</string>
     <string name="messages_select_conversation">Alege o conversație ca s-o citești aici</string>
     <string name="time_just_now">chiar acum</string>
