@@ -35,7 +35,7 @@
 
     <!-- Analytics Consent -->
     <string name="consent_title">Ще помогнеш ли да подобрим SellSnap?</string>
-    <string name="consent_message">Споделяй анонимни данни за използването и сривовете, за да отстраняваме грешки и да правим SellSnap по-добър. По подразбиране споделянето е изключено и никога не включва снимките или съдържанието на обявите ти — можеш да промениш това по всяко време в Профила.</string>
+    <string name="consent_message">Споделяй анонимни данни за използването и сривовете, за да отстраняваме грешки и да правим SellSnap по-добър. По подразбиране споделянето е изключено и никога не включва снимките или съдържанието на обявите ти — можеш да промениш това по всяко време в Настройките.</string>
     <string name="consent_allow">Разреши</string>
     <string name="consent_decline">Не сега</string>
 
@@ -48,7 +48,7 @@
     <string name="onboarding_step3_subtitle">Едно докосване и обявата ти е в OLX. Купувачите вече виждат нещата ти.</string>
 
     <!-- Generate Ad Screen -->
-    <string name="turn_stuff_into_olx_listings">Имаш какво да продадеш? Снимай го. Ние го публикуваме.</string>
+    <string name="turn_stuff_into_olx_listings">Имаш какво да продадеш? Снимай го. Ние правим обявата.</string>
     <string name="snap_photo_ad_desc">Снимай. AI се грижи за текста.</string>
     <string name="sellsnap_title">SellSnap</string>
     <string name="tips_for_better_photos">Съвети за снимки 📷</string>
@@ -313,12 +313,12 @@
     <string name="preview_ai_pill">AI</string>
     <string name="preview_ai_pick_looks_right">Изглежда вярно</string>
     <string name="preview_fix_pick">Избери</string>
-    <string name="preview_copy_title">Копирай заглавие</string>
-    <string name="preview_copy_description">Копирай описание</string>
+    <string name="preview_copy_title">Копирай заглавието</string>
+    <string name="preview_copy_description">Копирай описанието</string>
     <string name="preview_sheet_done">Готово</string>
     <string name="polish_pill">Подобри</string>
     <string name="improve_sheet_title">Подобри обявата</string>
-    <string name="improve_sheet_polish">Изглади обявата</string>
+    <string name="improve_sheet_polish">Доработи обявата</string>
     <string name="improve_sheet_regenerate">Генерирай отново от снимките</string>
 
     <!-- Publish Success Screen -->
@@ -333,14 +333,14 @@
     <string name="publish_success_status_new_caption">Публикува се след проверка</string>
     <string name="publish_success_status_limited">Ограничена</string>
     <string name="publish_success_status_limited_caption">Вземи пакет от OLX, за да я активираш</string>
-    <string name="publish_success_status_unknown">Изчакване</string>
+    <string name="publish_success_status_unknown">В изчакване</string>
     <string name="publish_success_status_unknown_caption">Разгледай я в OLX</string>
     <string name="publish_success_total_time_label">Общо време</string>
     <string name="publish_success_total_time_caption">От снимката до публикуването</string>
     <string name="publish_success_view_on_olx">Виж я в OLX</string>
     <string name="publish_success_create_another">Продай нещо друго</string>
-    <string name="time_unit_seconds">%1$dс</string>
-    <string name="time_unit_minutes_seconds">%1$dм %2$dс</string>
+    <string name="time_unit_seconds">%1$d с</string>
+    <string name="time_unit_minutes_seconds">%1$d мин %2$d с</string>
     <string name="time_duration_seconds">%1$d %2$s</string>
     <string name="time_duration_minutes">%1$d %2$s</string>
     <string name="time_duration_minutes_seconds">%1$d %2$s и %3$d %4$s</string>
@@ -389,7 +389,7 @@
     <string name="publish_target_account_fallback_name">OLX акаунт</string>
     <string name="publish_target_account_picker_title">Избери акаунт</string>
     <string name="publish_target_account_picker_subtitle">Новите обяви ще се публикуват в акаунта, който избереш тук.</string>
-    <string name="publish_success_target_account">Публикувано от %1$s</string>
+    <string name="publish_success_target_account">Акаунт: %1$s</string>
     <string name="error_publish_account_mismatch">По време на публикуването акаунтът се смени, затова нищо не се публикува. Опитай пак.</string>
     <string name="error_publish_needs_reconnect">Свържи отново %1$s, за да публикуваш.</string>
     <string name="action_reconnect_target_account">Свържи отново %1$s</string>
@@ -397,7 +397,7 @@
     <string name="my_ads_empty_description_account">Все още няма обяви на %1$s.</string>
     <string name="my_ads_account_fallback_name">OLX акаунт</string>
     <string name="my_ads_reconnect_title">Свържи отново този акаунт</string>
-    <string name="my_ads_reconnect_description">OLX връзката на този акаунт изтече. Свържи го отново, за да продължиш.</string>
+    <string name="my_ads_reconnect_description">OLX връзката на този акаунт изтече. Свържи го отново, за да виждаш обявите и съобщенията му.</string>
     <string name="my_ads_load_failed_account">Не успяхме да заредим обявите на %1$s.</string>
 
     <!-- Ad lifecycle -->
@@ -470,7 +470,7 @@
     <string name="advert_stats_title">Как върви</string>
     <string name="advert_stats_views">Прегледи</string>
     <string name="advert_stats_phone_views">Видели телефона</string>
-    <string name="advert_stats_observing">Наблюдаващи</string>
+    <string name="advert_stats_observing">Следят я</string>
     <string name="advert_stats_empty">Току-що публикувана — още е рано да се каже.</string>
     <string name="advert_stats_failed">Не успяхме да заредим данните от OLX.</string>
     <string name="advert_stats_hint_low_views">Малко хора я намират. Заглавието, категорията или цената вероятно не пасват на това, което търсят купувачите.</string>

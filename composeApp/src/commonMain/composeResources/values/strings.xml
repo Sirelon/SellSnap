@@ -35,7 +35,7 @@
 
     <!-- Analytics Consent -->
     <string name="consent_title">Help improve SellSnap?</string>
-    <string name="consent_message">Share anonymous usage analytics and crash reports so we can squash bugs and make SellSnap better. It's off by default and never includes your photos or listing content — and you can change it anytime in Profile.</string>
+    <string name="consent_message">Share anonymous usage analytics and crash reports so we can squash bugs and make SellSnap better. It's off by default and never includes your photos or listing content — and you can change it anytime in Settings.</string>
     <string name="consent_allow">Allow</string>
     <string name="consent_decline">Not now</string>
 
@@ -391,7 +391,7 @@
     <string name="publish_target_account_fallback_name">Your OLX account</string>
     <string name="publish_target_account_picker_title">Choose account</string>
     <string name="publish_target_account_picker_subtitle">New listings will publish to whichever account you pick here.</string>
-    <string name="publish_success_target_account">Published to %1$s</string>
+    <string name="publish_success_target_account">Account: %1$s</string>
     <string name="error_publish_account_mismatch">Something changed accounts while publishing, so nothing went live. Please try again.</string>
     <string name="error_publish_needs_reconnect">%1$s needs reconnecting before this can publish.</string>
     <string name="action_reconnect_target_account">Reconnect %1$s</string>

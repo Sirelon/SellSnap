@@ -35,7 +35,7 @@
 
     <!-- Analytics Consent -->
     <string name="consent_title">SellSnap-ты жақсартуға көмектесесің бе?</string>
-    <string name="consent_message">Қолданбаны пайдалану туралы анонимді деректермен және ақау есептерімен бөліс — қателерді түзетіп, SellSnap-ты жақсартамыз. Бұл әдепкі бойынша өшірулі және фотоларың мен хабарландыруларыңның мазмұнын ешқашан қамтымайды. Кез келген уақытта Профильде өзгерте аласың.</string>
+    <string name="consent_message">Қолданбаны пайдалану туралы анонимді деректермен және ақау есептерімен бөліс — қателерді түзетіп, SellSnap-ты жақсартамыз. Бұл әдепкі бойынша өшірулі және фотоларың мен хабарландыруларыңның мазмұнын ешқашан қамтымайды. Кез келген уақытта Параметрлерде өзгерте аласың.</string>
     <string name="consent_allow">Рұқсат ету</string>
     <string name="consent_decline">Қазір емес</string>
 
@@ -295,7 +295,7 @@
     <string name="error_photo_different_items">Бұл әртүрлі заттар сияқты. Сатылмайтындарын алып таста.</string>
     <string name="error_regenerate_description_failed">Сипаттаманы қайта жасау мүмкін болмады. Қайталап көресің бе?</string>
     <string name="dictate_pill">Дауыспен жазу</string>
-    <string name="dictate_pill_listening">Тыңдап тұр… тоқтату үшін түрт</string>
+    <string name="dictate_pill_listening">Тыңдап жатырмыз… тоқтату үшін түрт</string>
     <string name="error_dictation_permission">Дауыспен жазу үшін микрофонға рұқсат бер.</string>
     <string name="error_dictation_failed">Түсінбедім. Қайталап көресің бе?</string>
     <string name="polish_sheet_placeholder">мыс. қысқарақ жаз, тегін жеткізуді ата</string>
@@ -330,7 +330,7 @@
     <string name="publish_success_listing_url_label">Хабарландыру сілтемесі</string>
     <string name="publish_success_status_label">Мәртебе</string>
     <string name="publish_success_status_new">Тексерілуде</string>
-    <string name="publish_success_status_new_caption">Модерациядан кейін жарияланады</string>
+    <string name="publish_success_status_new_caption">Тексерілгеннен кейін жарияланады</string>
     <string name="publish_success_status_limited">Шектеулі</string>
     <string name="publish_success_status_limited_caption">Белсендіру үшін OLX-тен пакет ал</string>
     <string name="publish_success_status_unknown">Күтуде</string>
@@ -339,8 +339,8 @@
     <string name="publish_success_total_time_caption">Суреттен жариялауға дейін</string>
     <string name="publish_success_view_on_olx">OLX-те қарау</string>
     <string name="publish_success_create_another">Басқа нәрсе сату</string>
-    <string name="time_unit_seconds">%1$dс</string>
-    <string name="time_unit_minutes_seconds">%1$dм %2$dс</string>
+    <string name="time_unit_seconds">%1$d с</string>
+    <string name="time_unit_minutes_seconds">%1$d мин %2$d с</string>
     <string name="time_duration_seconds">%1$d %2$s</string>
     <string name="time_duration_minutes">%1$d %2$s</string>
     <string name="time_duration_minutes_seconds">%1$d %2$s және %3$d %4$s</string>
@@ -397,7 +397,7 @@
     <string name="my_ads_empty_description_account">Аккаунт: %1$s</string>
     <string name="my_ads_account_fallback_name">OLX аккаунтың</string>
     <string name="my_ads_reconnect_title">Бұл аккаунтты қайта қос</string>
-    <string name="my_ads_reconnect_description">Бұл аккаунттың OLX-пен байланысы үзілді. Жалғастыру үшін оны қайта қос.</string>
+    <string name="my_ads_reconnect_description">Бұл аккаунттың OLX-пен байланысы үзілді. Хабарландырулар мен хабарламаларды көру үшін оны қайта қос.</string>
     <string name="my_ads_load_failed_account">%1$s: хабарландыруларды жүктеу мүмкін болмады.</string>
 
     <!-- Ad lifecycle -->

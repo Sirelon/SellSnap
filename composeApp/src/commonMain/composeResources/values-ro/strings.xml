@@ -1,7 +1,7 @@
 <resources>
     <!-- OLX Country Picker -->
     <string name="olx_country_picker_title">Alege-ți țara</string>
-    <string name="olx_country_picker_subtitle">Te vom conecta la piața regională OLX potrivită</string>
+    <string name="olx_country_picker_subtitle">Te conectăm la OLX din țara ta</string>
     <string name="olx_country_picker_select_prompt">Alege o țară</string>
     <string name="olx_country_picker_continue">Continuă</string>
 
@@ -35,7 +35,7 @@
 
     <!-- Analytics Consent -->
     <string name="consent_title">Ne ajuți să îmbunătățim SellSnap?</string>
-    <string name="consent_message">Trimite-ne date anonime de utilizare și rapoarte de erori, ca să putem rezolva problemele și să facem SellSnap mai bun. Opțiunea este dezactivată implicit și nu include niciodată fotografiile tale sau conținutul anunțurilor — o poți schimba oricând din Profil.</string>
+    <string name="consent_message">Trimite-ne date anonime de utilizare și rapoarte de erori, ca să putem rezolva problemele și să facem SellSnap mai bun. Opțiunea este dezactivată implicit și nu include niciodată fotografiile tale sau conținutul anunțurilor — o poți schimba oricând din Setări.</string>
     <string name="consent_allow">Permite</string>
     <string name="consent_decline">Nu acum</string>
 
@@ -125,7 +125,7 @@
     <string name="whats_new_view_all">Vezi toate actualizările</string>
     <string name="whats_new_installed_badge">Instalată</string>
     <string name="whats_new_empty_title">Încă nu e nimic aici</string>
-    <string name="whats_new_empty_description">Revino mai târziu pentru notele de lansare.</string>
+    <string name="whats_new_empty_description">Revino mai târziu ca să vezi noutățile.</string>
 
     <!-- Announcements -->
     <string name="announcement_ok">OK</string>
@@ -261,7 +261,7 @@
     <string name="location_rationale_message">Pentru a sugera cel mai apropiat oraș pentru anunțul tău, avem nevoie să îți accesăm locația.</string>
     <string name="location_settings_title">Activează locația în setări</string>
     <string name="location_settings_message_android">Locația este blocată. Deschide setările aplicației și activează-o pentru SellSnap.</string>
-    <string name="location_settings_message_ios">Locația este blocată. Atinge „Deschide setările”, apoi Localizare → În timpul utilizării aplicației.</string>
+    <string name="location_settings_message_ios">Locația este blocată. Atinge „Deschide setările”, apoi Localizare → La utilizarea aplicației.</string>
     <string name="location_services_off_title">Locația este dezactivată pe telefonul tău</string>
     <string name="location_services_off_message_android">Activează locația în setările telefonului sau caută-ți orașul.</string>
     <string name="location_services_off_message_ios">Activează Servicii de localizare în Configurări → Intimitate și securitate sau caută-ți orașul.</string>
@@ -330,17 +330,17 @@
     <string name="publish_success_listing_url_label">Link anunț</string>
     <string name="publish_success_status_label">Status</string>
     <string name="publish_success_status_new">În verificare</string>
-    <string name="publish_success_status_new_caption">Vizibil după moderare</string>
+    <string name="publish_success_status_new_caption">Vizibil după verificare</string>
     <string name="publish_success_status_limited">Limitat</string>
-    <string name="publish_success_status_limited_caption">Ia un pachet pe OLX pentru a-l activa</string>
+    <string name="publish_success_status_limited_caption">Ia un pachet pe OLX ca să activezi anunțul</string>
     <string name="publish_success_status_unknown">În așteptare</string>
     <string name="publish_success_status_unknown_caption">Verifică-l pe OLX</string>
     <string name="publish_success_total_time_label">Timp total</string>
     <string name="publish_success_total_time_caption">De la fotografie la publicare</string>
     <string name="publish_success_view_on_olx">Vezi pe OLX</string>
     <string name="publish_success_create_another">Vinde altceva</string>
-    <string name="time_unit_seconds">%1$ds</string>
-    <string name="time_unit_minutes_seconds">%1$dm %2$ds</string>
+    <string name="time_unit_seconds">%1$d s</string>
+    <string name="time_unit_minutes_seconds">%1$d min %2$d s</string>
     <string name="time_duration_seconds">%1$d %2$s</string>
     <string name="time_duration_minutes">%1$d %2$s</string>
     <string name="time_duration_minutes_seconds">%1$d %2$s și %3$d %4$s</string>
@@ -373,7 +373,7 @@
     <string name="profile_add_account_duplicate_message">Ai conectat deja %1$s. Ca să adaugi alt cont, deconectează-te mai întâi din acesta pe OLX, apoi încearcă din nou.</string>
     <string name="profile_auth_failed_title">Nu s-a putut conecta acel cont</string>
     <string name="profile_auth_failed_message">OLX blochează temporar autentificările după încercări repetate nereușite — verifică-ți datele pe OLX înainte să încerci din nou.</string>
-    <string name="profile_auth_failed_retry_countdown">Încearcă din nou peste %1$ds</string>
+    <string name="profile_auth_failed_retry_countdown">Încearcă din nou peste %1$d s</string>
     <string name="profile_auth_failed_retry">Încearcă din nou</string>
     <string name="profile_auth_failed_dismiss">Nu acum</string>
     <string name="profile_auth_failed_recovery_title">Verifică-ți accesul pe OLX</string>

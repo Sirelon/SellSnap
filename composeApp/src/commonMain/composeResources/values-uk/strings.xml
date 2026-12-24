@@ -36,7 +36,7 @@
 
     <!-- Analytics Consent -->
     <string name="consent_title">Допоможете покращити SellSnap?</string>
-    <string name="consent_message">Дозвольте надсилати анонімну статистику використання та звіти про збої, щоб ми виправляли помилки й робили SellSnap кращим. За замовчуванням це вимкнено, а ваші фото й тексти оголошень туди ніколи не потрапляють. Змінити вибір можна будь-коли в Профілі.</string>
+    <string name="consent_message">Дозвольте надсилати анонімну статистику використання та звіти про збої, щоб ми виправляли помилки й робили SellSnap кращим. За замовчуванням це вимкнено, а ваші фото й тексти оголошень туди ніколи не потрапляють. Змінити вибір можна будь-коли в Налаштуваннях.</string>
     <string name="consent_allow">Дозволити</string>
     <string name="consent_decline">Не зараз</string>
 
@@ -46,7 +46,7 @@
     <string name="onboarding_step2_title">ШІ напише замість вас ✍️</string>
     <string name="onboarding_step2_subtitle">Назва, опис і чесна ціна — встигнуть з'явитися, поки кава охолоне.</string>
     <string name="onboarding_step3_title">Публікація в один тап 🚀</string>
-    <string name="onboarding_step3_subtitle">Один тап — і ви на OLX. Покупці, знайомтеся з вашими речами.</string>
+    <string name="onboarding_step3_subtitle">Один тап — і ваше оголошення бачать покупці на OLX.</string>
 
     <!-- Generate Ad Screen -->
     <string name="turn_stuff_into_olx_listings">Є що продати? Сфотографуйте. Решту зробимо ми.</string>
@@ -264,7 +264,7 @@
     <string name="location_rationale_message">Щоб підставити ваше місто в оголошення, потрібен доступ до геолокації.</string>
     <string name="location_settings_title">Увімкніть геолокацію в налаштуваннях</string>
     <string name="location_settings_message_android">Геолокацію заблоковано. Відкрийте налаштування застосунку й увімкніть її для SellSnap.</string>
-    <string name="location_settings_message_ios">Геолокацію заблоковано. Торкніться «Відкрити налаштування», потім Локація → Під час використання програми.</string>
+    <string name="location_settings_message_ios">Геолокацію заблоковано. Торкніться «Відкрити налаштування», потім Локація → За використання програми.</string>
     <string name="location_services_off_title">Геолокацію вимкнено на вашому телефоні</string>
     <string name="location_services_off_message_android">Увімкніть геолокацію в налаштуваннях телефона або знайдіть своє місто через пошук.</string>
     <string name="location_services_off_message_ios">Увімкніть «Служби локації» (Налаштування → Приватність і безпека) або знайдіть своє місто через пошук.</string>
@@ -392,7 +392,7 @@
     <string name="publish_target_account_fallback_name">Ваш акаунт OLX</string>
     <string name="publish_target_account_picker_title">Виберіть акаунт</string>
     <string name="publish_target_account_picker_subtitle">Нові оголошення публікуватимуться в акаунті, який ви оберете тут.</string>
-    <string name="publish_success_target_account">Опубліковано в акаунті «%1$s»</string>
+    <string name="publish_success_target_account">Акаунт: %1$s</string>
     <string name="error_publish_account_mismatch">Під час публікації змінився акаунт, тож нічого не опубліковано. Спробуйте ще раз.</string>
     <string name="error_publish_needs_reconnect">Щоб опублікувати, спершу підключіть акаунт знову: %1$s.</string>
     <string name="action_reconnect_target_account">Підключити знову: %1$s</string>

@@ -35,7 +35,7 @@
       onboarding_step2_title: "ШІ напише замість вас ✍️",
       onboarding_step2_subtitle: "Назва, опис і чесна ціна — встигнуть з'явитися, поки кава охолоне.",
       onboarding_step3_title: "Публікація в один тап 🚀",
-      onboarding_step3_subtitle: "Один тап — і ви на OLX. Покупці, знайомтеся з вашими речами.",
+      onboarding_step3_subtitle: "Один тап — і ваше оголошення бачать покупці на OLX.",
 
       why_sellsnap: "Чому SellSnap",
       feature_publish_title: "Публікуйте прямо на OLX — без копіювання",
@@ -309,7 +309,7 @@
       onboarding_step2_title: "A IA escreve por si ✍️",
       onboarding_step2_subtitle: "Um título, uma descrição e um preço justo — prontos antes de o café arrefecer.",
       onboarding_step3_title: "Publique num toque 🚀",
-      onboarding_step3_subtitle: "Um toque e está no OLX. Compradores, conheçam os seus artigos.",
+      onboarding_step3_subtitle: "Um toque e os compradores já veem o seu anúncio no OLX.",
       why_sellsnap: "Porquê o SellSnap",
       feature_publish_title: "Publique diretamente no OLX — sem copiar e colar",
       feature_publish_desc: "Ligue a sua conta OLX e o seu anúncio segue diretamente para lá num só toque.",
