@@ -323,8 +323,9 @@
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Жарияланды! 🎉</string>
+    <string name="publish_success_title_sent">Жіберілді! 🎉</string>
     <string name="publish_success_subtitle">Хабарландыруың OLX-те жарияланды. Алғашқы қаралымдар 10–15 минут ішінде пайда болады.</string>
-    <string name="publish_success_subtitle_new">Модерацияға жіберілді — тез тексерілгеннен кейін жарияланады.</string>
+    <string name="publish_success_subtitle_new">Хабарландыруың тез тексерілгеннен кейін жарияланады.</string>
     <string name="publish_success_subtitle_limited">Хабарландыру дайын! Оны белсендіру үшін OLX пакеті қажет.</string>
     <string name="publish_success_listing_url_label">Хабарландыру сілтемесі</string>
     <string name="publish_success_status_label">Мәртебе</string>

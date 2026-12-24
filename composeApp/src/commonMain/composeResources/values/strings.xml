@@ -325,6 +325,7 @@
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">You're live! 🎉</string>
+    <string name="publish_success_title_sent">Sent to OLX! 🎉</string>
     <string name="publish_success_subtitle">Your listing is up on OLX. First views should roll in within 10–15 minutes.</string>
     <string name="publish_success_subtitle_new">Off to moderation — your listing goes live after a quick review.</string>
     <string name="publish_success_subtitle_limited">Listing's ready! You'll need an OLX package to activate it.</string>

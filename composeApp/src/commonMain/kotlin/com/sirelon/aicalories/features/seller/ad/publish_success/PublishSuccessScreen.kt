@@ -79,6 +79,7 @@ import com.sirelon.sellsnap.generated.resources.publish_success_subtitle_limited
 import com.sirelon.sellsnap.generated.resources.publish_success_subtitle_new
 import com.sirelon.sellsnap.generated.resources.publish_success_target_account
 import com.sirelon.sellsnap.generated.resources.publish_success_title
+import com.sirelon.sellsnap.generated.resources.publish_success_title_sent
 import com.sirelon.sellsnap.generated.resources.publish_success_total_time_caption
 import com.sirelon.sellsnap.generated.resources.publish_success_total_time_label
 import com.sirelon.sellsnap.generated.resources.publish_success_view_on_olx
@@ -361,8 +362,13 @@ private fun AnimatedTitle(status: AdvertStatus, modifier: Modifier = Modifier) {
         AdvertStatus.RemovedByModerator,
         AdvertStatus.Unknown -> stringResource(Res.string.publish_success_subtitle)
     }
+    val title = when (status) {
+        AdvertStatus.New,
+        AdvertStatus.Limited -> stringResource(Res.string.publish_success_title_sent)
+        else -> stringResource(Res.string.publish_success_title)
+    }
     TitleWithSubtitle(
-        title = stringResource(Res.string.publish_success_title),
+        title = title,
         subtitle = subtitle,
         modifier = modifier.graphicsLayer {
             this.alpha = alpha

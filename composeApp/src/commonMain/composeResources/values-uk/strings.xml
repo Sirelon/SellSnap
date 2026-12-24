@@ -326,8 +326,9 @@
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Опубліковано! 🎉</string>
+    <string name="publish_success_title_sent">Надіслано! 🎉</string>
     <string name="publish_success_subtitle">Ваше оголошення на OLX. Перші перегляди підтягнуться за 10–15 хвилин.</string>
-    <string name="publish_success_subtitle_new">Відправили на модерацію — оголошення стане активним після перевірки.</string>
+    <string name="publish_success_subtitle_new">Оголошення стане активним після швидкої перевірки.</string>
     <string name="publish_success_subtitle_limited">Оголошення готове! Залишилось придбати пакет на OLX, щоб активувати.</string>
     <string name="publish_success_listing_url_label">Посилання на оголошення</string>
     <string name="publish_success_status_label">Статус</string>

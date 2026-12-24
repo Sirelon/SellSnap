@@ -323,6 +323,7 @@
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Publicado! 🎉</string>
+    <string name="publish_success_title_sent">Enviado! 🎉</string>
     <string name="publish_success_subtitle">O seu anúncio está no OLX. As primeiras visualizações deverão chegar em 10 a 15 minutos.</string>
     <string name="publish_success_subtitle_new">A caminho da moderação — o seu anúncio ficará ativo após uma revisão rápida.</string>
     <string name="publish_success_subtitle_limited">Anúncio pronto! Precisará de um pacote OLX para o ativar.</string>

@@ -323,8 +323,9 @@
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Publicat! 🎉</string>
+    <string name="publish_success_title_sent">Trimis! 🎉</string>
     <string name="publish_success_subtitle">Anunțul tău este pe OLX. Primele vizualizări ar trebui să apară în 10–15 minute.</string>
-    <string name="publish_success_subtitle_new">Trimis la moderare — cumpărătorii vor vedea anunțul tău după o verificare rapidă.</string>
+    <string name="publish_success_subtitle_new">Cumpărătorii vor vedea anunțul tău după o verificare rapidă.</string>
     <string name="publish_success_subtitle_limited">Anunțul e gata! Vei avea nevoie de un pachet OLX pentru a-l activa.</string>
     <string name="publish_success_listing_url_label">Link anunț</string>
     <string name="publish_success_status_label">Status</string>

@@ -323,6 +323,7 @@
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Публикувано! 🎉</string>
+    <string name="publish_success_title_sent">Изпратено! 🎉</string>
     <string name="publish_success_subtitle">Обявата ти е в OLX. Първите прегледи трябва да дойдат до 10–15 минути.</string>
     <string name="publish_success_subtitle_new">Обявата ти минава бърза проверка и после ще се появи в OLX.</string>
     <string name="publish_success_subtitle_limited">Обявата е готова! Ще ти трябва OLX пакет, за да я активираш.</string>
