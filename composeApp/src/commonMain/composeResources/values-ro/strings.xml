@@ -41,7 +41,7 @@
     <string name="onboarding_step2_title">AI scrie pentru tine ✍️</string>
     <string name="onboarding_step2_subtitle">Un titlu, o descriere și un preț corect — gata înainte să se răcească cafeaua.</string>
     <string name="onboarding_step3_title">Publică dintr-o atingere 🚀</string>
-    <string name="onboarding_step3_subtitle">O atingere și ești live pe OLX. Cumpărătorii, cunoașteți lucrurile.</string>
+    <string name="onboarding_step3_subtitle">O atingere și anunțul tău e pe OLX. Cumpărătorii, cunoașteți lucrurile.</string>
 
     <!-- Generate Ad Screen -->
     <string name="turn_stuff_into_olx_listings">Ai ceva de vândut? Fotografiază. Noi facem anunțul.</string>
@@ -318,7 +318,7 @@
     <string name="improve_sheet_regenerate">Regenerează din fotografii</string>
 
     <!-- Publish Success Screen -->
-    <string name="publish_success_title">Ești live! 🎉</string>
+    <string name="publish_success_title">Publicat! 🎉</string>
     <string name="publish_success_subtitle">Anunțul tău este pe OLX. Primele vizualizări ar trebui să apară în 10–15 minute.</string>
     <string name="publish_success_subtitle_new">Trimis la moderare — anunțul tău va fi publicat după o revizuire rapidă.</string>
     <string name="publish_success_subtitle_limited">Anunțul e gata! Vei avea nevoie de un pachet OLX pentru a-l activa.</string>
@@ -331,7 +331,7 @@
     <string name="publish_success_status_unknown">În așteptare</string>
     <string name="publish_success_status_unknown_caption">Verifică-l pe OLX</string>
     <string name="publish_success_total_time_label">Timp total</string>
-    <string name="publish_success_total_time_caption">De la fotografie la live</string>
+    <string name="publish_success_total_time_caption">De la fotografie la publicare</string>
     <string name="publish_success_view_on_olx">Vezi pe OLX</string>
     <string name="publish_success_create_another">Vinde altceva</string>
     <string name="time_unit_seconds">%1$ds</string>

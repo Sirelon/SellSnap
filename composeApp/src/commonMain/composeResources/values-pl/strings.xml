@@ -318,7 +318,7 @@
     <string name="improve_sheet_regenerate">Wygeneruj ponownie ze zdjęć</string>
 
     <!-- Publish Success Screen -->
-    <string name="publish_success_title">Jesteś na żywo! 🎉</string>
+    <string name="publish_success_title">Opublikowano! 🎉</string>
     <string name="publish_success_subtitle">Twoje ogłoszenie jest na OLX. Pierwsze wyświetlenia powinny pojawić się w ciągu 10–15 minut.</string>
     <string name="publish_success_subtitle_new">Trafia do moderacji — ogłoszenie zostanie opublikowane po szybkiej weryfikacji.</string>
     <string name="publish_success_subtitle_limited">Ogłoszenie gotowe! Potrzebujesz pakietu OLX, aby je aktywować.</string>

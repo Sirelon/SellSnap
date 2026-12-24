@@ -41,7 +41,7 @@
     <string name="onboarding_step2_title">AI пише вместо теб ✍️</string>
     <string name="onboarding_step2_subtitle">Заглавие, описание и честна цена — готови преди кафето да изстине.</string>
     <string name="onboarding_step3_title">Публикувай с един допир 🚀</string>
-    <string name="onboarding_step3_subtitle">Един допир и си на живо в OLX. Купувачите вече виждат нещата ти.</string>
+    <string name="onboarding_step3_subtitle">Един допир и обявата ти е в OLX. Купувачите вече виждат нещата ти.</string>
 
     <!-- Generate Ad Screen -->
     <string name="turn_stuff_into_olx_listings">Имаш какво да продадеш? Снимай го. Ние го публикуваме.</string>
@@ -318,14 +318,14 @@
     <string name="improve_sheet_regenerate">Генерирай отново от снимките</string>
 
     <!-- Publish Success Screen -->
-    <string name="publish_success_title">На живо си! 🎉</string>
+    <string name="publish_success_title">Публикувано! 🎉</string>
     <string name="publish_success_subtitle">Обявата ти е в OLX. Първите разглеждания трябва да дойдат в рамките на 10–15 минути.</string>
-    <string name="publish_success_subtitle_new">Отиде на модерация — обявата ти излиза на живо след бърза проверка.</string>
+    <string name="publish_success_subtitle_new">Отиде на модерация — обявата ти ще се публикува след бърза проверка.</string>
     <string name="publish_success_subtitle_limited">Обявата е готова! Ще ти трябва OLX пакет, за да я активираш.</string>
     <string name="publish_success_listing_url_label">Връзка към обявата</string>
     <string name="publish_success_status_label">Статус</string>
     <string name="publish_success_status_new">При проверка</string>
-    <string name="publish_success_status_new_caption">Излиза на живо след модерация</string>
+    <string name="publish_success_status_new_caption">Публикува се след модерация</string>
     <string name="publish_success_status_limited">Ограничена</string>
     <string name="publish_success_status_limited_caption">Вземи пакет от OLX, за да я активираш</string>
     <string name="publish_success_status_unknown">Изчакване</string>
