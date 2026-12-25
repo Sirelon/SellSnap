@@ -77,10 +77,9 @@ SellSnap is an independent app and is not affiliated with or endorsed by OLX. Pu
 **What's New (v4.6):**
 
 ```
-SellSnap 4.6 — Easier to check, easier to share
+SellSnap 4.6 — See what AI wasn't sure about
 
 • When AI isn't sure about a detail, SellSnap points it out, so you can check it before you publish
-• After you publish, SellSnap makes a picture with your photo and price, ready for your stories
 • Connecting your OLX account is now more reliable. If it didn't work for you before, give it another try. Sorry for the trouble!
 ```
 
@@ -133,10 +132,9 @@ SellSnap — незалежний застосунок: він не пов'яз�
 **What's New (v4.6):**
 
 ```
-SellSnap 4.6 — легше перевірити, легше поділитися
+SellSnap 4.6 — дивіться, у чому AI не впевнений
 
 • Коли AI не впевнений у якійсь деталі, SellSnap позначає її, щоб ви перевірили перед публікацією
-• Після публікації SellSnap робить картинку з вашим фото та ціною, готову для сторіс
 • Тепер акаунт OLX підключається надійніше. Якщо раніше не виходило, спробуйте ще раз. Вибачте за незручності!
 ```
 
@@ -189,10 +187,9 @@ SellSnap to niezależna aplikacja. Nie jest powiązana z OLX ani przez OLX wspie
 **What's New (v4.6):**
 
 ```
-SellSnap 4.6 — łatwiej sprawdzić, łatwiej udostępnić
+SellSnap 4.6 — zobacz, czego AI nie jest pewne
 
 • Gdy AI nie ma pewności co do jakiegoś szczegółu, SellSnap go zaznacza. Zerknij na niego przed publikacją
-• Po publikacji SellSnap tworzy grafikę z Twoim zdjęciem i ceną, gotową do wrzucenia w relację
 • Łączenie konta OLX działa teraz pewniej. Jeśli wcześniej się nie udało, spróbuj jeszcze raz. Przepraszamy za utrudnienia!
 ```
 
@@ -245,10 +242,9 @@ SellSnap este o aplicație independentă, neafiliată cu OLX. Publicarea necesit
 **What's New (v4.6):**
 
 ```
-SellSnap 4.6 — mai ușor de verificat, mai ușor de distribuit
+SellSnap 4.6 — vezi unde AI nu e sigur
 
 • Când AI nu e sigur de un detaliu, SellSnap ți-l arată, ca să-l verifici înainte să publici
-• După publicare, SellSnap face o imagine cu fotografia ta și prețul, gata de pus în story
 • Conectarea contului OLX e acum mai fiabilă. Dacă înainte nu a mers, mai încearcă o dată. Ne pare rău pentru neplăcere!
 ```
 
@@ -301,10 +297,9 @@ SellSnap е независимо приложение и не е свързан�
 **What's New (v4.6):**
 
 ```
-SellSnap 4.6 — по-лесна проверка, по-лесно споделяне
+SellSnap 4.6 — виж в какво AI не е сигурен
 
 • Когато AI не е сигурен за някоя подробност, SellSnap я отбелязва, за да я провериш преди публикуване
-• След публикуване SellSnap прави картинка с твоята снимка и цената, готова за сторис
 • Свързването на твоя OLX акаунт вече е по-надеждно. Ако преди не се е получило, опитай отново. Извинявай за неудобството!
 ```
 
@@ -357,10 +352,9 @@ O SellSnap é uma aplicação independente, sem qualquer afiliação ao OLX nem 
 **What's New (v4.6):**
 
 ```
-SellSnap 4.6 — Mais fácil de verificar, mais fácil de partilhar
+SellSnap 4.6 — Veja onde a IA tem dúvidas
 
 • Quando a IA não tem a certeza de um detalhe, o SellSnap assinala-o, para que o possa verificar antes de publicar
-• Depois de publicar, o SellSnap cria uma imagem com a sua foto e o preço, pronta para as suas histórias
 • Ligar a sua conta OLX é agora mais fiável. Se antes não funcionou, tente outra vez. Pedimos desculpa pelo incómodo!
 ```
 
@@ -411,9 +405,8 @@ SellSnap — OLX-пен байланысы жоқ тәуелсіз қолдан�
 **What's New (v4.6):**
 
 ```
-SellSnap 4.6 — тексеру де, бөлісу де оңайырақ
+SellSnap 4.6 — AI күмәнданған жерлерді көр
 
 • AI қандай да бір мәліметке сенімді болмаса, SellSnap оны белгілейді, сонда жарияламас бұрын тексере аласың
-• Жариялаған соң SellSnap фотоң мен бағасы көрсетілген, сториске дайын сурет жасайды
 • OLX аккаунтыңды қосу енді сенімдірек. Бұрын қосылмаған болса, тағы бір рет байқап көр. Қолайсыздық үшін кешірім сұраймыз!
 ```

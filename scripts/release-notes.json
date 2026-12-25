@@ -29,30 +29,6 @@
         }
       },
       {
-        "id": "share-to-stories",
-        "icon": "feature",
-        "title": {
-          "en": "Share your listing to stories",
-          "uk": "Поділіться оголошенням у сторіс",
-          "ru": "Поділіться оголошенням у сторіс",
-          "bg": "Сподели обявата в сторис",
-          "kk": "Хабарландыруыңды стористе бөліс",
-          "pl": "Udostępnij ogłoszenie w relacji",
-          "pt": "Partilhe o anúncio nas histórias",
-          "ro": "Distribuie anunțul în story"
-        },
-        "summary": {
-          "en": "After you publish, SellSnap makes a picture with your photo and price, ready for your stories",
-          "uk": "Після публікації SellSnap робить картинку з вашим фото та ціною, готову для сторіс",
-          "ru": "Після публікації SellSnap робить картинку з вашим фото та ціною, готову для сторіс",
-          "bg": "След публикуване SellSnap прави картинка с твоята снимка и цената, готова за сторис",
-          "kk": "Жариялаған соң SellSnap фотоң мен бағасы көрсетілген, сториске дайын сурет жасайды",
-          "pl": "Po publikacji SellSnap tworzy grafikę z Twoim zdjęciem i ceną, gotową do wrzucenia w relację",
-          "pt": "Depois de publicar, o SellSnap cria uma imagem com a sua foto e o preço, pronta para as suas histórias",
-          "ro": "După publicare, SellSnap face o imagine cu fotografia ta și prețul, gata de pus în story"
-        }
-      },
-      {
         "id": "more-reliable-olx-login",
         "icon": "improvement",
         "title": {
