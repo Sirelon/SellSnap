@@ -340,6 +340,7 @@
     <string name="publish_success_total_time_caption">От снимката до публикуването</string>
     <string name="publish_success_view_on_olx">Виж я в OLX</string>
     <string name="publish_success_create_another">Продай нещо друго</string>
+    <string name="publish_success_share_story">Сподели в сторис</string>
     <string name="time_unit_seconds">%1$d с</string>
     <string name="time_unit_minutes_seconds">%1$d мин %2$d с</string>
     <string name="time_duration_seconds">%1$d %2$s</string>
