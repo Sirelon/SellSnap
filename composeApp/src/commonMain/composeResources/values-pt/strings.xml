@@ -140,6 +140,7 @@
     <string name="notification_channel_updates">Atualizações do SellSnap</string>
 
     <!-- My OLX Ads -->
+    <string name="nav_new_listing">Criar</string>
     <string name="nav_my_ads">Anúncios</string>
     <string name="my_ads_screen_title">Os meus anúncios OLX</string>
     <string name="my_ads_screen_subtitle">Os seus anúncios OLX, todos num só lugar.</string>

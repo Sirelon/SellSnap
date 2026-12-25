@@ -7,11 +7,14 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -46,6 +49,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -128,7 +132,7 @@ import com.sirelon.sellsnap.generated.resources.ic_tag
 import com.sirelon.sellsnap.generated.resources.ic_user
 import com.sirelon.sellsnap.generated.resources.messages_screen_title
 import com.sirelon.sellsnap.generated.resources.nav_my_ads
-import com.sirelon.sellsnap.generated.resources.new_listing
+import com.sirelon.sellsnap.generated.resources.nav_new_listing
 import com.sirelon.sellsnap.generated.resources.profile_screen_title
 import com.sirelon.sellsnap.generated.resources.settings_screen_title
 import com.sirelon.sellsnap.legal.LegalLinks
@@ -367,11 +371,7 @@ fun App() {
                                 }
                             },
                             label = {
-                                Text(
-                                    text = stringResource(tab.label),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
+                                RootTabLabel(tab)
                             },
                             alwaysShowLabel = false,
                         )
@@ -1066,11 +1066,31 @@ internal enum class SellerRootTab(
     val icon: DrawableResource?,
     val label: StringResource,
 ) {
-    GenerateAd(AppKey.GenerateAd, Res.drawable.ic_camera, Res.string.new_listing),
+    GenerateAd(AppKey.GenerateAd, Res.drawable.ic_camera, Res.string.nav_new_listing),
     MyAdverts(AppKey.MyAdverts, Res.drawable.ic_tag, Res.string.nav_my_ads),
     Messages(AppKey.Messages, Res.drawable.ic_message_circle, Res.string.messages_screen_title),
     Profile(AppKey.Profile(), Res.drawable.ic_user, Res.string.profile_screen_title),
     Settings(AppKey.Settings, icon = null, Res.string.settings_screen_title),
+}
+
+/**
+ * A tab gets a fifth of the window, about 65 dp on a narrow phone, and "Налаштування" needs 88 dp at
+ * the normal size: a longer label shrinks before it is cut. The width cap does the same in the 80 dp
+ * navigation rail, which does not limit its labels.
+ */
+@Composable
+internal fun RootTabLabel(tab: SellerRootTab) {
+    Text(
+        text = stringResource(tab.label),
+        modifier = Modifier.widthIn(max = 72.dp),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(
+            minFontSize = 8.sp,
+            maxFontSize = MaterialTheme.typography.labelMedium.fontSize,
+            stepSize = 0.5.sp,
+        ),
+    )
 }
 
 /** [isTwoPane]: a conversation is shown beside the Messages list rather than over it. */

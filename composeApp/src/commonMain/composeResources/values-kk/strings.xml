@@ -140,7 +140,8 @@
     <string name="notification_channel_updates">SellSnap жаңартулары</string>
 
     <!-- My OLX Ads -->
-    <string name="nav_my_ads">Хабарландыруларым</string>
+    <string name="nav_new_listing">Жасау</string>
+    <string name="nav_my_ads">Хабарландыру</string>
     <string name="my_ads_screen_title">Менің OLX хабарландыруларым</string>
     <string name="my_ads_screen_subtitle">OLX хабарландыруларың, бәрі бір жерде.</string>
     <string name="my_ads_empty_title">Әзірге OLX хабарландыруы жоқ</string>

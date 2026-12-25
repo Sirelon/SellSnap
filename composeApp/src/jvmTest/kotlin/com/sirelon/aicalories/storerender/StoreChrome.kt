@@ -19,10 +19,9 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
+import com.sirelon.sellsnap.RootTabLabel
 import com.sirelon.sellsnap.SellerRootTab
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 
 /**
  * The app's tab navigation around a top-level screen, as `App.kt` draws it: a bottom bar on phones,
@@ -61,7 +60,7 @@ internal fun AppChrome(tab: SellerRootTab, unreadMessages: Int = 0, content: @Co
                                 }
                             }
                         },
-                        label = { Text(stringResource(item.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { RootTabLabel(item) },
                         alwaysShowLabel = false,
                     )
                 }

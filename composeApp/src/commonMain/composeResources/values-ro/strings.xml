@@ -140,6 +140,7 @@
     <string name="notification_channel_updates">Actualizări de la SellSnap</string>
 
     <!-- My OLX Ads -->
+    <string name="nav_new_listing">Anunț nou</string>
     <string name="nav_my_ads">Anunțuri</string>
     <string name="my_ads_screen_title">Anunțurile mele OLX</string>
     <string name="my_ads_screen_subtitle">Toate anunțurile tale OLX, într-un singur loc.</string>
