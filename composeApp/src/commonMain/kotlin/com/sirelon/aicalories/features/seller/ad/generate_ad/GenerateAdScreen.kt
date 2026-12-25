@@ -238,9 +238,10 @@ internal fun GenerateAdScreenContent(
     // Landscape tablets and desktop: photos on the left, draft, tips and prompt on the right,
     // the CTA under the right pane. Narrower windows keep the one centred column.
     val isTwoPane = isExpandedWidthWindow()
-    // Short windows drop the welcome card and tighten the gaps, so the photos, "Add" and
-    // Camera / Gallery stay above the CTA.
+    // Short windows tighten the gaps and never show the welcome card; one-column windows drop the
+    // card once a photo is added. Both keep the photos, "Add" and Camera / Gallery above the CTA.
     val isShort = isShortWindow()
+    val showHeader = !isShort && (isTwoPane || state.uploads.isEmpty())
     val itemSpacing = if (isShort) AppDimens.Spacing.xl3 else AppDimens.Spacing.xl6
     val ctaBar: @Composable (Modifier, PaddingValues) -> Unit = { barModifier, barPadding ->
         Box(
@@ -260,7 +261,7 @@ internal fun GenerateAdScreenContent(
     val photoItems: LazyListScope.() -> Unit = {
         photoItems(
             state = state,
-            showHeader = !isShort,
+            showHeader = showHeader,
             onTakePhotoClick = onTakePhotoClick,
             onUploadClick = onUploadClick,
             onRemovePhoto = onRemovePhoto,
@@ -352,12 +353,13 @@ private fun LazyListScope.photoItems(
     onRemovePhoto: (KmpFile) -> Unit,
     onReconnect: () -> Unit,
 ) {
+    // Keys hold the scroll position when the header leaves the list.
     if (showHeader) {
-        item {
+        item(key = "header") {
             SellerHeader()
         }
     }
-    item {
+    item(key = "title") {
         PageTitle()
     }
 
@@ -379,7 +381,7 @@ private fun LazyListScope.photoItems(
         }
     }
 
-    item {
+    item(key = "photos") {
         PhotosGrid(
             files = state.uploads,
             onAddPhoto = onTakePhotoClick,
@@ -388,7 +390,7 @@ private fun LazyListScope.photoItems(
         )
     }
     if (state.uploads.size < MAX_PHOTOS) {
-        item {
+        item(key = "photo_sources") {
             Box {
                 CameraGalleryPicker(
                     onCameraClick = onTakePhotoClick,
@@ -418,10 +420,10 @@ private fun LazyListScope.promptItems(
         }
     }
 
-    item {
+    item(key = "tips") {
         TipsSection()
     }
-    item {
+    item(key = "prompt") {
         PromptSection(
             value = state.prompt,
             enabled = !state.isLoading,
