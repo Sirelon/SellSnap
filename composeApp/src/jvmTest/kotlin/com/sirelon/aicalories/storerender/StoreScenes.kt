@@ -34,7 +34,6 @@ fun demoFile(name: String): KmpFile {
 private fun StoreDevice.newListingUiScale(): Float = when (this) {
     StoreDevice.IPHONE -> 0.92f
     StoreDevice.ANDROID_PHONE -> 0.87f
-    StoreDevice.DUO_OUTER -> 0.86f
     StoreDevice.ANDROID_TABLET -> 0.90f
     else -> 1f
 }

@@ -11,8 +11,11 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
 
 /**
@@ -50,6 +53,18 @@ fun centeredContentPadding(containerWidth: Dp, padding: Dp): Dp =
 @Composable
 fun isExpandedWidthWindow(): Boolean = currentWindowAdaptiveInfoV2().windowSizeClass
     .isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
+
+private val ShortWindowHeight = 700.dp
+
+/**
+ * True when the window is too short for decoration above the controls: the outer display of a
+ * foldable, a small phone, a phone held landscape. Screens drop what the seller does not act on.
+ */
+@Composable
+fun isShortWindow(): Boolean {
+    val heightPx = LocalWindowInfo.current.containerSize.height
+    return with(LocalDensity.current) { heightPx.toDp() } < ShortWindowHeight
+}
 
 /**
  * Content padding for a full-width lazy list inside a [BoxWithConstraints]: [base] (usually the

@@ -61,6 +61,7 @@ import com.sirelon.sellsnap.designsystem.centeredTwoPaneWidth
 import com.sirelon.sellsnap.designsystem.IconWithBackground
 import com.sirelon.sellsnap.designsystem.Input
 import com.sirelon.sellsnap.designsystem.isExpandedWidthWindow
+import com.sirelon.sellsnap.designsystem.isShortWindow
 import com.sirelon.sellsnap.designsystem.ObserveAsEvents
 import com.sirelon.sellsnap.designsystem.buttons.AppButton
 import com.sirelon.sellsnap.designsystem.buttons.AppButtonDefaults
@@ -237,6 +238,10 @@ internal fun GenerateAdScreenContent(
     // Landscape tablets and desktop: photos on the left, draft, tips and prompt on the right,
     // the CTA under the right pane. Narrower windows keep the one centred column.
     val isTwoPane = isExpandedWidthWindow()
+    // Short windows drop the welcome card and tighten the gaps, so the photos, "Add" and
+    // Camera / Gallery stay above the CTA.
+    val isShort = isShortWindow()
+    val itemSpacing = if (isShort) AppDimens.Spacing.xl3 else AppDimens.Spacing.xl6
     val ctaBar: @Composable (Modifier, PaddingValues) -> Unit = { barModifier, barPadding ->
         Box(
             modifier = barModifier
@@ -255,6 +260,7 @@ internal fun GenerateAdScreenContent(
     val photoItems: LazyListScope.() -> Unit = {
         photoItems(
             state = state,
+            showHeader = !isShort,
             onTakePhotoClick = onTakePhotoClick,
             onUploadClick = onUploadClick,
             onRemovePhoto = onRemovePhoto,
@@ -278,7 +284,13 @@ internal fun GenerateAdScreenContent(
         contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            if (!isTwoPane) ctaBar(Modifier.centeredContentWidth(), PaddingValues(AppDimens.Spacing.xl3))
+            // Opaque, so the list scrolling behind the bar does not show around the button.
+            if (!isTwoPane) {
+                ctaBar(
+                    Modifier.background(AppTheme.colors.background).centeredContentWidth(),
+                    PaddingValues(AppDimens.Spacing.xl3),
+                )
+            }
         }
     ) { padding ->
         if (isTwoPane) {
@@ -295,14 +307,14 @@ internal fun GenerateAdScreenContent(
                 LazyColumn(
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                     contentPadding = PaddingValues(vertical = AppDimens.Spacing.xl3),
-                    verticalArrangement = Arrangement.spacedBy(AppDimens.Spacing.xl6),
+                    verticalArrangement = Arrangement.spacedBy(itemSpacing),
                     content = photoItems,
                 )
                 Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
                     LazyColumn(
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(vertical = AppDimens.Spacing.xl3),
-                        verticalArrangement = Arrangement.spacedBy(AppDimens.Spacing.xl6),
+                        verticalArrangement = Arrangement.spacedBy(itemSpacing),
                         content = promptItems,
                     )
                     // The scaffold's padding already lifts the pane above the keyboard and the
@@ -317,7 +329,7 @@ internal fun GenerateAdScreenContent(
                         .fillMaxSize()
                         .testTag("generate_ad_screen"),
                     contentPadding = centeredListPadding(base = padding, padding = AppDimens.Spacing.xl3),
-                    verticalArrangement = Arrangement.spacedBy(AppDimens.Spacing.xl6)
+                    verticalArrangement = Arrangement.spacedBy(itemSpacing)
                 ) {
                     photoItems()
                     promptItems()
@@ -329,13 +341,16 @@ internal fun GenerateAdScreenContent(
 
 private fun LazyListScope.photoItems(
     state: GenerateAdContract.GenerateAdState,
+    showHeader: Boolean,
     onTakePhotoClick: () -> Unit,
     onUploadClick: () -> Unit,
     onRemovePhoto: (KmpFile) -> Unit,
     onReconnect: () -> Unit,
 ) {
-    item {
-        SellerHeader()
+    if (showHeader) {
+        item {
+            SellerHeader()
+        }
     }
     item {
         PageTitle()
