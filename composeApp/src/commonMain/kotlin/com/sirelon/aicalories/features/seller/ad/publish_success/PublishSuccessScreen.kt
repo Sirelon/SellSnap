@@ -165,7 +165,6 @@ fun PublishSuccessScreen(
                     url = data.url,
                     accountName = data.accountName,
                 )
-                ShareStoryButton(data = data)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(AppDimens.Spacing.m),

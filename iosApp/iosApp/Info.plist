@@ -47,9 +47,6 @@
 	<string>SellSnap uses your location to suggest the nearest city for your OLX advertisement.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>SellSnap uses the microphone so you can dictate your listing.</string>
-	<!-- iOS closes the app when "Save Image" in the share sheet has no text to show here. -->
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>SellSnap saves your story picture to your photos.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>SellSnap turns your speech into text for your listing description.</string>
 </dict>
