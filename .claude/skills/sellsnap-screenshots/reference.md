@@ -59,17 +59,15 @@ https://support.google.com/googleplay/android-developer/answer/9866151
 Metadata policy, https://support.google.com/googleplay/android-developer/answer/9898842: screenshots
 reflect the app's actual experience; no store-performance, price or Play-program claims.
 
-## Console state (2026-11-30)
+## Console state (2026-12-25)
 
-- App Store 4.3 (PREPARE_FOR_SUBMISSION) carries the new sets in en-US, uk, pl, ro, pt-PT: iPhone 6.9"
-  (8), iPad 13" (6), iPhone Duo (8, inner and outer displays alternating); they go live with 4.3.
-- Play phone sets (8 per listing) live since 2026-11-28 for en-US, uk, pl-PL, ro, bg, pt-PT, kk; the
-  en-US listing (title, descriptions from `store/copy/store-listing.md`, feature graphic) was created
-  the same day. The service account can open and commit listing edits.
-- Play tablet sets (6 per listing, 7" and 10") live since 2026-11-30 for the same 7 listings, with
-  4.3, the first release with the wide-window layouts.
-- Waiting (made 2026-12-24 with the texts of #393 and #394, SIR-159): every App Store and Play set, 208 images with the 4.5 listing
-  preview and the new first caption. The owner approved uploading them with the next release: App Store
-  into its draft, Play with `play --apply`. The images are not in git; on the owner's Mac they are in
-  `.claude/worktrees/store-screenshots/store/assets/`. Upload from there, or regenerate when a scene's
-  screen has changed since, then set this line back to "nothing".
+- App Store 4.6 draft carries the new sets in en-US, uk, pl, ro, pt-PT: iPhone 6.9" (8), iPad 13" (6),
+  iPhone Duo (8, inner and outer displays alternating); they go live with 4.6.
+- Play phone sets (8 per listing) and tablet sets (6 per listing, 7" and 10") live since 2026-12-25
+  for en-US, uk, pl-PL, ro, bg, pt-PT, kk. The service account can open and commit listing edits.
+- Waiting: nothing.
+- Uploading all Play sets in one edit takes over 10 minutes, and Google refuses the commit when anyone
+  changes the app in that time ("A change was made to the application outside of this Edit"). Run
+  `play --apply --lang=<one>` per language, about 1.5 minutes each, with no other Play work running.
+- Read the App Store sets back after the upload: one image was once uploaded twice. Rerun that set
+  with `--lang` and `--slots`.
