@@ -107,6 +107,14 @@ object AnalyticsEvents {
     const val AD_PUBLISH_SUCCEEDED = "ad_publish_succeeded"
 
     /**
+     * SIR-229: the seller tapped "Share to stories" on the publish-success screen and the system
+     * share sheet opened with the story card. Against [AD_PUBLISH_SUCCEEDED] it says whether
+     * sellers use the card. No params: which app they picked, or whether they posted, is not
+     * known. A card that could not be made logs `error_shown` with reason `share_story_failed`.
+     */
+    const val STORY_CARD_SHARE_OPENED = "story_card_share_opened"
+
+    /**
      * SIR-215: logged right after [AD_PUBLISH_SUCCEEDED], once per published attribute the AI
      * attribute fill had filled. Answers how often the seller corrects the fill, for which
      * attribute, category and market, and at what confidence (SIR-216 sets its threshold from it).

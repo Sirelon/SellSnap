@@ -340,6 +340,7 @@
     <string name="publish_success_total_time_caption">De la fotografie la publicare</string>
     <string name="publish_success_view_on_olx">Vezi pe OLX</string>
     <string name="publish_success_create_another">Vinde altceva</string>
+    <string name="publish_success_share_story">Distribuie în story</string>
     <string name="time_unit_seconds">%1$d s</string>
     <string name="time_unit_minutes_seconds">%1$d min %2$d s</string>
     <string name="time_duration_seconds">%1$d %2$s</string>

@@ -343,6 +343,7 @@
     <string name="publish_success_total_time_caption">Від кадру до публікації</string>
     <string name="publish_success_view_on_olx">Подивитись на OLX</string>
     <string name="publish_success_create_another">Продати ще щось</string>
+    <string name="publish_success_share_story">Поділитися в сторіс</string>
     <string name="time_unit_seconds">%1$d с</string>
     <string name="time_unit_minutes_seconds">%1$d хв %2$d с</string>
     <string name="time_duration_seconds">%1$d %2$s</string>
