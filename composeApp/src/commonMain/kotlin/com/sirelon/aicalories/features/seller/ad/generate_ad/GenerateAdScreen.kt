@@ -288,7 +288,12 @@ internal fun GenerateAdScreenContent(
             if (!isTwoPane) {
                 ctaBar(
                     Modifier.background(AppTheme.colors.background).centeredContentWidth(),
-                    PaddingValues(AppDimens.Spacing.xl3),
+                    PaddingValues(
+                        start = AppDimens.Spacing.xl3,
+                        top = AppDimens.Spacing.m,
+                        end = AppDimens.Spacing.xl3,
+                        bottom = AppDimens.Spacing.xl3,
+                    ),
                 )
             }
         }
