@@ -2,13 +2,13 @@
 <resources>
     <!-- OLX Country Picker -->
     <string name="olx_country_picker_title">Оберіть країну</string>
-    <string name="olx_country_picker_subtitle">Ми підключимо вас до потрібного регіонального маркетплейсу OLX</string>
+    <string name="olx_country_picker_subtitle">Підключимо вас до OLX у вашій країні</string>
     <string name="olx_country_picker_select_prompt">Оберіть країну</string>
     <string name="olx_country_picker_continue">Продовжити</string>
 
     <!-- OnBoarding & Authentication -->
-    <string name="welcome_to_sellsnap">Привіт, ласкаво просимо в SellSnap 👋</string>
-    <string name="welcome_subtitle">Фото — на вхід, оголошення — на вихід. ШІ напише за вас.</string>
+    <string name="welcome_to_sellsnap">Привіт, ласкаво просимо до SellSnap 👋</string>
+    <string name="welcome_subtitle">З вас фото — з нас оголошення. ШІ напише за вас.</string>
     <string name="why_connect_olx">Навіщо підключати OLX?</string>
     <string name="benefit_publish">Публікуйте прямо на OLX — без копіювання</string>
     <string name="benefit_sync">Ваші оголошення синхронізуються самі</string>
@@ -16,7 +16,7 @@
     <string name="continue_as_guest">Спробувати без акаунта</string>
     <string name="guest_description">Ви зможете створити оголошення й скопіювати текст — а вставити на OLX доведеться вручну.</string>
     <string name="olx_login_closed_title">Продовжити без OLX?</string>
-    <string name="guest_connect_olx_cta">Підключити OLX і публікувати в один тап</string>
+    <string name="guest_connect_olx_cta">Підключіть OLX, щоб публікувати в один тап</string>
     <string name="guest_open_olx">Відкрити OLX</string>
     <string name="guest_connect_prompt_title">Публікація в один тап</string>
     <string name="guest_connect_prompt_body">Ви скопіювали 3 оголошення. Підключіть акаунт OLX, і SellSnap опублікує їх за вас.</string>
@@ -24,15 +24,19 @@
     <string name="generate_ad_guest_connect_hint">Ви зараз у гостьовому режимі — підключіть OLX будь-коли в Профілі, щоб публікувати в один тап.</string>
     <string name="generate_ad_reconnect_hint">Термін дії вашого входу в OLX минув. Створювати оголошення можна й далі — підключіть OLX знову, щоб їх опублікувати.</string>
     <string name="continue_with_olx">Продовжити з OLX</string>
+    <!-- One sentence under the login button: prefix + terms link + and + privacy link. The words take the case the sentence needs; terms_of_service and privacy_policy are the Settings rows. -->
     <string name="terms_privacy_prefix">Продовжуючи, ви приймаєте наші </string>
+    <string name="terms_privacy_terms_link">Умови обслуговування</string>
+    <string name="terms_privacy_and">та</string>
+    <string name="terms_privacy_policy_link">Політику конфіденційності</string>
     <string name="terms_of_service">Умови обслуговування</string>
-    <string name="privacy_policy">Політику конфіденційності</string>
+    <string name="privacy_policy">Політика конфіденційності</string>
     <string name="keyboard_done_action">Готово</string>
     <string name="or_divider">або</string>
 
     <!-- Analytics Consent -->
-    <string name="consent_title">Допомогти покращити SellSnap?</string>
-    <string name="consent_message">Діліться анонімною аналітикою використання та звітами про збої, щоб ми виправляли помилки й робили SellSnap кращим. За замовчуванням вимкнено, і це ніколи не включає ваші фото чи вміст оголошень — змінити можна будь-коли в Профілі.</string>
+    <string name="consent_title">Допоможете покращити SellSnap?</string>
+    <string name="consent_message">Дозвольте надсилати анонімну статистику використання та звіти про збої, щоб ми виправляли помилки й робили SellSnap кращим. За замовчуванням це вимкнено, а ваші фото й тексти оголошень туди ніколи не потрапляють. Змінити вибір можна будь-коли в Налаштуваннях.</string>
     <string name="consent_allow">Дозволити</string>
     <string name="consent_decline">Не зараз</string>
 
@@ -42,7 +46,7 @@
     <string name="onboarding_step2_title">ШІ напише замість вас ✍️</string>
     <string name="onboarding_step2_subtitle">Назва, опис і чесна ціна — встигнуть з'явитися, поки кава охолоне.</string>
     <string name="onboarding_step3_title">Публікація в один тап 🚀</string>
-    <string name="onboarding_step3_subtitle">Один тап — і ви на OLX. Покупці, знайомтеся з вашими речами.</string>
+    <string name="onboarding_step3_subtitle">Один тап — і ваше оголошення бачать покупці на OLX.</string>
 
     <!-- Generate Ad Screen -->
     <string name="turn_stuff_into_olx_listings">Є що продати? Сфотографуйте. Решту зробимо ми.</string>
@@ -55,7 +59,7 @@
 
     <!-- Preview Ad Screen -->
     <string name="publish_on_olx">Опублікувати на OLX</string>
-    <string name="publish_errors">Опублікувати · %1$d виправити</string>
+    <string name="publish_errors">Опублікувати · виправте %1$d</string>
     <string name="validation_error_title_too_short">У назві треба 10+ символів</string>
     <string name="validation_error_desc_too_short">В описі треба 40+ символів</string>
     <string name="validation_error_no_category">Оберіть категорію</string>
@@ -88,7 +92,7 @@
     <string name="profile_guest_description">Підключіть OLX, щоб публікувати з SellSnap — дані акаунта з'являться тут.</string>
     <string name="profile_olx_account">Акаунт OLX</string>
     <string name="profile_country_title">Країна</string>
-    <string name="profile_country_subtitle">Оголошення пишуться і оцінюються для цього ринку OLX.</string>
+    <string name="profile_country_subtitle">Текст і ціну оголошень підбираємо під цей ринок OLX.</string>
     <string name="profile_location_title">Місце продажу</string>
     <string name="profile_location_subtitle">Підставимо це місце в нові оголошення автоматично.</string>
     <string name="profile_theme_title">Тема</string>
@@ -99,14 +103,14 @@
     <string name="profile_logout">Відключити</string>
     <string name="profile_delete_account_data">Видалити дані акаунта SellSnap</string>
     <string name="profile_delete_account_data_title">Видалити дані акаунта SellSnap?</string>
-    <string name="profile_delete_account_data_message">Це видалить збережене підключення OLX, локальний кеш профілю, гостьову сесію, місце продажу, обрану країну та чернеткові фото з цього пристрою. Ваш акаунт OLX не буде видалено.</string>
+    <string name="profile_delete_account_data_message">Це видалить збережене підключення OLX, локальний кеш профілю, гостьову сесію, місце продажу, обрану країну та фото з чернеток з цього пристрою. Ваш акаунт OLX не буде видалено.</string>
     <string name="profile_delete_account_data_confirm">Видалити дані</string>
     <string name="profile_delete_account_data_cancel">Скасувати</string>
     <string name="profile_privacy_data_title">Приватність і дані</string>
     <string name="profile_analytics_consent_title">Ділитися аналітикою використання</string>
-    <string name="profile_analytics_consent_subtitle">Анонімні дані використання, що допомагають покращувати SellSnap. Змінити це можна будь-коли.</string>
+    <string name="profile_analytics_consent_subtitle">Анонімні дані про використання, які допомагають покращувати SellSnap. Змінити це можна будь-коли.</string>
     <string name="profile_contact_data_request">Зв'язатися щодо ваших даних</string>
-    <string name="profile_not_provided">Не задано</string>
+    <string name="profile_not_provided">Не вказано</string>
     <string name="profile_value_yes">Так</string>
     <string name="profile_value_no">Ні</string>
 
@@ -133,7 +137,8 @@
     <string name="notification_channel_updates">Оновлення від SellSnap</string>
 
     <!-- My OLX Ads -->
-    <string name="nav_my_ads">Мої оголошення</string>
+    <string name="nav_new_listing">Створити</string>
+    <string name="nav_my_ads">Оголошення</string>
     <string name="my_ads_screen_title">Мої оголошення OLX</string>
     <string name="my_ads_screen_subtitle">Усі ваші OLX-оголошення — в одному місці.</string>
     <string name="my_ads_empty_title">Оголошень OLX ще немає</string>
@@ -150,7 +155,7 @@
     <string name="my_ads_status_active">Активне</string>
     <string name="my_ads_status_under_review">На модерації</string>
     <string name="my_ads_status_needs_payment">Очікує оплати</string>
-    <string name="my_ads_status_needs_confirmation">На підтвердженні</string>
+    <string name="my_ads_status_needs_confirmation">Треба підтвердити</string>
     <string name="my_ads_status_rejected">Відхилено</string>
     <string name="my_ads_status_inactive">Неактивне</string>
     <string name="my_ads_status_unknown">Невідомо</string>
@@ -201,8 +206,8 @@
     <string name="ai_step_calculating_price">Шукаємо чесну ціну</string>
     <string name="ai_processing_status_in_progress">Працюємо…</string>
     <string name="ai_processing_status_done">Готово ✓</string>
-    <string name="ai_processing_tip_connect_olx_faster">Лайфгак: підключіть OLX — і наступне оголошення вилетить у 5× швидше 🚀</string>
-    <string name="ai_processing_tip_good_lighting">Лайфгак: гарне світло = чистіший результат ШІ.</string>
+    <string name="ai_processing_tip_connect_olx_faster">Лайфгак: підключіть OLX — і наступне оголошення вийде у 5 разів швидше 🚀</string>
+    <string name="ai_processing_tip_good_lighting">Лайфгак: що краще світло, то точніше працює ШІ.</string>
     <string name="ai_processing_tip_capture_details">Лайфгак: крупні плани деталей — і опис вийде точнішим.</string>
     <string name="ai_processing_tip_keep_background_clean">Лайфгак: чистий фон — і ваша річ виділиться ✨</string>
     <string name="ai_processing_tip_first_photo_matters">Лайфгак: перше фото — це 80% успіху. Зробіть його найкращим 📸</string>
@@ -218,8 +223,8 @@
     <string name="camera_rationale_title">Можна нам камеру?</string>
     <string name="camera_rationale_message">Нам потрібна камера, щоб знімати ваші речі для оголошень. Дозвольте доступ — і вперед!</string>
     <string name="camera_settings_title">Увімкніть камеру в налаштуваннях</string>
-    <string name="camera_settings_message_ios">Камеру заблоковано. Відкрийте Налаштування → Конфіденційність → Камера та увімкніть SellSnap.</string>
-    <string name="camera_settings_message_android">Камеру заблоковано. Відкрийте налаштування додатка й увімкніть її для SellSnap.</string>
+    <string name="camera_settings_message_ios">Камеру заблоковано. Відкрийте Налаштування → Приватність і безпека → Камера та увімкніть SellSnap.</string>
+    <string name="camera_settings_message_android">Камеру заблоковано. Відкрийте налаштування застосунку й увімкніть її для SellSnap.</string>
     <string name="not_now">Не зараз</string>
     <string name="open_settings">Відкрити налаштування</string>
     <string name="cancel">Скасувати</string>
@@ -259,18 +264,18 @@
     <string name="location_rationale_title">Дозвольте доступ до геолокації</string>
     <string name="location_rationale_message">Щоб підставити ваше місто в оголошення, потрібен доступ до геолокації.</string>
     <string name="location_settings_title">Увімкніть геолокацію в налаштуваннях</string>
-    <string name="location_settings_message_android">Геолокацію заблоковано. Відкрийте налаштування додатка й увімкніть її для SellSnap.</string>
-    <string name="location_settings_message_ios">Геолокацію заблоковано. Натисніть Відкрити налаштування, потім Геолокація → Під час використання програми.</string>
+    <string name="location_settings_message_android">Геолокацію заблоковано. Відкрийте налаштування застосунку й увімкніть її для SellSnap.</string>
+    <string name="location_settings_message_ios">Геолокацію заблоковано. Торкніться «Відкрити налаштування», потім Локація → За використання програми.</string>
     <string name="location_services_off_title">Геолокацію вимкнено на вашому телефоні</string>
     <string name="location_services_off_message_android">Увімкніть геолокацію в налаштуваннях телефона або знайдіть своє місто через пошук.</string>
-    <string name="location_services_off_message_ios">Увімкніть Служби геолокації в Налаштування → Конфіденційність і безпека або знайдіть своє місто через пошук.</string>
+    <string name="location_services_off_message_ios">Увімкніть «Служби локації» (Налаштування → Приватність і безпека) або знайдіть своє місто через пошук.</string>
     <string name="location_picker_title">Де ви продаєте?</string>
     <string name="location_picker_use_current">Використати мою поточну геолокацію</string>
     <string name="location_picker_search_placeholder">Знайти місто</string>
     <string name="location_picker_no_results">Немає міст за запитом «%1$s»</string>
     <string name="location_picker_search_failed">Зараз не вдалося виконати пошук.</string>
-    <string name="location_picker_geocoder_unavailable">Пошук міст недоступний на цьому пристрої. Скористайтеся поточним місцезнаходженням.</string>
-    <string name="location_picker_district_title">Оберіть район: %1$s</string>
+    <string name="location_picker_geocoder_unavailable">Пошук міст недоступний на цьому пристрої. Скористайтеся поточною геолокацією.</string>
+    <string name="location_picker_district_title">%1$s: оберіть район</string>
     <string name="got_it">Зрозуміло</string>
 
     <!-- Error Messages -->
@@ -289,8 +294,8 @@
     <string name="error_publish_failed">Не вдалося опублікувати. Спробуйте ще раз.</string>
     <string name="error_publish_rejected_by_olx">OLX не прийняв оголошення: %1$s</string>
     <string name="error_generate_ad_failed">Не вдалося згенерувати оголошення. Спробуєте ще раз?</string>
-    <string name="error_app_check_failed">Не вдалося перевірити цю інсталяцію. Оновіть Google Play Services або встановіть SellSnap із Google Play і спробуйте ще раз.</string>
-    <string name="error_photo_unreadable">Не вдалося розпізнати товар на фото. Спробуйте ще раз.</string>
+    <string name="error_app_check_failed">Не вдалося перевірити цю інсталяцію. Оновіть сервіси Google Play або встановіть SellSnap із Google Play і спробуйте ще раз.</string>
+    <string name="error_photo_unreadable">Не вдалося розпізнати товар на фото. Спробуйте зробити нові фото.</string>
     <string name="error_photo_different_items">Тут, схоже, різні товари. Приберіть зайві фото.</string>
     <string name="error_regenerate_description_failed">Не вдалося перегенерувати опис. Спробуєте ще раз?</string>
     <string name="dictate_pill">Надиктувати</string>
@@ -305,12 +310,12 @@
     <!-- SIR-219: the listing preview -->
     <string name="preview_ready_in">Готово за %1$s</string>
     <string name="preview_problems_title">Перед публікацією</string>
-    <string name="preview_ai_picks_title">Обрано ШІ · варто глянути</string>
+    <string name="preview_ai_picks_title">Обрав ШІ · варто глянути</string>
     <string name="preview_ai_pick_mark">Вибір ШІ</string>
     <string name="preview_field_updated">Оновлено</string>
     <string name="preview_on_olx_title">На OLX</string>
     <string name="preview_ai_pill">ШІ</string>
-    <string name="preview_ai_pick_looks_right">Усе вірно</string>
+    <string name="preview_ai_pick_looks_right">Усе правильно</string>
     <string name="preview_fix_pick">Обрати</string>
     <string name="preview_copy_title">Копіювати назву</string>
     <string name="preview_copy_description">Копіювати опис</string>
@@ -322,8 +327,9 @@
 
     <!-- Publish Success Screen -->
     <string name="publish_success_title">Опубліковано! 🎉</string>
+    <string name="publish_success_title_sent">Надіслано! 🎉</string>
     <string name="publish_success_subtitle">Ваше оголошення на OLX. Перші перегляди підтягнуться за 10–15 хвилин.</string>
-    <string name="publish_success_subtitle_new">Відправили на модерацію — оголошення стане активним після перевірки.</string>
+    <string name="publish_success_subtitle_new">Оголошення стане активним після швидкої перевірки.</string>
     <string name="publish_success_subtitle_limited">Оголошення готове! Залишилось придбати пакет на OLX, щоб активувати.</string>
     <string name="publish_success_listing_url_label">Посилання на оголошення</string>
     <string name="publish_success_status_label">Статус</string>
@@ -338,15 +344,15 @@
     <string name="publish_success_view_on_olx">Подивитись на OLX</string>
     <string name="publish_success_create_another">Продати ще щось</string>
     <string name="publish_success_share_story">Поділитися в сторіс</string>
-    <string name="time_unit_seconds">%1$dс</string>
-    <string name="time_unit_minutes_seconds">%1$dхв %2$dс</string>
+    <string name="time_unit_seconds">%1$d с</string>
+    <string name="time_unit_minutes_seconds">%1$d хв %2$d с</string>
     <string name="time_duration_seconds">%1$d %2$s</string>
     <string name="time_duration_minutes">%1$d %2$s</string>
-    <string name="time_duration_minutes_seconds">%1$d %2$s і %3$d %4$s</string>
-    <string name="time_unit_second_one">секунда</string>
-    <string name="time_unit_second_other">секунд</string>
-    <string name="time_unit_minute_one">хвилина</string>
-    <string name="time_unit_minute_other">хвилин</string>
+    <string name="time_duration_minutes_seconds">%1$d %2$s %3$d %4$s</string>
+    <string name="time_unit_second_one">с</string>
+    <string name="time_unit_second_other">с</string>
+    <string name="time_unit_minute_one">хв</string>
+    <string name="time_unit_minute_other">хв</string>
 
     <!-- Category Picker Sheet -->
     <string name="category_picker_search_placeholder">Пошук категорій</string>
@@ -358,55 +364,55 @@
     <string name="category_picker_select_label">ОБРАТИ</string>
     <string name="profile_accounts_section_title">Акаунти</string>
     <string name="profile_account_active_badge">АКТИВНИЙ</string>
-    <string name="account_needs_reconnect_badge">Потрібне повторне підключення</string>
+    <string name="account_needs_reconnect_badge">Потрібен вхід</string>
     <string name="account_business_badge">Бізнес</string>
     <string name="profile_account_set_active">Зробити активним</string>
     <string name="profile_account_add_button">Додати акаунт OLX</string>
-    <string name="profile_account_cap_reached_message">Ви підключили максимум 3 акаунти на цьому сайті OLX. Відключіть один, щоб додати інший.</string>
+    <string name="profile_account_cap_reached_message">Ви вже підключили 3 акаунти на цьому сайті OLX — це максимум. Відключіть один, щоб додати інший.</string>
     <string name="profile_active_account_details_title">Дані активного акаунта</string>
     <string name="profile_add_account_confirm_title">Додати акаунт OLX</string>
     <string name="profile_add_account_confirm_subtitle">Ви додасте акаунт на %1$s. Інші ваші акаунти залишаться підключеними — виходити з них не потрібно.</string>
     <string name="profile_add_account_confirm_note">Вхід відбувається на сторінці OLX — SellSnap ніколи не бачить ваш пароль.</string>
     <string name="profile_add_account_confirm_continue">Продовжити на OLX</string>
     <string name="profile_add_account_confirm_cancel">Скасувати</string>
-    <string name="profile_add_account_duplicate_message">Ви вже підключені як %1$s. Щоб додати інший акаунт, спершу вийдіть із нього на OLX і спробуйте ще раз.</string>
+    <string name="profile_add_account_duplicate_message">Цей акаунт уже підключено: %1$s. Щоб додати інший, спершу вийдіть із цього на OLX і спробуйте ще раз.</string>
     <string name="profile_auth_failed_title">Не вдалося підключити цей акаунт</string>
     <string name="profile_auth_failed_message">OLX тимчасово блокує вхід після кількох невдалих спроб — перевірте свої дані на OLX, перш ніж спробувати знову.</string>
     <string name="profile_auth_failed_retry_countdown">Спробувати ще раз через %1$d с</string>
     <string name="profile_auth_failed_retry">Спробувати ще раз</string>
     <string name="profile_auth_failed_dismiss">Не зараз</string>
     <string name="profile_auth_failed_recovery_title">Перевірте доступ на OLX</string>
-    <string name="profile_auth_failed_recovery_message">Це вже друга невдала спроба поспіль. Ще одна спроба входу ризикує тимчасовим блокуванням від OLX — відновіть доступ безпосередньо на сайті OLX.</string>
+    <string name="profile_auth_failed_recovery_message">Це вже друга невдала спроба поспіль. Після ще однієї OLX може тимчасово заблокувати вхід — краще відновіть доступ на сайті OLX.</string>
     <string name="profile_auth_failed_recovery_action">Відновити доступ на OLX</string>
-    <string name="profile_disconnect_confirm_title">Відключити %1$s?</string>
-    <string name="profile_disconnect_confirm_message">SellSnap забуде доступ цього акаунта на цьому пристрої. Оголошення, які вже опубліковані на OLX, залишаться активними — це не закриває і не видаляє ваш акаунт OLX.</string>
+    <string name="profile_disconnect_confirm_title">Відключити «%1$s»?</string>
+    <string name="profile_disconnect_confirm_message">SellSnap більше не матиме доступу до цього акаунта на цьому пристрої. Оголошення, які вже опубліковані на OLX, залишаться активними — ваш акаунт OLX не буде закрито чи видалено.</string>
     <string name="profile_disconnect_confirm_olx_link">Керувати підключеними застосунками на OLX</string>
     <string name="profile_disconnect_confirm_action">Відключити</string>
     <string name="profile_disconnect_confirm_cancel">Скасувати</string>
-    <string name="profile_reconnect_account_action">Підключити %1$s знову</string>
-    <string name="publish_target_account_label">Опублікувати в</string>
+    <string name="profile_reconnect_account_action">Підключити знову: %1$s</string>
+    <string name="publish_target_account_label">Акаунт для публікації</string>
     <string name="publish_target_account_fallback_name">Ваш акаунт OLX</string>
     <string name="publish_target_account_picker_title">Виберіть акаунт</string>
     <string name="publish_target_account_picker_subtitle">Нові оголошення публікуватимуться в акаунті, який ви оберете тут.</string>
-    <string name="publish_success_target_account">Опубліковано в %1$s</string>
+    <string name="publish_success_target_account">Акаунт: %1$s</string>
     <string name="error_publish_account_mismatch">Під час публікації змінився акаунт, тож нічого не опубліковано. Спробуйте ще раз.</string>
-    <string name="error_publish_needs_reconnect">%1$s потрібно повторно підключити, перш ніж публікувати.</string>
-    <string name="action_reconnect_target_account">Підключити %1$s</string>
-    <string name="my_ads_header_subtitle_account">Оголошення для %1$s.</string>
-    <string name="my_ads_empty_description_account">Оголошень для %1$s ще немає.</string>
-    <string name="my_ads_account_fallback_name">вашого акаунта</string>
+    <string name="error_publish_needs_reconnect">Щоб опублікувати, спершу підключіть акаунт знову: %1$s.</string>
+    <string name="action_reconnect_target_account">Підключити знову: %1$s</string>
+    <string name="my_ads_header_subtitle_account">Акаунт: %1$s</string>
+    <string name="my_ads_empty_description_account">Тут з'являться оголошення акаунта «%1$s».</string>
+    <string name="my_ads_account_fallback_name">Ваш акаунт</string>
     <string name="my_ads_reconnect_title">Підключіть цей акаунт знову</string>
-    <string name="my_ads_reconnect_description">Підключення цього акаунта до OLX закінчилося. Підключіть його знову, щоб побачити оголошення.</string>
-    <string name="my_ads_load_failed_account">Не вдалося завантажити оголошення для %1$s.</string>
+    <string name="my_ads_reconnect_description">Термін підключення цього акаунта до OLX минув. Підключіть його знову, щоб бачити оголошення й повідомлення.</string>
+    <string name="my_ads_load_failed_account">%1$s: не вдалося завантажити оголошення.</string>
 
     <!-- Ad lifecycle -->
     <string name="advert_actions_open_on_olx">Подивитись на OLX</string>
     <string name="advert_action_edit">Редагувати оголошення</string>
-    <string name="advert_action_extend">Продовжити ще на термін</string>
+    <string name="advert_action_extend">Продовжити ще на один термін</string>
     <string name="advert_action_deactivate">Зняти з публікації</string>
     <string name="advert_action_reactivate">Відновити публікацію</string>
     <string name="advert_action_delete">Видалити з OLX</string>
-    <string name="advert_action_in_progress">Працюємо…</string>
+    <string name="advert_action_in_progress">Хвилинку…</string>
 
     <!-- Ad lifecycle — states with nothing to act on. Each says what OLX is doing, not what the app can't do. -->
     <string name="advert_state_needs_payment">OLX очікує оплату, перш ніж показати це оголошення покупцям. Оплатити можна на OLX.</string>
@@ -417,14 +423,14 @@
     <!-- Ad lifecycle — confirmations. Every one says what happens on OLX. -->
     <string name="advert_confirm_deactivate_message">Покупці більше його не побачать. Відновити публікацію можна будь-коли.</string>
     <string name="advert_confirm_delete_title">Видалити це оголошення з OLX?</string>
-    <string name="advert_confirm_delete_message">Зникне з OLX назавжди — фото, текст, усе. Це неможливо скасувати.</string>
-    <string name="advert_confirm_delete_message_active">Воно ще активне, тож спершу знімається з публікації, а потім зникає назавжди. Це неможливо скасувати.</string>
+    <string name="advert_confirm_delete_message">Зникне з OLX назавжди — фото, текст, усе. Повернути його не вийде.</string>
+    <string name="advert_confirm_delete_message_active">Воно ще активне, тож спершу ми знімемо його з публікації, а потім видалимо назавжди. Повернути його не вийде.</string>
     <string name="advert_confirm_delete_action">Видалити назавжди</string>
     <string name="advert_confirm_extend_title">Продовжити це оголошення?</string>
-    <string name="advert_confirm_extend_message">Оголошення отримає більше часу, перш ніж закінчиться.</string>
+    <string name="advert_confirm_extend_message">Покупці бачитимуть ваше оголошення довше.</string>
     <string name="advert_confirm_extend_action">Продовжити</string>
     <string name="advert_confirm_reactivate_title">Відновити публікацію цього оголошення?</string>
-    <string name="advert_confirm_reactivate_message">Покупці знову його побачать, таким, як було.</string>
+    <string name="advert_confirm_reactivate_message">Покупці знову його побачать — таким самим, як було.</string>
     <string name="advert_confirm_reactivate_action">Відновити</string>
     <string name="advert_confirm_cancel">Скасувати</string>
 
@@ -447,12 +453,12 @@
     <string name="advert_action_done_edit">Ваші зміни надіслано на OLX.</string>
     <string name="advert_action_done_edit_moderated">Надіслано на OLX. Зміну перевіряють, перш ніж оголошення знову стане активним.</string>
     <string name="advert_action_failed">OLX відхилив цей запит: %1$s</string>
-    <string name="advert_action_needs_reconnect">%1$s потрібно повторно підключити до OLX, перш ніж змінювати це оголошення.</string>
+    <string name="advert_action_needs_reconnect">Щоб змінити це оголошення, спершу підключіть акаунт знову: %1$s.</string>
     <string name="advert_action_failed_generic">Не вдалося зв'язатися з OLX. Спробуйте ще раз за хвилину.</string>
     <string name="advert_delete_partial">Знято з публікації, але не видалено. Спробуйте видалити ще раз.</string>
 
     <!-- Ad lifecycle — expiry -->
-    <string name="advert_expiry_expired">Прострочено — покупці його не бачать</string>
+    <string name="advert_expiry_expired">Термін минув — покупці його не бачать</string>
     <string name="advert_expiry_today">Закінчується сьогодні</string>
     <!-- Pluralisation differs across the Slavic locales, so this is a resource plural rather than a composed string. -->
     <plurals name="advert_expiry_days_left">
@@ -467,18 +473,18 @@
         <item quantity="many">%1$d непрочитаних повідомлень</item>
         <item quantity="other">%1$d непрочитаного повідомлення</item>
     </plurals>
-    <string name="advert_extend_unavailable">Продовжити це можна лише на OLX, не звідси.</string>
+    <string name="advert_extend_unavailable">Продовжити це оголошення можна лише на OLX, не тут.</string>
 
     <!-- Ad lifecycle — statistics -->
-    <string name="advert_stats_title">Як йдуть справи</string>
+    <string name="advert_stats_title">Як ідуть справи</string>
     <string name="advert_stats_views">Перегляди</string>
-    <string name="advert_stats_phone_views">Перегляди телефону</string>
-    <string name="advert_stats_observing">Спостерігачі</string>
+    <string name="advert_stats_phone_views">Перегляди номера</string>
+    <string name="advert_stats_observing">В обраних</string>
     <string name="advert_stats_empty">Щойно опубліковано — ще зарано щось казати.</string>
     <string name="advert_stats_failed">Не вдалося завантажити дані з OLX.</string>
     <string name="advert_stats_hint_low_views">Мало хто знаходить оголошення. Назва, категорія або ціна, ймовірно, не відповідають тому, як шукають покупці.</string>
-    <string name="advert_stats_hint_no_calls">Переглядів чимало, але ніхто не питає. Зазвичай це фото або ціна відлякують людей.</string>
-    <string name="advert_stats_hint_close">Люди цікавляться і стежать за оголошенням. Ціна близька — невелика знижка або трохи терпіння мають спрацювати.</string>
+    <string name="advert_stats_hint_no_calls">Переглядів чимало, але ніхто не питає. Зазвичай людей відлякують фото або ціна.</string>
+    <string name="advert_stats_hint_close">Люди цікавляться і стежать за оголошенням. З ціною ви майже вгадали — невелика знижка або трохи терпіння, і все вийде.</string>
 
     <!-- Ad lifecycle — edit -->
     <string name="advert_edit_title">Редагувати оголошення</string>
@@ -492,7 +498,7 @@
     <string name="messages_screen_title">Повідомлення</string>
     <string name="messages_buyer_label">Покупець</string>
     <string name="messages_empty_title">Повідомлень поки немає</string>
-    <string name="messages_empty_description">Про ваші оголошення ще ніхто не писав. Повідомлення від покупців з'являться тут.</string>
+    <string name="messages_empty_description">Покупці ще не писали вам щодо оголошень. Їхні повідомлення з'являться тут.</string>
     <string name="messages_connect_title">Підключіть OLX, щоб бачити повідомлення</string>
     <string name="messages_connect_description">Повідомлення від покупців щодо ваших оголошень на OLX з'являться тут після підключення акаунта.</string>
     <string name="messages_load_failed">Не вдалося завантажити повідомлення.</string>

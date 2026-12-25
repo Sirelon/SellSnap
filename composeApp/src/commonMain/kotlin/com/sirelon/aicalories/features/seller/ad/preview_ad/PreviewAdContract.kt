@@ -1,6 +1,7 @@
 package com.sirelon.sellsnap.features.seller.ad.preview_ad
 
 import com.sirelon.sellsnap.features.seller.ad.AiFilledAttribute
+import com.sirelon.sellsnap.features.seller.ad.isOtherBrand
 import androidx.compose.runtime.Immutable
 import com.sirelon.sellsnap.features.media.SpeechToTextError
 import com.sirelon.sellsnap.features.seller.ad.publish_success.PublishSuccessData
@@ -146,12 +147,14 @@ interface PreviewAdContract {
 
         /**
          * SIR-219: the attributes the AI filled but was unsure about ([AiFilledAttribute.isUnsure]),
-         * still holding the AI's value and not yet confirmed. They never block Publish.
+         * still holding the AI's value and not yet confirmed. They never block Publish. An "Other"
+         * brand is left out, see [isOtherBrand].
          */
         val aiPicks: List<OlxAttributeState>
             get() = attributeItems.filter { item ->
                 val ai = aiFilledAttributes[item.attribute.code] ?: return@filter false
                 ai.isUnsure &&
+                    !isOtherBrand(attributeCode = item.attribute.code, value = ai.value) &&
                     item.attribute.code !in confirmedAiPicks &&
                     item.selectedValues.singleOrNull()?.code == ai.value.code
             }

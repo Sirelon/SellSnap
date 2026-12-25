@@ -68,4 +68,8 @@ reflect the app's actual experience; no store-performance, price or Play-program
   the same day. The service account can open and commit listing edits.
 - Play tablet sets (6 per listing, 7" and 10") live since 2026-11-30 for the same 7 listings, with
   4.3, the first release with the wide-window layouts.
-- Waiting: nothing.
+- Waiting (made 2026-12-24 with the texts of #393 and #394, SIR-159): every App Store and Play set, 208 images with the 4.5 listing
+  preview and the new first caption. The owner approved uploading them with the next release: App Store
+  into its draft, Play with `play --apply`. The images are not in git; on the owner's Mac they are in
+  `.claude/worktrees/store-screenshots/store/assets/`. Upload from there, or regenerate when a scene's
+  screen has changed since, then set this line back to "nothing".

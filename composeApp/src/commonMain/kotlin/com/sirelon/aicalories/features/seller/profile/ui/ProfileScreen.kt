@@ -72,7 +72,6 @@ import com.sirelon.sellsnap.generated.resources.ic_arrow_left
 import com.sirelon.sellsnap.generated.resources.ic_check
 import com.sirelon.sellsnap.generated.resources.ic_refresh_cw
 import com.sirelon.sellsnap.generated.resources.ic_user
-import com.sirelon.sellsnap.generated.resources.location_not_available
 import com.sirelon.sellsnap.generated.resources.profile_field_business
 import com.sirelon.sellsnap.generated.resources.profile_field_created_at
 import com.sirelon.sellsnap.generated.resources.profile_field_email
@@ -960,7 +959,7 @@ private fun LocationCard(
             }
 
             Text(
-                text = location?.displayName ?: stringResource(Res.string.location_not_available),
+                text = location?.displayName ?: stringResource(Res.string.profile_not_provided),
                 style = AppTheme.typography.body,
                 color = if (location == null) AppTheme.colors.onSurfaceMuted else AppTheme.colors.onSurface,
             )

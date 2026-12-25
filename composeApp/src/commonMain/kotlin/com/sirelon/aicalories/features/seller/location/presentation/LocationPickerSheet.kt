@@ -69,6 +69,7 @@ import com.sirelon.sellsnap.generated.resources.location_settings_message_androi
 import com.sirelon.sellsnap.generated.resources.location_settings_message_ios
 import com.sirelon.sellsnap.generated.resources.location_settings_title
 import com.sirelon.sellsnap.generated.resources.not_now
+import com.sirelon.sellsnap.generated.resources.olx_country_picker_continue
 import com.sirelon.sellsnap.generated.resources.open_settings
 import com.sirelon.sellsnap.generated.resources.retry
 import com.sirelon.sellsnap.platform.PlatformTargets
@@ -108,7 +109,7 @@ fun LocationPickerSheet(
         rationaleContent = PermissionDialogContent(
             title = Res.string.location_rationale_title,
             message = Res.string.location_rationale_message,
-            confirmText = Res.string.retry,
+            confirmText = Res.string.olx_country_picker_continue,
             dismissText = Res.string.not_now,
         ),
         settingsContentProvider = { isIos ->

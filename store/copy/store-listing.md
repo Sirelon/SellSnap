@@ -67,7 +67,7 @@ TRY IT WITHOUT AN ACCOUNT
 No OLX account? Use guest mode: build the ad, then copy the title, description, and price and paste them into OLX yourself. Connect OLX later to publish in one tap.
 
 YOUR DATA, YOUR CALL
-Analytics are off by default and never include your photos or listing content. You can delete your local data anytime — straight from Profile.
+Analytics are off by default and never include your photos or listing content. You can delete your local data anytime — straight from Settings.
 
 From snap to live on OLX in about a minute. Download SellSnap and turn your clutter into cash.
 
@@ -98,11 +98,11 @@ SellSnap 4.5 — A clearer check before you publish
 ```
 Є що продати? Сфотографуйте — ми створимо оголошення.
 
-SellSnap перетворює фото на готове оголошення для OLX. Наведіть камеру на будь-яку річ — AI напише назву й опис і запропонує справедливу ціну. Перегляньте, підправте за бажанням і опублікуйте на OLX одним тапом.
+SellSnap перетворює фото на готове оголошення для OLX. Наведіть камеру на будь-яку річ — AI напише назву й опис і запропонує чесну ціну. Перегляньте, підправте за бажанням і опублікуйте на OLX одним тапом.
 
 ЯК ЦЕ ПРАЦЮЄ
 1. Сфотографуйте — додайте від 1 до 8 фото речі, яку продаєте.
-2. AI пише текст — назва, опис і справедлива ціна будуть готові, поки холоне ваша кава.
+2. AI пише текст — назва, опис і чесна ціна будуть готові, поки холоне ваша кава.
 3. Опублікуйте одним тапом — оголошення одразу з'являється на OLX.
 
 ЧОМУ SELLSNAP
@@ -122,11 +122,11 @@ SellSnap підтримує OLX в Україні, Польщі, Румунії,
 Немає акаунта OLX? Скористайтеся гостьовим режимом: створіть оголошення, скопіюйте назву, опис і ціну та вставте їх на OLX самостійно. Підключіть OLX пізніше, щоб публікувати одним тапом.
 
 ВАШІ ДАНІ — ВАШЕ РІШЕННЯ
-Аналітика вимкнена за замовчуванням і ніколи не включає ваші фото чи текст оголошень. Локальні дані можна видалити будь-коли — просто у профілі.
+Аналітика вимкнена за замовчуванням і ніколи не включає ваші фото чи текст оголошень. Локальні дані можна видалити будь-коли — просто в налаштуваннях.
 
 Від фото до опублікованого оголошення на OLX — близько хвилини. Завантажуйте SellSnap і перетворюйте зайві речі на гроші.
 
-SellSnap — незалежний застосунок, не афілійований з OLX. Для публікації потрібен акаунт OLX.
+SellSnap — незалежний застосунок: він не пов'язаний з OLX і не схвалений ним. Для публікації потрібен акаунт OLX.
 ```
 
 **What's New (v4.5):**
@@ -153,7 +153,7 @@ SellSnap 4.5 — зрозуміла перевірка перед публіка
 ```
 Masz coś do sprzedania? Zrób zdjęcie — my przygotujemy ogłoszenie.
 
-SellSnap zamienia zdjęcie w gotowe ogłoszenie na OLX. Wyceluj aparat w dowolną rzecz — AI napisze tytuł i opis oraz zaproponuje uczciwą cenę. Przejrzyj, popraw co chcesz i opublikuj na OLX jednym dotknięciem.
+SellSnap zamienia zdjęcie w gotowe ogłoszenie na OLX. Wyceluj aparat w dowolną rzecz — AI napisze tytuł i opis oraz zaproponuje uczciwą cenę. Przejrzyj, popraw, co chcesz, i opublikuj na OLX jednym dotknięciem.
 
 JAK TO DZIAŁA
 1. Zrób zdjęcie — dodaj od 1 do 8 zdjęć rzeczy, którą sprzedajesz.
@@ -177,11 +177,11 @@ WYPRÓBUJ BEZ KONTA
 Nie masz konta OLX? Skorzystaj z trybu gościa: przygotuj ogłoszenie, skopiuj tytuł, opis i cenę i wklej je na OLX samodzielnie. Połącz konto OLX później, aby publikować jednym dotknięciem.
 
 TWOJE DANE — TWOJA DECYZJA
-Analityka jest domyślnie wyłączona i nigdy nie obejmuje Twoich zdjęć ani treści ogłoszeń. Dane lokalne możesz usunąć w każdej chwili — prosto z profilu.
+Analityka jest domyślnie wyłączona i nigdy nie obejmuje Twoich zdjęć ani treści ogłoszeń. Dane lokalne możesz usunąć w każdej chwili — prosto z ustawień.
 
 Od zdjęcia do ogłoszenia na OLX w około minutę. Pobierz SellSnap i zamień nieużywane rzeczy w gotówkę.
 
-SellSnap to niezależna aplikacja, niepowiązana z OLX. Do publikacji wymagane jest konto OLX.
+SellSnap to niezależna aplikacja. Nie jest powiązana z OLX ani przez OLX wspierana. Do publikacji wymagane jest konto OLX.
 ```
 
 **What's New (v4.5):**
@@ -190,7 +190,7 @@ SellSnap to niezależna aplikacja, niepowiązana z OLX. Do publikacji wymagane j
 SellSnap 4.5 — przejrzysta kontrola przed publikacją
 
 • Nowy wygląd ogłoszenia przed publikacją: wszystko, czego jeszcze brakuje, jest na początku, a obok przycisk, który to naprawia. Zdjęcie, cenę i szczegóły widać od razu
-• Stuknij AI, aby dopracować ogłoszenie albo napisać je od nowa na podstawie zdjęć
+• Dotknij „AI”, aby dopracować ogłoszenie albo napisać je od nowa na podstawie zdjęć
 ```
 
 ---
@@ -226,13 +226,13 @@ DE CE SELLSNAP
 • Temă luminoasă și întunecată
 
 FUNCȚIONEAZĂ ACOLO UNDE VINZI
-SellSnap acceptă OLX în România, Ucraina, Polonia, Bulgaria, Portugalia și Kazahstan. Alege țara, iar anunțurile sunt generate în limba potrivită și în moneda locală.
+SellSnap funcționează cu OLX în România, Ucraina, Polonia, Bulgaria, Portugalia și Kazahstan. Alege țara, iar anunțurile sunt generate în limba potrivită și în moneda locală.
 
 ÎNCEARCĂ FĂRĂ CONT
-Nu ai cont OLX? Folosește modul de oaspete: creează anunțul, copiază titlul, descrierea și prețul și lipește-le singur pe OLX. Conectează OLX mai târziu ca să publici dintr-o atingere.
+Nu ai cont OLX? Folosește modul de oaspete: creează anunțul, copiază titlul, descrierea și prețul și lipește-le chiar tu pe OLX. Conectează OLX mai târziu ca să publici dintr-o atingere.
 
 DATELE TALE, DECIZIA TA
-Analiticele sunt dezactivate implicit și nu includ niciodată pozele sau textul anunțurilor tale. Poți șterge datele locale oricând — direct din profil.
+Trimiterea datelor de utilizare este dezactivată implicit și nu include niciodată pozele sau textul anunțurilor tale. Poți șterge datele locale oricând — direct din setări.
 
 De la poză la anunț publicat pe OLX în aproximativ un minut. Descarcă SellSnap și transformă lucrurile nefolosite în bani.
 
@@ -244,7 +244,7 @@ SellSnap este o aplicație independentă, neafiliată cu OLX. Publicarea necesit
 ```
 SellSnap 4.5 — o verificare mai clară înainte să publici
 
-• Anunțul tău are un aspect nou înainte de publicare: tot ce mai lipsește apare primul, fiecare cu un buton care îl rezolvă. Fotografia, prețul și detaliile se văd dintr-o privire
+• Anunțul tău are un aspect nou înainte de publicare: tot ce mai lipsește apare la început, cu câte un buton care rezolvă problema. Fotografia, prețul și detaliile se văd dintr-o privire
 • Atinge AI ca să șlefuiești anunțul sau să-l scrii din nou din fotografiile tale
 ```
 
@@ -253,43 +253,43 @@ SellSnap 4.5 — o verificare mai clară înainte să publici
 ## 5. Bulgarian (bg-BG — **Google Play only**, App Store has no Bulgarian localization)
 
 **Play title** (20): `SellSnap: обяви с AI`
-**Play short description** (~73): Направете снимка — AI пише обявата за OLX и я публикува с едно докосване.
+**Play short description** (~73): Направи снимка — AI пише обявата за OLX и я публикува с едно докосване.
 **(App Store fallback subtitle, if ever available)** (28): `Снимка → готова обява за OLX`
-**(App Store fallback promo)** (~131): Направете снимка — SellSnap пише заглавието, описанието и цената, после публикува обявата в OLX. Продаването никога не е било толкова бързо.
+**(App Store fallback promo)** (~131): Направи снимка — SellSnap пише заглавието, описанието и цената, после публикува обявата в OLX. Продаването никога не е било толкова бързо.
 **(App Store fallback keywords)** (~66): `olx,продай,обява,ai,снимка,цена,продажба,втора употреба,вещи,обяви`
 
 **Description:**
 
 ```
-Имате какво да продадете? Снимайте — ние ще създадем обявата.
+Имаш какво да продадеш? Снимай — ние ще създадем обявата.
 
-SellSnap превръща снимката в готова обява за OLX. Насочете камерата към каквото и да е — AI пише заглавието и описанието и предлага справедлива цена. Прегледайте, редактирайте каквото искате и публикувайте в OLX с едно докосване.
+SellSnap превръща снимката в готова обява за OLX. Насочи камерата към каквото и да е — AI пише заглавието и описанието и предлага честна цена. Прегледай, редактирай каквото искаш и публикувай в OLX с едно докосване.
 
 КАК РАБОТИ
-1. Снимайте — добавете от 1 до 8 снимки на вещта, която продавате.
-2. AI пише текста — заглавие, описание и справедлива цена, готови преди кафето ви да изстине.
-3. Публикувайте с едно докосване — обявата отива направо в OLX.
+1. Снимай — добави от 1 до 8 снимки на вещта, която продаваш.
+2. AI пише текста — заглавие, описание и честна цена, готови преди кафето ти да изстине.
+3. Публикувай с едно докосване — обявата отива направо в OLX.
 
 ЗАЩО SELLSNAP
-• Без мъки пред празния лист — AI пише цялата обява вместо вас
+• Без мъки пред празния лист — AI пише цялата обява вместо теб
 • Умни ценови предложения с реалистичен диапазон
 • Публикуване директно в OLX — без копиране
 • Автоматични предложения за категория и полета с детайли
-• Всичките ви обяви в OLX на едно място
-• Четете и отговаряйте на съобщенията от купувачи в приложението — с предложения за отговор от AI и предупреждения за измами
-• Добавете подсказка за AI (марка, размер, състояние) — резултатът ще е още по-точен
+• Всичките ти обяви в OLX на едно място
+• Чети и отговаряй на съобщенията от купувачи в приложението — с предложения за отговор от AI и предупреждения за измами
+• Добави подсказка за AI (марка, размер, състояние) — резултатът ще е още по-точен
 • Светла и тъмна тема
 
-РАБОТИ ТАМ, КЪДЕТО ПРОДАВАТЕ
-SellSnap поддържа OLX в България, Украйна, Полша, Румъния, Португалия и Казахстан. Изберете държава и обявите се създават на правилния език и в местната валута.
+РАБОТИ ТАМ, КЪДЕТО ПРОДАВАШ
+SellSnap поддържа OLX в България, Украйна, Полша, Румъния, Португалия и Казахстан. Избери държава и обявите се създават на правилния език и в местната валута.
 
-ОПИТАЙТЕ БЕЗ АКАУНТ
-Нямате акаунт в OLX? Използвайте гост режим: създайте обявата, копирайте заглавието, описанието и цената и ги поставете в OLX сами. Свържете OLX по-късно, за да публикувате с едно докосване.
+ПРОБВАЙ БЕЗ АКАУНТ
+Нямаш акаунт в OLX? Продължи като гост: създай обявата, копирай заглавието, описанието и цената и ги постави ръчно в OLX. Свържи OLX по-късно, за да публикуваш с едно докосване.
 
-ВАШИТЕ ДАННИ — ВАШЕТО РЕШЕНИЕ
-Аналитиката е изключена по подразбиране и никога не включва вашите снимки или текста на обявите. Можете да изтриете локалните данни по всяко време — направо от профила.
+ТВОИТЕ ДАННИ — ТВОЕТО РЕШЕНИЕ
+Аналитиката е изключена по подразбиране и никога не включва снимките или текста на обявите ти. Можеш да изтриеш локалните данни по всяко време — направо от настройките.
 
-От снимка до публикувана обява в OLX за около минута. Изтеглете SellSnap и превърнете ненужните вещи в пари.
+От снимка до публикувана обява в OLX за около минута. Изтегли SellSnap и превърни ненужните вещи в пари.
 
 SellSnap е независимо приложение и не е свързано с OLX. За публикуване е необходим акаунт в OLX.
 ```
@@ -299,8 +299,8 @@ SellSnap е независимо приложение и не е свързан�
 ```
 SellSnap 4.5 — по-ясна проверка преди публикуване
 
-• Нов вид на обявата ви преди публикуване: всичко, което още липсва, е най-отгоре, с бутон, който го оправя. Снимката, цената и подробностите се виждат с един поглед
-• Докоснете AI, за да изгладите обявата или да я напишете наново по снимките ви
+• Нов вид на обявата ти преди публикуване: всичко, което още липсва, е най-отгоре, с бутон, който го оправя. Снимката, цената и подробностите се виждат с един поглед
+• Докосни AI, за да изгладиш обявата или да я напишеш наново по снимките си
 ```
 
 ---
@@ -328,7 +328,7 @@ COMO FUNCIONA
 PORQUÊ O SELLSNAP
 • Sem sofrer com a página em branco — a IA escreve o anúncio todo por si
 • Sugestões de preço inteligentes, com um intervalo realista
-• Publicação direta no OLX — sem copy-paste
+• Publicação direta no OLX — sem copiar e colar
 • Sugestões automáticas de categoria e campos de detalhes
 • Todos os seus anúncios do OLX num só lugar
 • Leia e responda às mensagens dos compradores na app, com sugestões de resposta da IA e avisos de burla
@@ -336,17 +336,17 @@ PORQUÊ O SELLSNAP
 • Tema claro e escuro
 
 FUNCIONA ONDE VENDE
-O SellSnap suporta o OLX em Portugal, na Ucrânia, na Polónia, na Roménia, na Bulgária e no Cazaquistão. Escolha o país e os anúncios são criados no idioma certo e na moeda local.
+O SellSnap funciona com o OLX em Portugal, na Ucrânia, na Polónia, na Roménia, na Bulgária e no Cazaquistão. Escolha o país e os anúncios são criados no idioma certo e na moeda local.
 
 EXPERIMENTE SEM CONTA
 Não tem conta OLX? Use o modo convidado: crie o anúncio, copie o título, a descrição e o preço e cole-os no OLX. Ligue a conta OLX mais tarde para publicar com um toque.
 
 OS SEUS DADOS, A SUA DECISÃO
-As estatísticas de utilização estão desativadas por predefinição e nunca incluem as suas fotos nem o texto dos anúncios. Pode apagar os dados locais a qualquer momento — diretamente no perfil.
+As estatísticas de utilização estão desativadas por predefinição e nunca incluem as suas fotos nem o texto dos anúncios. Pode apagar os dados locais a qualquer momento — diretamente nas definições.
 
 Da foto ao anúncio publicado no OLX em cerca de um minuto. Descarregue o SellSnap e transforme o que não usa em dinheiro.
 
-O SellSnap é uma aplicação independente, sem qualquer afiliação com o OLX. Para publicar é necessária uma conta OLX.
+O SellSnap é uma aplicação independente, sem qualquer afiliação ao OLX nem aprovação por parte deste. Para publicar é necessária uma conta OLX.
 ```
 
 **What's New (v4.5):**
@@ -363,43 +363,43 @@ SellSnap 4.5 — Uma verificação mais clara antes de publicar
 ## 7. Kazakh (kk-KZ — **Google Play only**, App Store has no Kazakh localization)
 
 **Play title** (25): `SellSnap: AI хабарландыру`
-**Play short description** (~70): Фото түсіріңіз — AI OLX хабарландыруын жазып, бір түртумен жариялайды.
+**Play short description** (~70): Фото түсір — AI OLX хабарландыруын жазып, бір түртумен жариялайды.
 **(Keywords, if ever needed)** (~58): `olx,сату,хабарландыру,ai,фото,баға,сатылым,заттар,жарнама`
 
 **Description:**
 
 ```
-Сатқыңыз келетін зат бар ма? Суретке түсіріңіз — хабарландыруды біз дайындаймыз.
+Сатқың келетін зат бар ма? Суретке түсір — хабарландыруды біз дайындаймыз.
 
-SellSnap фотоны OLX-ке жариялауға дайын хабарландыруға айналдырады. Камераны кез келген затқа бағыттаңыз — AI атауы мен сипаттамасын жазып, әділ баға ұсынады. Қарап шығыңыз, қалағаныңызды өзгертіңіз және OLX-ке бір түртумен жариялаңыз.
+SellSnap фотоны OLX-ке жариялауға дайын хабарландыруға айналдырады. Камераны кез келген затқа бағытта — AI атауы мен сипаттамасын жазып, әділ баға ұсынады. Қарап шық, қалағаныңды өзгерт және OLX-ке бір түртумен жарияла.
 
 ҚАЛАЙ ЖҰМЫС ІСТЕЙДІ
-1. Суретке түсіріңіз — сатып жатқан затыңыздың 1–8 фотосын қосыңыз.
-2. Мәтінді AI жазады — атауы, сипаттамасы және әділ баға кофеңіз суығанша дайын болады.
-3. Бір түртумен жариялаңыз — хабарландыру бірден OLX-ке шығады.
+1. Суретке түсір — сатып жатқан затыңның 1–8 фотосын қос.
+2. Мәтінді AI жазады — атауы, сипаттамасы және әділ баға кофең суығанша дайын болады.
+3. Бір түртумен жарияла — хабарландыру бірден OLX-ке шығады.
 
 НЕГЕ SELLSNAP
-• Бос парақпен әуре болмайсыз — бүкіл хабарландыруды AI жазады
+• Бос парақпен әуре болмайсың — бүкіл хабарландыруды AI жазады
 • Шынайы диапазонмен ақылды баға ұсыныстары
 • Тікелей OLX-ке жариялау — көшірудің қажеті жоқ
 • Санат пен толық мәліметтер өрістерін автоматты ұсыну
-• Барлық OLX хабарландыруларыңыз бір жерде
-• Сатып алушылардың хабарламаларын қолданбада оқып, жауап беріңіз — AI жауап ұсынады және алаяқтық туралы ескертеді
-• AI-ға қосымша дерек беріңіз (бренд, өлшем, күйі) — нәтиже одан да дәл болады
+• Барлық OLX хабарландыруларың бір жерде
+• Сатып алушылардың хабарламаларын қолданбада оқып, жауап бер — AI жауап ұсынады және алаяқтық туралы ескертеді
+• AI-ға қосымша дерек бер (бренд, өлшем, күйі) — нәтиже одан да дәл болады
 • Ашық және қараңғы тақырып
 
-СІЗ САТАТЫН ЖЕРДЕ ЖҰМЫС ІСТЕЙДІ
-SellSnap Қазақстан, Украина, Польша, Румыния, Болгария және Португалиядағы OLX-ті қолдайды. Елді таңдаңыз — хабарландырулар тиісті тілде және жергілікті валютада жасалады.
+СЕН САТАТЫН ЖЕРДЕ ЖҰМЫС ІСТЕЙДІ
+SellSnap Қазақстан, Украина, Польша, Румыния, Болгария және Португалиядағы OLX-ті қолдайды. Еліңді таңда — хабарландырулар тиісті тілде және жергілікті валютада жасалады.
 
-АККАУНТСЫЗ БАЙҚАП КӨРІҢІЗ
-OLX аккаунтыңыз жоқ па? Қонақ режимін пайдаланыңыз: хабарландыруды жасап, атауын, сипаттамасын және бағасын көшіріп, OLX-ке өзіңіз қойыңыз. Бір түртумен жариялау үшін OLX-ті кейін қосыңыз.
+АККАУНТСЫЗ ҚОЛДАНЫП КӨР
+OLX аккаунтың жоқ па? Қонақ режимін пайдалан: хабарландыруды жасап, атауын, сипаттамасын және бағасын көшіріп, OLX-ке өзің қой. Бір түртумен жариялау үшін OLX-ті кейін қос.
 
-ДЕРЕКТЕРІҢІЗ — ӨЗ ШЕШІМІҢІЗ
-Аналитика әдепкі бойынша өшірулі және ешқашан фотоларыңыз бен хабарландыру мәтінін қамтымайды. Жергілікті деректерді кез келген уақытта профильден өшіре аласыз.
+ДЕРЕКТЕРІҢ — ӨЗ ШЕШІМІҢ
+Аналитика әдепкі бойынша өшірулі және ешқашан фотоларың мен хабарландыру мәтінін қамтымайды. Жергілікті деректерді кез келген уақытта параметрлерден жоя аласың.
 
-Фотодан OLX-те жарияланған хабарландыруға дейін — шамамен бір минут. SellSnap-ты жүктеп алып, керек емес заттарды ақшаға айналдырыңыз.
+Фотодан OLX-те жарияланған хабарландыруға дейін — шамамен бір минут. SellSnap-ты жүктеп алып, керек емес заттарды ақшаға айналдыр.
 
-SellSnap — OLX-пен байланысы жоқ тәуелсіз қосымша. Жариялау үшін OLX аккаунты қажет.
+SellSnap — OLX-пен байланысы жоқ тәуелсіз қолданба. Жариялау үшін OLX аккаунты қажет.
 ```
 
 **What's New (v4.5):**
@@ -408,5 +408,5 @@ SellSnap — OLX-пен байланысы жоқ тәуелсіз қосымш�
 SellSnap 4.5 — жариялау алдындағы түсінікті тексеру
 
 • Жариялау алдындағы хабарландырудың жаңа көрінісі: әлі толтырылмаған нәрсенің бәрі басында тұрады, әрқайсысының қасында оны түзететін түйме бар. Фото, баға мен мәліметтер бір қарағанда көрінеді
-• Хабарландыруды түзету немесе оны фотоларыңыздан қайта жазу үшін AI түймесін басыңыз
+• Хабарландыруды түзету немесе оны фотоларыңнан қайта жазу үшін AI түймесін бас
 ```

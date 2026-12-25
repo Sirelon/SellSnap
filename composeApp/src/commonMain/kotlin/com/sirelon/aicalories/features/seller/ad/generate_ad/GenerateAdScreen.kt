@@ -61,6 +61,7 @@ import com.sirelon.sellsnap.designsystem.centeredTwoPaneWidth
 import com.sirelon.sellsnap.designsystem.IconWithBackground
 import com.sirelon.sellsnap.designsystem.Input
 import com.sirelon.sellsnap.designsystem.isExpandedWidthWindow
+import com.sirelon.sellsnap.designsystem.isShortWindow
 import com.sirelon.sellsnap.designsystem.ObserveAsEvents
 import com.sirelon.sellsnap.designsystem.buttons.AppButton
 import com.sirelon.sellsnap.designsystem.buttons.AppButtonDefaults
@@ -237,6 +238,11 @@ internal fun GenerateAdScreenContent(
     // Landscape tablets and desktop: photos on the left, draft, tips and prompt on the right,
     // the CTA under the right pane. Narrower windows keep the one centred column.
     val isTwoPane = isExpandedWidthWindow()
+    // Short windows tighten the gaps and never show the welcome card; one-column windows drop the
+    // card once a photo is added. Both keep the photos, "Add" and Camera / Gallery above the CTA.
+    val isShort = isShortWindow()
+    val showHeader = !isShort && (isTwoPane || state.uploads.isEmpty())
+    val itemSpacing = if (isShort) AppDimens.Spacing.xl3 else AppDimens.Spacing.xl6
     val ctaBar: @Composable (Modifier, PaddingValues) -> Unit = { barModifier, barPadding ->
         Box(
             modifier = barModifier
@@ -255,6 +261,7 @@ internal fun GenerateAdScreenContent(
     val photoItems: LazyListScope.() -> Unit = {
         photoItems(
             state = state,
+            showHeader = showHeader,
             onTakePhotoClick = onTakePhotoClick,
             onUploadClick = onUploadClick,
             onRemovePhoto = onRemovePhoto,
@@ -278,7 +285,18 @@ internal fun GenerateAdScreenContent(
         contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            if (!isTwoPane) ctaBar(Modifier.centeredContentWidth(), PaddingValues(AppDimens.Spacing.xl3))
+            // Opaque, so the list scrolling behind the bar does not show around the button.
+            if (!isTwoPane) {
+                ctaBar(
+                    Modifier.background(AppTheme.colors.background).centeredContentWidth(),
+                    PaddingValues(
+                        start = AppDimens.Spacing.xl3,
+                        top = AppDimens.Spacing.m,
+                        end = AppDimens.Spacing.xl3,
+                        bottom = AppDimens.Spacing.xl3,
+                    ),
+                )
+            }
         }
     ) { padding ->
         if (isTwoPane) {
@@ -295,14 +313,14 @@ internal fun GenerateAdScreenContent(
                 LazyColumn(
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                     contentPadding = PaddingValues(vertical = AppDimens.Spacing.xl3),
-                    verticalArrangement = Arrangement.spacedBy(AppDimens.Spacing.xl6),
+                    verticalArrangement = Arrangement.spacedBy(itemSpacing),
                     content = photoItems,
                 )
                 Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
                     LazyColumn(
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(vertical = AppDimens.Spacing.xl3),
-                        verticalArrangement = Arrangement.spacedBy(AppDimens.Spacing.xl6),
+                        verticalArrangement = Arrangement.spacedBy(itemSpacing),
                         content = promptItems,
                     )
                     // The scaffold's padding already lifts the pane above the keyboard and the
@@ -317,7 +335,7 @@ internal fun GenerateAdScreenContent(
                         .fillMaxSize()
                         .testTag("generate_ad_screen"),
                     contentPadding = centeredListPadding(base = padding, padding = AppDimens.Spacing.xl3),
-                    verticalArrangement = Arrangement.spacedBy(AppDimens.Spacing.xl6)
+                    verticalArrangement = Arrangement.spacedBy(itemSpacing)
                 ) {
                     photoItems()
                     promptItems()
@@ -329,15 +347,19 @@ internal fun GenerateAdScreenContent(
 
 private fun LazyListScope.photoItems(
     state: GenerateAdContract.GenerateAdState,
+    showHeader: Boolean,
     onTakePhotoClick: () -> Unit,
     onUploadClick: () -> Unit,
     onRemovePhoto: (KmpFile) -> Unit,
     onReconnect: () -> Unit,
 ) {
-    item {
-        SellerHeader()
+    // Keys hold the scroll position when the header leaves the list.
+    if (showHeader) {
+        item(key = "header") {
+            SellerHeader()
+        }
     }
-    item {
+    item(key = "title") {
         PageTitle()
     }
 
@@ -359,7 +381,7 @@ private fun LazyListScope.photoItems(
         }
     }
 
-    item {
+    item(key = "photos") {
         PhotosGrid(
             files = state.uploads,
             onAddPhoto = onTakePhotoClick,
@@ -368,7 +390,7 @@ private fun LazyListScope.photoItems(
         )
     }
     if (state.uploads.size < MAX_PHOTOS) {
-        item {
+        item(key = "photo_sources") {
             Box {
                 CameraGalleryPicker(
                     onCameraClick = onTakePhotoClick,
@@ -398,10 +420,10 @@ private fun LazyListScope.promptItems(
         }
     }
 
-    item {
+    item(key = "tips") {
         TipsSection()
     }
-    item {
+    item(key = "prompt") {
         PromptSection(
             value = state.prompt,
             enabled = !state.isLoading,

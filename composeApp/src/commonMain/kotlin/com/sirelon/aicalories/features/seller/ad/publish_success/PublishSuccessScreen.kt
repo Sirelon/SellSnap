@@ -64,6 +64,7 @@ import com.sirelon.sellsnap.generated.resources.Res
 import com.sirelon.sellsnap.generated.resources.ic_arrow_right
 import com.sirelon.sellsnap.generated.resources.ic_camera
 import com.sirelon.sellsnap.generated.resources.ic_circle_check_big
+import com.sirelon.sellsnap.generated.resources.my_ads_status_active
 import com.sirelon.sellsnap.generated.resources.publish_success_create_another
 import com.sirelon.sellsnap.generated.resources.publish_success_listing_url_label
 import com.sirelon.sellsnap.generated.resources.publish_success_status_label
@@ -78,6 +79,7 @@ import com.sirelon.sellsnap.generated.resources.publish_success_subtitle_limited
 import com.sirelon.sellsnap.generated.resources.publish_success_subtitle_new
 import com.sirelon.sellsnap.generated.resources.publish_success_target_account
 import com.sirelon.sellsnap.generated.resources.publish_success_title
+import com.sirelon.sellsnap.generated.resources.publish_success_title_sent
 import com.sirelon.sellsnap.generated.resources.publish_success_total_time_caption
 import com.sirelon.sellsnap.generated.resources.publish_success_total_time_label
 import com.sirelon.sellsnap.generated.resources.publish_success_view_on_olx
@@ -194,7 +196,8 @@ private fun advertStatusText(status: AdvertStatus): Pair<String, String> = when 
             stringResource(Res.string.publish_success_status_new_caption)
     AdvertStatus.Limited -> stringResource(Res.string.publish_success_status_limited) to
             stringResource(Res.string.publish_success_status_limited_caption)
-    AdvertStatus.Active,
+    AdvertStatus.Active -> stringResource(Res.string.my_ads_status_active) to
+            stringResource(Res.string.publish_success_status_unknown_caption)
     AdvertStatus.RemovedByUser,
     AdvertStatus.Outdated,
     AdvertStatus.Unconfirmed,
@@ -360,8 +363,13 @@ private fun AnimatedTitle(status: AdvertStatus, modifier: Modifier = Modifier) {
         AdvertStatus.RemovedByModerator,
         AdvertStatus.Unknown -> stringResource(Res.string.publish_success_subtitle)
     }
+    val title = when (status) {
+        AdvertStatus.New,
+        AdvertStatus.Limited -> stringResource(Res.string.publish_success_title_sent)
+        else -> stringResource(Res.string.publish_success_title)
+    }
     TitleWithSubtitle(
-        title = stringResource(Res.string.publish_success_title),
+        title = title,
         subtitle = subtitle,
         modifier = modifier.graphicsLayer {
             this.alpha = alpha

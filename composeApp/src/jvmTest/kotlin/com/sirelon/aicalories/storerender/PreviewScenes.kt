@@ -5,12 +5,10 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.sirelon.sellsnap.analytics.Analytics
 import com.sirelon.sellsnap.features.seller.ad.ScreenshotPlaceholderAccount
@@ -52,18 +50,16 @@ private val PhoneDevices = setOf(
 
 val previewScenes: List<StoreScene> = listOf(
     StoreScene(id = "listing_ready", devices = PhoneDevices) { ctx ->
-        PreviewScreen(ctx = ctx, tailDp = null, scale = 1f)
+        PreviewScreen(ctx = ctx, tailDp = null)
     },
     StoreScene(id = "price_details", devices = PhoneDevices) { ctx ->
-        PreviewScreen(ctx = ctx, tailDp = ctx.device.priceDetailsTailDp(), scale = ctx.device.priceDetailsUiScale())
+        PreviewScreen(ctx = ctx, tailDp = ctx.device.priceDetailsTailDp())
     },
     // The confetti falls for 2.5 s; 80 frames of 50 ms leaves a clean, finished screen.
     StoreScene(id = "published", devices = PhoneDevices, settleFrames = 80) { ctx ->
-        val density = LocalDensity.current
-        val scale = ctx.device.publishedUiScale()
         // The screen scrolls; a frame cannot, so on short windows it is drawn a little smaller to
         // keep the status cards from hiding behind the buttons.
-        CompositionLocalProvider(LocalDensity provides Density(density.density * scale, density.fontScale)) {
+        ScaledUi(ctx.device.publishedUiScale()) {
             WithDemoKoin {
                 PublishSuccessScreen(
                     data = ctx.publishSuccessData(),
@@ -75,14 +71,12 @@ val previewScenes: List<StoreScene> = listOf(
     },
 )
 
-/** The Android phone is a little too short for the price card and the "On OLX" list at full size. */
-private fun StoreDevice.priceDetailsUiScale(): Float = if (this == StoreDevice.ANDROID_PHONE) 0.92f else 1f
-
 /** Shrink that makes the whole publish-success screen fit the window without scrolling. */
 private fun StoreDevice.publishedUiScale(): Float = when (this) {
     StoreDevice.IPHONE -> 0.85f
     StoreDevice.ANDROID_PHONE -> 0.9f
     StoreDevice.DUO_OUTER -> 0.68f
+    StoreDevice.ANDROID_TABLET -> 0.82f
     else -> 1f
 }
 
@@ -92,12 +86,12 @@ private fun StoreDevice.publishedUiScale(): Float = when (this) {
  * wraps differently per language and window, while the cards below the description do not.
  */
 private fun StoreDevice.priceDetailsTailDp(): Int = when (this) {
-    StoreDevice.DUO_OUTER -> 257
+    StoreDevice.DUO_OUTER -> 241
     else -> 0
 }
 
 @Composable
-private fun PreviewScreen(ctx: StoreRenderContext, tailDp: Int?, scale: Float) {
+private fun PreviewScreen(ctx: StoreRenderContext, tailDp: Int?) {
     val demo = ctx.demo.listing
     val titleState: TextFieldState = rememberTextFieldState(demo.title)
     val descriptionState: TextFieldState = rememberTextFieldState(demo.description)
@@ -110,27 +104,24 @@ private fun PreviewScreen(ctx: StoreRenderContext, tailDp: Int?, scale: Float) {
             scrollState.scrollTo(scrollState.maxValue - tailPx)
         }
     }
-    val density = LocalDensity.current
-    CompositionLocalProvider(LocalDensity provides Density(density.density * scale, density.fontScale)) {
-        WithDemoKoin {
-            PreviewAdScreenContent(
-                state = state,
-                titleState = titleState,
-                descriptionState = descriptionState,
-                descriptionDictationLanguageTag = null,
-                onEvent = {},
-                snackbarHostState = remember { SnackbarHostState() },
-                onBack = {},
-                onChangeLocationClick = {},
-                onConnectOlxClick = {},
-                onPublishConfirmationRequested = {},
-                onTargetAccountRowClick = {},
-                showImagesPreview = { _, _ -> },
-                scrollState = scrollState,
-                // The round back button floats over the scrolled cards; a store frame has no use for it.
-                showBackButton = tailDp == null,
-            )
-        }
+    WithDemoKoin {
+        PreviewAdScreenContent(
+            state = state,
+            titleState = titleState,
+            descriptionState = descriptionState,
+            descriptionDictationLanguageTag = null,
+            onEvent = {},
+            snackbarHostState = remember { SnackbarHostState() },
+            onBack = {},
+            onChangeLocationClick = {},
+            onConnectOlxClick = {},
+            onPublishConfirmationRequested = {},
+            onTargetAccountRowClick = {},
+            showImagesPreview = { _, _ -> },
+            scrollState = scrollState,
+            // The round back button floats over the scrolled cards; a store frame has no use for it.
+            showBackButton = tailDp == null,
+        )
     }
 }
 
