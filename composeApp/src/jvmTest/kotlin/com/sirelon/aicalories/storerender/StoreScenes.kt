@@ -32,6 +32,8 @@ fun demoFile(name: String): KmpFile {
  * wide and drops from three columns to two.
  */
 private fun StoreDevice.newListingUiScale(): Float = when (this) {
+    // Grows, not shrinks: hides the strip of the hint card that showed above the button.
+    StoreDevice.ANDROID_PHONE -> 1.01f
     StoreDevice.ANDROID_TABLET -> 0.90f
     else -> 1f
 }
