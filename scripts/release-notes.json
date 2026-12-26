@@ -1,5 +1,60 @@
 [
   {
+    "version": "4.6",
+    "date": "2026-12-25",
+    "active": true,
+    "changes": [
+      {
+        "id": "check-ai-doubts",
+        "icon": "magic",
+        "title": {
+          "en": "See what AI wasn't sure about",
+          "uk": "Дивіться, у чому ШІ не впевнений",
+          "ru": "Дивіться, у чому ШІ не впевнений",
+          "bg": "Виж в какво AI не е сигурен",
+          "kk": "AI күмәнданған жерлерді көр",
+          "pl": "Zobacz, czego AI nie jest pewne",
+          "pt": "Veja onde a IA tem dúvidas",
+          "ro": "Vezi unde AI nu e sigur"
+        },
+        "summary": {
+          "en": "When AI isn't sure about a detail, SellSnap points it out, so you can check it before you publish",
+          "uk": "Коли ШІ не впевнений у якійсь деталі, SellSnap позначає її, щоб ви перевірили перед публікацією",
+          "ru": "Коли ШІ не впевнений у якійсь деталі, SellSnap позначає її, щоб ви перевірили перед публікацією",
+          "bg": "Когато AI не е сигурен за някоя подробност, SellSnap я отбелязва, за да я провериш преди публикуване",
+          "kk": "AI қандай да бір мәліметке сенімді болмаса, SellSnap оны белгілейді, сонда жарияламас бұрын тексере аласың",
+          "pl": "Gdy AI nie ma pewności co do jakiegoś szczegółu, SellSnap go zaznacza. Zerknij na niego przed publikacją",
+          "pt": "Quando a IA não tem a certeza de um detalhe, o SellSnap assinala-o, para que o possa verificar antes de publicar",
+          "ro": "Când AI nu e sigur de un detaliu, SellSnap ți-l arată, ca să-l verifici înainte să publici"
+        }
+      },
+      {
+        "id": "more-reliable-olx-login",
+        "icon": "improvement",
+        "title": {
+          "en": "More reliable OLX sign-in",
+          "uk": "Надійніший вхід в OLX",
+          "ru": "Надійніший вхід в OLX",
+          "bg": "По-надеждно влизане в OLX",
+          "kk": "OLX-ке кіру сенімдірек болды",
+          "pl": "Pewniejsze logowanie do OLX",
+          "pt": "Início de sessão no OLX mais fiável",
+          "ro": "Conectare la OLX mai fiabilă"
+        },
+        "summary": {
+          "en": "Connecting your OLX account is now more reliable. If it didn't work for you before, give it another try. Sorry for the trouble!",
+          "uk": "Тепер акаунт OLX підключається надійніше. Якщо раніше не виходило, спробуйте ще раз. Вибачте за незручності!",
+          "ru": "Тепер акаунт OLX підключається надійніше. Якщо раніше не виходило, спробуйте ще раз. Вибачте за незручності!",
+          "bg": "Свързването на твоя OLX акаунт вече е по-надеждно. Ако преди не се е получило, опитай отново. Извинявай за неудобството!",
+          "kk": "OLX аккаунтыңды қосу енді сенімдірек. Бұрын қосылмаған болса, тағы бір рет байқап көр. Қолайсыздық үшін кешірім сұраймыз!",
+          "pl": "Łączenie konta OLX działa teraz pewniej. Jeśli wcześniej się nie udało, spróbuj jeszcze raz. Przepraszamy za utrudnienia!",
+          "pt": "Ligar a sua conta OLX é agora mais fiável. Se antes não funcionou, tente outra vez. Pedimos desculpa pelo incómodo!",
+          "ro": "Conectarea contului OLX e acum mai fiabilă. Dacă înainte nu a mers, mai încearcă o dată. Ne pare rău pentru neplăcere!"
+        }
+      }
+    ]
+  },
+  {
     "version": "4.5",
     "date": "2026-12-04",
     "active": true,
